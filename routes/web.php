@@ -26,6 +26,7 @@ use App\Http\Controllers\{
     TutController,
     UserController,
     ConsultancyController,
+    PdfStatController,
 };
 
 use App\Http\Controllers\Event\{
@@ -597,6 +598,7 @@ Route::post('/article/print', [ArticleController::class, 'trackPrint'])
     ->name('article.print');
 //Route::view('/careers', 'career')->name('careers');
 //Route::view('/provincial', 'frontend.provincial.index')->name('provincial');
+Route::post('/gcns/pdf-count', 'PdfStatController@increment')->name('gcns.pdf.count');
 
 // Fallback route to display featured article by slug
 Route::get('/{slug}', [ArticleController::class, 'featured']);

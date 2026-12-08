@@ -306,7 +306,7 @@
                         Insights and strategic discussions from the inaugural GCNS conference.
                     </p>
                     <br>
-                    <a href="https://orcasia.org/allfiles/GCNS_2023_Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
+                    <a download href="https://orcasia.org/allfiles/GCNS_2023_Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
                         <span class="button-text white white-hover">
                             Download Report
                         </span>
@@ -319,7 +319,7 @@
                         Proceedings and analyses focused on Zhongnanhai and elite Chinese politics.
                     </p>
                     <br>
-                    <a href="https://orcasia.org/allfiles/ORCA's_GCNS_2024_Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
+                    <a download href="https://orcasia.org/allfiles/ORCA's_GCNS_2024_Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
                         <span class="button-text white white-hover">
                             Download Report
                         </span>
@@ -332,7 +332,20 @@
                         Comprehensive coverage of discussions on China’s strategic ambitions and global influence.
                     </p>
                     <br>
-                    <a href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
+                    <a download href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
+                        <span class="button-text white white-hover">
+                            Download Report
+                        </span>
+                        <i class="fa-solid fa-download button-icon white white-hover"></i>
+                    </a>
+                </div>
+                <div class="report-card">
+                    <h3>GCNS 2026 Report</h3>
+                    <p>
+                        Zìlì Gēngshēng in an Era of ‘Great Changes Unseen’.
+                    </p>
+                    <br>
+                    <a download href="https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf" class="button shadow rounded-pill gradient scheme-1 hover-up">
                         <span class="button-text white white-hover">
                             Download Report
                         </span>

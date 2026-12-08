@@ -193,6 +193,12 @@
                                                 </a>
                                             </div>
                                             <div class="rdf-wrap-drop-2">
+                                                <a href="https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf"
+                                                    class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                    <h2 class="rdf-heading-1">GCNS 2026 Conference Report</h2>
+                                                </a>
+                                            </div>
+                                            <div class="rdf-wrap-drop-2">
                                                 <a href="https://orcasia.org/gcns/2023 GCNS Handbook.pdf"
                                                     class="rdf-link-block-2 w-inline-block" target="_blank">
                                                     <h2 class="rdf-heading-1">GCNS 2023 Handbook</h2>
@@ -210,6 +216,12 @@
                                                     <h2 class="rdf-heading-1">GCNS 2025 Handbook</h2>
                                                 </a>
                                             </div>
+                                            <div class="rdf-wrap-drop-2">
+                                                <a href="https://orcasia.org/gcns/2026 GCNS Handbook.pdf"
+                                                    class="rdf-link-block-2 w-inline-block">
+                                                    <h2 class="rdf-heading-1">GCNS 2026 Handbook</h2>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </nav>
@@ -225,7 +237,7 @@
                                     class="rdf-pic-1"></a>
                         </div>
                         <div class="rdf-wrap-2">
-                            <!--<a href="{{ url('pages/gcns2026') }}#media" class="rdf-link-4">Media</a>-->
+                            <a href="{{ url('pages/gcns2026') }}#media" class="rdf-link-4">Media</a>
                             <div data-hover="true" data-delay="0" class="rdf-drop-down-1 w-dropdown">
                                 <div class="rdf-toggle-1 w-dropdown-toggle">
                                     <div class="rdf-text-drop-1">All Editions</div>
@@ -330,6 +342,12 @@
                                             </a>
                                         </div>
                                         <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/allfiles/ORCA%20GCNS%202026%20Conference%20Report.pdf"
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                <h2 class="rdf-heading-1">GCNS 2026 Conference Report</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
                                             <a href="https://orcasia.org/gcns/2023 GCNS Handbook.pdf"
                                                 class="rdf-link-block-2 w-inline-block" target="_blank">
                                                 <h2 class="rdf-heading-1">GCNS 2023 Handbook</h2>
@@ -347,14 +365,20 @@
                                                 <h2 class="rdf-heading-1">GCNS 2025 Handbook</h2>
                                             </a>
                                         </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2026 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block">
+                                                <h2 class="rdf-heading-1">GCNS 2026 Handbook</h2>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </nav>
                         </div>
                     </div>
-                    <!-- <div id="w-node-_0df85482-465a-8633-f991-b354f9736c12-f9736bb6" class="fra-wrap-2">
+                    <div id="w-node-_0df85482-465a-8633-f991-b354f9736c12-f9736bb6" class="fra-wrap-2">
                         <a href="{{ url('pages/gcns2026') }}#media" class="fra-link-1">Media</a>
-                    </div> -->
+                    </div>
                     <div id="w-node-_0df85482-465a-8633-f991-b354f9736be6-f9736bb6" class="fra-wrap-3">
                         <div data-hover="false" data-delay="0" class="fra-drop-down-1 w-dropdown">
                             <div class="fra-toggle-1 w-dropdown-toggle" id="w-dropdown-toggle-5"
@@ -535,7 +559,7 @@
                     let page = parseInt(btn.dataset.page);
                     btn.disabled = true;
 
-                    const res = await fetch(`/gcns/load-more-media?page=${page}`);
+                    const res = await fetch(`/gcns26/load-more-media?page=${page}`);
                     const html = await res.text();
 
                     if (html.trim()) {
@@ -547,6 +571,45 @@
                     }
                 });
             }
+        });
+    </script>
+    <script>
+        document.addEventListener('click', function (e) {
+
+            const link = e.target.closest('a');
+
+            if (!link) {
+                return;
+            }
+
+            const pdfUrl = link.getAttribute('href');
+
+            if (!pdfUrl) {
+                return;
+            }
+
+            const gcnsPdfs = [
+                'https://orcasia.org/allfiles/GCNS_2023_Report.pdf',
+                'https://orcasia.org/allfiles/ORCA\'s_GCNS_2024_Report.pdf',
+                'https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf',
+                'https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf'
+            ];
+
+            if (!gcnsPdfs.includes(pdfUrl)) {
+                return;
+            }
+
+            fetch('{{ route("gcns.pdf.count") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    url: pdfUrl
+                })
+            });
+
         });
     </script>
 

@@ -19,7 +19,7 @@
     </p>
 
     <!-- Banner -->
-    <section class="pt-6 shock-section has-holder pb-2">
+    <section class="pt-8 shock-section pb-2">
         <div class="container max-w-75">
 
             <div class="basic-intro text-center">
@@ -28,7 +28,6 @@
                 </h1>
 
                 <div class="description gray">
-                    <p>{{ $category->title }}</p>
                     <p>(Views mentioned in the {{ $category->category }} vertical belong to the author(s) alone.)</p>
                 </div>
             </div>

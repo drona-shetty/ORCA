@@ -285,7 +285,7 @@ if (Auth::check()) {
                                             <div class="col-12 col-md-6 col-lg-6">
                                                 <div class="megamenu-item has-side-image image-absolute-right">
                                                     <a href="{{ url('pages/team') }}" class="megamenu-image black">
-                                                        <x-webp-image src="{{ asset('images/teampic.jpeg') }}"
+                                                        <x-webp-image src="{{ asset('gcns/img/ORCA2026.jfif') }}"
                                                             alt="Image name" class="image" />
                                                     </a>
                                                 </div>
@@ -1453,6 +1453,45 @@ if (Auth::check()) {
                     slidesPerView: 1
                 },
             }
+        });
+    </script>
+    <script>
+        document.addEventListener('click', function (e) {
+
+            const link = e.target.closest('a');
+
+            if (!link) {
+                return;
+            }
+
+            const pdfUrl = link.getAttribute('href');
+
+            if (!pdfUrl) {
+                return;
+            }
+
+            const gcnsPdfs = [
+                'https://orcasia.org/allfiles/GCNS_2023_Report.pdf',
+                'https://orcasia.org/allfiles/ORCA\'s_GCNS_2024_Report.pdf',
+                'https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf',
+                'https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf'
+            ];
+
+            if (!gcnsPdfs.includes(pdfUrl)) {
+                return;
+            }
+
+            fetch('{{ route("gcns.pdf.count") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    url: pdfUrl
+                })
+            });
+
         });
     </script>
     @yield('scripts')

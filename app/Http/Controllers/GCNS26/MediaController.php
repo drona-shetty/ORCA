@@ -147,12 +147,18 @@ class MediaController extends Controller
 
     public function loadMore(Request $request)
     {
-        if ($request->ajax()) {
-            $media_files = Media::where('gcns', 2026)
-                ->orderBy('sequence_no', 'asc')
-                ->paginate(6, ['*'], 'page', $request->page);
+        $media_files = Media::where('gcns', 2026)
+            ->orderBy('sequence_no', 'asc')
+            ->paginate(6);
 
-            return view('gcns26.partials.media', compact('media_files'))->render();
-        }
+        $html = view('gcns26.partials.media', [
+            'media_files' => $media_files
+        ])->render();
+
+        return response()->json([
+            'html' => $html,
+            'hasMorePages' => $media_files->hasMorePages(),
+            'nextPage' => $media_files->currentPage() + 1
+        ]);
     }
 }

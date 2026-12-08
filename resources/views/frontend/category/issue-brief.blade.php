@@ -10,7 +10,7 @@
         }
     </style>
     <!-- Banner -->
-    <section class="shock-section has-holder pb-2 pt-2">
+    <section class="shock-section pb-2 pt-8">
         <div class="container max-w-75">
             <!-- Intro -->
             <div class="basic-intro text-center">
@@ -18,7 +18,6 @@
                     <span class="text-1 d-block text-style-2">{{ $category->category }}</span>
                 </h1>
                 <div class="description gray">
-                    <p> {{ $category->title }}</p>
                     <p>(Views mentioned in the {{ $category->category }} belong to the author(s) alone.)</p>
                 </div>
                 <?php if(count($articles) < 1) { ?>

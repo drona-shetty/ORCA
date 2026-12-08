@@ -88,91 +88,6 @@
         }
     </style>
 
-    <div class='popup-onload'>
-        <div class='cnt223'>
-
-            <!-- Add the close symbol (X) -->
-            <span class="close x">X</span>
-
-            <div class="row mt-4 mb-4 m-1">
-                <div class="col-12 col-md-6 align-h-center align-v-center">
-                    <!-- Intro -->
-                    <div class="side-intro">
-                        <h2 class="title white">
-
-                            <span class="text-2 text-style-10 text-italic">Subscribe now to our <mark
-                                    class="animated-underline primary">newsletter</mark> !</span>
-                        </h2>
-                        <div class="description gray">
-                            <p class="graycolor">Subscribe to our newsletter and follow our content closely.<br>Receive news
-                                based on what has to do with you.</p>
-                            <p>
-
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 align-h-center align-v-center">
-                    <!-- Form -->
-                    <div class="form-area scheme-2 primary">
-                        <form method="post" action="{{ url('add-subscriber') }}"
-                            class="form-fields needs-validation ajax-form" novalidate="novalidate">
-                            @csrf
-                            <div class="form-row row">
-                                <div class="form-col form-floating col-12 col-md-6">
-                                    <input type="text" name="name" id="name" class="form-control"
-                                        placeholder="Name" required="required">
-                                    <label for="InputFloatingName" class="form-label">Name</label>
-                                    <div class="invalid-feedback">Please enter your name.</div>
-                                    <div class="valid-feedback">Looks good.</div>
-                                </div>
-                                <div class="form-col form-floating col-12 col-md-6">
-                                    <input type="email" name="email" id="email" class="form-control"
-                                        placeholder="name@example.com" required="required">
-                                    <label for="InputFloatingEmail" class="form-label">Email</label>
-                                    <div class="invalid-feedback">Please enter a valid email address.</div>
-                                    <div class="valid-feedback">Looks good.</div>
-                                </div>
-                            </div>
-                            <!-- <div class="form-row row">
-                                                   <div class="form-col col-12">
-                                                      <div class="form-check">
-                                                         <input type="checkbox" name="terms" id="InputCheckbox" class="form-check-input" required="required">
-                                                         <label class="form-label form-check-label" for="InputCheckbox">
-                                                         I agree to the <a href="#" class="link white primary-hover"><u>terms of use</u>.</a>
-                                                         </label>
-                                                         <div class="invalid-feedback">Please accept the terms to continue.</div>
-                                                      </div>
-                                                   </div>
-                                                </div> -->
-                            <div class="form-row row">
-                                <div class="form-col form-floating col-12">
-                                    <!-- Button -->
-                                    <button type="submit" id="popup-box-dismiss"
-                                        class="button arrow-button next scheme-2 primary">
-                                        <span class="arrow">
-                                            <span class="item"></span>
-                                            <span class="item"></span>
-                                        </span>
-                                        <span class="line"></span>
-                                        <span class="text">SUBSCRIBE</span>
-                                    </button>
-
-                                </div>
-                            </div>
-
-                            <!--
-                                                   <span class="form-alert success">Your have subscribed successfully. Thanks.</span>
-                                                   <span class="form-alert error">Your have subscribed successfully. Thanks.</span>
-                                                   -->
-                        </form>
-
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
     <!-- Featured -->
     <section class="shock-section has-holder pb-4 pt-2 gray-10">
         <div class="container">
@@ -193,7 +108,7 @@
                             <p>
                                 CiCM Editorial Team:
                                 <span>
-                                    @foreach (($users ?? collect())->sortBy('name')->take(5) as $user)
+                                    @foreach (($users ?? collect())->sortBy('name') as $user)
                                         @php
                                             $meta = App\Models\UserMeta::where('user_id', $user->id)->first();
                                         @endphp

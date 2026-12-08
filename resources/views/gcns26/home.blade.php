@@ -111,7 +111,7 @@
             <p data-w-id="5cf9fb86-53b8-43f6-3e05-3e8b6bea676d"
                 style="background: black;padding: 10px;margin-top: 10px;opacity: 1;transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);transform-style: preserve-3d;"
                 class="slogan">{{ $date->desc }}<br><br>{{ $address->desc }}</p>
-            <!-- <a class="rdf-button-1" href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2026%20Conference%20Report.pdf"
+            <!-- <a class="rdf-button-1" href="https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf"
                 target="_blank">
                 GCNS 2026 Conference Report
             </a> -->
@@ -144,9 +144,9 @@
                     src="{{ asset('gcns25/images/685d961c7776a97bf68b1764_box4.svg') }}" alt="" class="image">
             </div>
             <div class="break-right-5">
-                <a href="https://orcasia.org/gcns/GCNS 2026 Conference Agenda.pdf"
+                <a href="https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf"
                     class="rdf-link-block-2 w-inline-block">
-                    <h3>GCNS 2026 Conference Agenda</h3>
+                    <h3>GCNS 2026 Conference Report</h3>
                 </a>
             </div>
         </div>
@@ -279,10 +279,10 @@
                     <div class="break-left fullwidth">
                         <div class="sepbar schedule-bar"></div>
                         <h2 class="schedule-title">schedule</h2>
-                        <!-- <h4 class="heading">{{ $concept->desc }}</h4>
-                        <a href="https://orcasia.org/allfiles/ORCA_GCNS_2026_Agenda.pdf" download
+                        <!-- <h4 class="heading">{{ $concept->desc }}</h4> -->
+                        <a href="https://orcasia.org/gcns/GCNS 2026 Conference Agenda.pdf" target="_blank"
                             style="text-decoration: none;"
-                            class="rdf-button-1">Download Schedule</a> -->
+                            class="rdf-button-1">GCNS 2026 Conference Agenda</a>
                     </div>
                 </div>
             </div>
@@ -292,7 +292,7 @@
     <!--SCHEDULE END-->
 
     <!--MEDIA-->
-    <!-- <section class="media" id="media" style="height:auto">
+    <section class="media" id="media" style="height:auto">
         <div class="black-wrapper">
             <div class="media-grid" id="media-grid">
                 @php
@@ -307,7 +307,7 @@
                     All</a>
             @endif
         </div>
-    </section> -->
+    </section>
     <!--MEDIA END-->
 
     <!--CONCEPT-->

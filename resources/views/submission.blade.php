@@ -123,7 +123,7 @@
                     </div>
 
                     <!-- FIXED URL encoding -->
-                    <a href="https://orcasia.org/allfiles/Submission_Guidelines_Issue_Brief.pdf"
+                    <a href="https://orcasia.org/pdf/ORCA-issue-brief.pdf"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="full-link"
@@ -156,7 +156,7 @@
                     </div>
 
                     <!-- FIXED URL encoding -->
-                    <a href="https://orcasia.org/allfiles/Submission_Guidelines_Visualisations.pdf"
+                    <a href="https://orcasia.org/pdf/ORCA-Submission-Guidelines-visualisations.pdf"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="full-link"

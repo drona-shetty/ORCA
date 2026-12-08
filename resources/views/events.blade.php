@@ -57,17 +57,6 @@
                         <mark class="animated-underline primary-25">ORCA</mark>
                     </span>
                 </h1>
-
-                <p class="description">
-                    To view all pictures of GCNS 2024,
-                    <a href="https://orcasia.org/pages/gcns"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style="color:red;"
-                        aria-label="View GCNS 2024 event gallery">
-                        click here.
-                    </a>
-                </p>
             </div>
 
             <!-- Banner -->

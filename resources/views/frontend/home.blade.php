@@ -114,16 +114,13 @@
 
     <div class='popup-onload'>
         <div class='cnt223'>
-
             <!-- Add the close symbol (X) -->
             <span class="close x">X</span>
-
             <div class="row mt-4 mb-4 m-1">
                 <div class="col-12 col-md-6 align-h-center align-v-center">
                     <!-- Intro -->
                     <div class="side-intro">
                         <h2 class="title white">
-
                             <span class="text-2 text-style-10 text-italic">Subscribe now to our <mark
                                     class="animated-underline primary">newsletter</mark> !</span>
                         </h2>
@@ -132,8 +129,8 @@
                                 Chinese social media and what it means for India and the region at large.</p>
                             <p>
                             <p class="white"><a
-                                    href="https://orcasia.org/allfiles/ORCA's%20GCNS%202025%20Conference%20Report.pdf"
-                                    target="_blank" style="color:#e74646">Read ORCA's GCNS 2025 Conference Report</a></p>
+                                    href="https://orcasia.org/pdf/ORCA%20GCNS%202026%20Conference%20Report.pdf"
+                                    target="_blank" style="color:#e74646">Read ORCA's GCNS 2026 Conference Report</a></p>
 
                         </div>
                     </div>
