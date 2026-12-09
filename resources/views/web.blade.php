@@ -1361,20 +1361,6 @@ if (Auth::check()) {
             <div class="text">ORCA © {{ now()->year }} - All rights reserved.</div>
         </div>
     </footer>
-    <!-- Cursor -->
-    <svg class="cursor-effect primary" width="220" height="220" viewBox="0 0 220 220">
-        <defs>
-            <filter id="cursor-effect-filter" x="-50%" y="-50%" width="200%" height="200%"
-                filterUnits="objectBoundingBox">
-                <feTurbulence type="fractalNoise" baseFrequency="0" numOctaves="1" result="warp">
-                </feTurbulence>
-                <feOffset dx="-30" result="warpOffset"></feOffset>
-                <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="20" in="SourceGraphic"
-                    in2="warpOffset"></feDisplacementMap>
-            </filter>
-        </defs>
-        <circle class="cursor-effect-inner" cx="110" cy="110" r="20"></circle>
-    </svg>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
@@ -1422,7 +1408,6 @@ if (Auth::check()) {
     <script src="{{ asset('js/vendor/gsap.min.js') }}"></script>
     <script src="{{ asset('js/vendor/aos.min.js') }}"></script>
     <script src="{{ asset('js/vendor/lax.min.js') }}"></script>
-    <script src="{{ asset('js/vendor/cursor-effect.min.js') }}"></script>
     <!-- Main JavaScript -->
     <script src="{{ asset('js/main.js') }}"></script>
     <script>
