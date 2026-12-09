@@ -17,6 +17,10 @@
         .shock-header .navbar .navbar-nav .nav-link {
             color: black !important;
         }
+
+        .comments .comments-wrapper {
+            margin-bottom: 1rem;
+        }
     </style>
 
     {{-- ================= STRUCTURED DATA (GOOGLE AUTHOR PROFILE) ================= --}}
@@ -50,7 +54,7 @@
     </script>
 
     <!-- Featured -->
-    <section class="shock-section has-holder pt-2 gray-10">
+    <section class="shock-section pt-4 gray-10">
         <div class="container">
 
             <div class="row g-0">
@@ -61,7 +65,7 @@
                 </div>
 
                 <!-- Author -->
-                <div class="comments mt-3">
+                <div class="comments mt-2">
 
                     <div class="comments-wrapper">
 

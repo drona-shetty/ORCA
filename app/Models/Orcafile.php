@@ -10,5 +10,5 @@ class Orcafile extends Model
     use HasFactory;
 
     protected $table = 'orcafiles';
-    protected $fillable = ['embed_code', 'created_at', 'title', 'description'];
+    protected $fillable = ['embed_code', 'created_at', 'title', 'description', 'category'];
 }

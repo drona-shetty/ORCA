@@ -226,11 +226,6 @@ if (Auth::check()) {
                                     <div class="section-inner-expanded">
                                         <div class="row">
                                             <div class="col-12 col-md-6">
-                                                <a href="{{ url('pages/publication') }}">
-                                                    <div class="megamenu-item h-auto mb-0 pb-0">
-                                                        <h6 class="title">About</h6>
-                                                    </div>
-                                                </a>
                                                 <div class="row">
                                                     <div class="col-12 col-md-6">
                                                         <div class="megamenu-item pt-0">
@@ -250,8 +245,7 @@ if (Auth::check()) {
                                                                 <li class="nav-item">
                                                                     <a href="{{ url('pages/authors') }}"
                                                                         class="nav-link parent">
-                                                                        <span class="text">ORCA’s Community of
-                                                                            Scholars</span>
+                                                                        <span class="text">Contributors</span>
                                                                     </a>
                                                                 </li>
                                                                 <li class="nav-item">
@@ -1041,7 +1035,7 @@ if (Auth::check()) {
                         <li class="nav-item has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/orcafiles') }}">
                                 <span class="text"> <i style="color:black;"
-                                        class="fa-solid fa-headphones icon"></i> The ORCA Files</span>
+                                        class="fa-solid fa-headphones icon"></i> Podcast</span>
                             </a>
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
@@ -1334,8 +1328,8 @@ if (Auth::check()) {
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="{{ url('pages/events') }}" class="nav-link">
-                                        <span class="text">Events</span>
+                                    <a href="{{ url('pages/submission') }}" class="nav-link">
+                                        <span class="text">Submission Guidelines</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">

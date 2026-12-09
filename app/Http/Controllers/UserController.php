@@ -229,10 +229,30 @@ class UserController extends Controller
 
     public function showAuthors(Request $request)
     {
-        $users = User::where('role', 'author')->with('meta')->orderBy('name', 'asc')->paginate(9);
+        $users = User::where('role', 'author')
+            ->with('meta')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = trim($request->input('search'));
+
+                $query->where('name', 'LIKE', '%' . $search . '%');
+            })
+            ->when(
+                !$request->filled('search') &&
+                preg_match('/^[A-Z]$/i', $request->input('letter', '')),
+                function ($query) use ($request) {
+                    $letter = strtoupper($request->input('letter'));
+
+                    $query->where('name', 'LIKE', $letter . '%');
+                }
+            )
+            ->orderBy('name', 'asc')
+            ->paginate(15);
 
         if ($request->ajax()) {
-            return view('frontend.author.partial', compact('users'))->render();
+            return response()->json([
+                'html' => view('frontend.author.partial', compact('users'))->render(),
+                'hasMore' => $users->hasMorePages(),
+            ]);
         }
 
         return view('frontend.author.list', compact('users'));

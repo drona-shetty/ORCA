@@ -21,6 +21,9 @@
                                     Title
                                 </th>
                                 <th>
+                                    Category
+                                </th>
+                                <th>
                                     Description
                                 </th>
                                 <th>Embed</th>
@@ -34,6 +37,7 @@
                                 <tr>
                                     <th><?= $count ?></th>
                                     <td> {{ $orcafile->title }} </td>
+                                    <td> {{ $orcafile->category }} </td>
                                     <td>
                                         {{ $orcafile->description }}
                                     </td>
