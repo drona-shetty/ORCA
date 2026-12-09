@@ -71,7 +71,6 @@ if (Auth::check()) {
     <link rel="preload" href="{{ asset('css/main.css') }}" as="style">
 
     <!-- Vendor CSS -->
-    <link rel="stylesheet" href="{{ asset('css/vendor/preloader.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/font-family.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/font-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/menu-engine.min.css') }}">
@@ -126,10 +125,7 @@ if (Auth::check()) {
     </style>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
-<!-- Preloader -->
-<div id="preloader" class="preloader" data-delay="0" data-limit="3000">
-    <x-webp-image src="{{ asset('images/ORCALogo PNG.png') }}" class="emblem" alt="Emblem" hidden="hidden" />
-</div>
+
 <style>
     .megamenuimg {
         margin-bottom: 0rem !important;
@@ -1389,7 +1385,6 @@ if (Auth::check()) {
     </script>
     <!-- Vendor JavaScript -->
     <script src="{{ asset('js/vendor/imagesloaded.pkgd.min.js') }}"></script>
-    <script src="{{ asset('js/vendor/preloader.min.js') }}"></script>
     <script src="{{ asset('js/vendor/inview.min.js') }}"></script>
     <script src="{{ asset('js/vendor/menu-engine.min.js') }}"></script>
     <script src="{{ asset('js/vendor/menu-grid.min.js') }}"></script>
