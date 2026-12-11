@@ -11,7 +11,7 @@ class HomepageController extends Controller
     public function index()
     {
         // Hero slider category 23
-        $sliderPrimary = Article::with('category')
+        $sliderPrimary = Article::with('articleCategory')
             ->where('category', 23)
             ->where('status', 'approved')
             ->latest()
@@ -19,7 +19,7 @@ class HomepageController extends Controller
             ->get();
 
         // Secondary slider category 38
-        $sliderSecondary = Article::with('category')
+        $sliderSecondary = Article::with('articleCategory')
             ->where('category', 38)
             ->where('status', 'approved')
             ->latest()
@@ -32,7 +32,7 @@ class HomepageController extends Controller
         $mixedSlides = collect();
 
         foreach ($mixedCategories as $catId) {
-            $article = Article::with('category')
+            $article = Article::with('articleCategory')
                 ->where('category', $catId)
                 ->where('status', 'approved')
                 ->latest()
@@ -49,7 +49,7 @@ class HomepageController extends Controller
         $latestPublications = collect();
 
         foreach ($publicationCategories as $catId) {
-            $article = Article::with('category')
+            $article = Article::with('articleCategory')
                 ->where('category', $catId)
                 ->where('status', 'approved')
                 ->latest()

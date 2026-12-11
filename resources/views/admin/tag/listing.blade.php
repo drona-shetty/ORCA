@@ -55,7 +55,7 @@
                                     <?=date_format(date_create($tag->created_at), "d M, Y")?>
                                 </td>
                                 <td>
-                                    <a href="{{ url('yn-admin/tags') }}/{{ $tag->id }}" class="btn btn-primary rounded-pill btn-sm">View</a>
+                                    <a href="{{ url('tag') }}/{{ $tag->slug }}" class="btn btn-primary rounded-pill btn-sm" target="_blank">View</a>
                                     <a href="{{ url('yn-admin/tags') }}/{{ $tag->id }}/edit"
                                         class="btn btn-primary rounded-pill btn-sm">Edit</a>
                                     <button data-bs-toggle="modal" data-id="{{$tag->id}}" data-aurl="{{ url('check-tag') }}" data-url="{{ url('yn-admin/tags/'.$tag['id']) }}"

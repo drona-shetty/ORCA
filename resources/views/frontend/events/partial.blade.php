@@ -1,41 +1,42 @@
-@foreach ($articles as $article)
-    <?php $category = App\Models\Category::where('id', $article->category)->first();
-    $author_id = unserialize($article->author_id);
-    $author = App\Models\User::where('id', $author_id)->first();
-    ?>
-    <div class="col-12 col-md-6 load-more-item">
-        <div class="card has-full-image vh-60 small-shadow rounded parent">
-            <!-- Image -->
-            <div class="image-wrapper hover-up-down">
-                <x-webp-image src="{!! asset('images/article/' . $article->title_image) !!}" alt="$article->title_image"
+@forelse ($articles as $article)
+    <article class="orca-event-card">
+        <!-- Event Image -->
+        <div class="orca-event-image">
+            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                aria-label="Read {{ $article->title }}">
+                <x-webp-image
+                    src="{{ asset('images/article/' . $article->title_image) }}"
+                    alt="{{ $article->title }}"
                     class="image" />
-            </div>
-            <!-- Body -->
-            <div class="card-body align-v-bottom">
-                <div class="holder">
-                    <a href="{{ url('category' . $category->slug) }}" class="link">
-                        <span class="badge outline primary primary-hover">
-                            <span class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                        </span>
-                    </a>
-                    <h1 class="title white"><span
-                            class="text-1 text-style-5"><?= date_format(date_create($article->created_at), 'd') ?>
-                        </span><br>
-                        <span class="text-2 text-style-10"><?= date_format(date_create($article->created_at), 'F Y') ?>
-                        </span>
-
-                    </h1>
-
-                    <h3 class="title text-style-11 white">{{ $article->title }}</h3>
-                    <p class="description gray line-clamp-2">{{ $article->subtitle }}</p>
-                    <hr class="gray-25">
-
-                </div>
-                <!-- Overlay -->
-                <div class="overlay black"></div>
-                <!-- Link -->
-                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}" class="full-link"></a>
-            </div>
+            </a>
         </div>
+
+        <!-- Event Content -->
+        <div class="orca-event-content">
+            <!-- Date -->
+            <span class="orca-event-date">
+                <i class="fa-regular fa-calendar"></i>
+                {{ \Carbon\Carbon::parse($article->created_at)->format('d F Y') }}
+            </span>
+
+            <!-- Title -->
+            <h3 class="orca-event-title">
+                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                    {{ $article->title }}
+                </a>
+            </h3>
+
+            <!-- Description -->
+            @if($article->subtitle)
+                <p class="orca-event-description">
+                    {{ $article->subtitle }}
+                </p>
+            @endif
+        </div>
+    </article>
+@empty
+    <div class="orca-events-empty">
+        <h3>No Events Found</h3>
+        <p>Check back later for updates on ORCA events.</p>
     </div>
-@endforeach
+@endforelse

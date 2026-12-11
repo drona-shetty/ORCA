@@ -1,9 +1,9 @@
 @extends('web')
 
 @section('title', 'Submission Guidelines | ORCA - Organisation for Research on China and Asia')
-@section('keywords', 'ORCA, Submission Guidelines, Opinion Pieces, Issue Briefs, Visualisations, ORCA Asia')
-@section('description', 'Learn about ORCA\'s submission guidelines for opinion pieces, issue briefs, and visualisations. Ensure your work meets our standards for consideration.')
+@section('meta_keywords', 'ORCA, Submission Guidelines, Opinion Pieces, Issue Briefs, Visualisations, ORCA Asia')
 @section('og_image', asset('images/AdobeStock_165506040.jpg'))
+@section('meta_description', 'We invite rigorous, evidence-based analysis of China\'s domestic politics, foreign policy and the wider Indo-Pacific and Asian region.')
 @section('content')
 
 <style>

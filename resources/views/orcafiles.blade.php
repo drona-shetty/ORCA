@@ -1,10 +1,11 @@
 @extends('web')
 
-@section('title', 'The ORCA Files Podcast | ORCA – Organisation for Research on China and Asia')
+@section('title', 'Podcast | ORCA – Organisation for Research on China and Asia')
 
 @section('meta_keywords', 'ORCA podcast, China research podcast, Asia geopolitics podcast, ORCA Files')
 
 @section('meta_description', 'Listen to The ORCA Files podcast featuring expert discussions on China, geopolitics, and Asia by ORCA.')
+@section('og_image', asset('orcafiles/The ORCA Files.png'))
 
 @section('content')
     <style>
@@ -139,10 +140,7 @@
                 </h1>
 
                 <div class="description gray">
-                    <p>The ORCA Files houses three distinct verticals, each offering a different lens on international affairs and geopolitics.<br>
-                    The namesake segment features conversations with leading scholars, policymakers and academics, on the political and strategic shifts shaping global affairs.<br>
-                    The Unfiltered Diplo-Speak segment, offers candid insights through the first-hand experiences and perspectives of former Indian ambassadors.<br>
-                    Our newest vertical spotlights China's domestic party politics, examining political developments and internal power dynamics.
+                    <p>The ORCA Files houses three distinct verticals, each offering a different lens on international affairs and geopolitics. Its namesake podcast features conversations with leading scholars, policymakers and academics on the political and strategic shifts shaping global affairs. The Unfiltered Diplo-Speak segment offers candid insights through the first-hand experiences and perspectives of former Indian ambassadors. Our newest vertical spotlights China's domestic party politics, examining political developments and internal power dynamics. Tune in on Spotify!</p>
                 </div>
             </div>
         </div>

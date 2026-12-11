@@ -111,23 +111,126 @@ class ArticleController extends Controller
 
     public function show($id)
     {
+        // ==========================================
+        // 1. FETCH ARTICLE
+        // ==========================================
         $article = Article::find($id);
+
         if (!$article) {
             return abort(404);
         }
 
+        // ==========================================
+        // 2. FETCH TAGS, AUTHORS AND CATEGORY
+        // ==========================================
         $tag_ids = unserialize($article->tags ?? '') ?? [];
         $author_ids = unserialize($article->author_id ?? '') ?? [];
 
         $authors = User::whereIn('id', $author_ids)->get();
+
         $category = Category::find($article->category);
+
         $tags = Tag::whereIn('id', $tag_ids)->get();
 
         if (!$category) {
             return abort(404);
         }
 
+        // ==========================================
+        // 3. CATEGORY DISPLAY FLAGS
+        // ==========================================
+
+        $categoryName = strtolower(trim($category->category));
+
+        $isIssueBrief = in_array($categoryName, [
+            'issue brief',
+            'issue briefs'
+        ]);
+
+        $isOpinionPiece = ($categoryName === 'opinion pieces');
+
+        // ==========================================
+        // 4. RELATED ARTICLES - OPINION PIECES
+        // ==========================================
+
+        $relatedArticles = collect();
+
+        // --------------------------------------
+        // PRIORITY 1: SAME CATEGORY
+        // Newest articles first
+        // --------------------------------------
+
+        $relatedArticles = Article::where('status', 'approved')
+            ->where('category', $article->category)
+            ->where('id', '!=', $article->id)
+            ->orderBy('created_at', 'desc')
+            ->take(4)
+            ->get();
+
+        // --------------------------------------
+        // PRIORITY 2: SIMILAR TAGS
+        // Fill remaining slots
+        // --------------------------------------
+
+        if ($relatedArticles->count() < 4) {
+
+            $currentTagIds = is_array($tag_ids)
+                ? array_map('intval', $tag_ids)
+                : [];
+
+            $existingIds = $relatedArticles
+                ->pluck('id')
+                ->push($article->id)
+                ->all();
+
+            if (!empty($currentTagIds)) {
+
+                $similarArticles = Article::where('status', 'approved')
+                    ->whereNotIn('id', $existingIds)
+                    ->orderBy('created_at', 'desc')
+                    ->get()
+                    ->map(function ($item) use ($currentTagIds) {
+
+                        $itemTagIds = @unserialize(
+                            $item->tags ?? '',
+                            ['allowed_classes' => false]
+                        );
+
+                        $itemTagIds = is_array($itemTagIds)
+                            ? array_map('intval', $itemTagIds)
+                            : [];
+
+                        $item->similarity_score = count(
+                            array_intersect($currentTagIds, $itemTagIds)
+                        );
+
+                        return $item;
+                    })
+                    ->filter(function ($item) {
+                        return $item->similarity_score > 0;
+                    })
+                    ->sort(function ($a, $b) {
+
+                        if ($a->similarity_score !== $b->similarity_score) {
+                            return $b->similarity_score <=> $a->similarity_score;
+                        }
+
+                        return $b->created_at <=> $a->created_at;
+                    })
+                    ->take(4 - $relatedArticles->count());
+
+                $relatedArticles = $relatedArticles
+                    ->concat($similarArticles)
+                    ->values();
+            }
+        }
+
+        // ==========================================
+        // 5. ARTICLE URL REDIRECTION
+        // ==========================================
+
         $slug = $category->slug;
+
         $viewMap = [
             'backgrounders' => "/{$article->slug}",
             'cicm' => "/article/{$article->slug}",
@@ -137,7 +240,23 @@ class ArticleController extends Controller
             'special-report' => "/specialreport/{$article->slug}",
         ];
 
-        return isset($viewMap[$slug]) ? redirect($viewMap[$slug]) : view('frontend.article.view', compact('article', 'tags', 'authors', 'category'));
+        // ==========================================
+        // 6. RETURN ARTICLE VIEW
+        // ==========================================
+
+        if (isset($viewMap[$slug])) {
+            return redirect($viewMap[$slug]);
+        }
+
+        return view('frontend.article.view', compact(
+            'article',
+            'tags',
+            'authors',
+            'category',
+            'isIssueBrief',
+            'isOpinionPiece',
+            'relatedArticles'
+        ));
     }
 
     public function edit($id)

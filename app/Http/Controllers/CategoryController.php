@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -68,7 +69,7 @@ class CategoryController extends Controller
     {
         $category = Category::where('slug', $slug)->first();
         if ($slug == 'cicm') {
-            $users = User::whereIn('id', [324, 311, 313, 73, 75, 263])->get();
+            $users = User::whereIn('id', [74, 313, 73, 75, 263])->get();
             $currentDate = date("Y-m-d");
             $firstDateOfMonth = date('Y-m-01 H:i:s', strtotime($currentDate));
 
@@ -82,31 +83,45 @@ class CategoryController extends Controller
             foreach ($allArticles as $articleKey => $articleValue) {
                 $articleFormatedDate = date('F Y', strtotime($articleValue['created_at']));
                 $articleFormatedYear = date('Y', strtotime($articleValue['created_at']));
-
-                // if ($articleFormatedYear != $currentFormatedYear) { //year is not same as currentyear
-                //     $year = $articleFormatedYear; // The year for which you want to get the last month
-                //     $lastMonthOfYear = date('F Y', mktime(0, 0, 0, 12, 31, $year));
-                //     $monthsYearArticle[$lastMonthOfYear][] = $articleValue;
-                // }else {
-                //     $monthsYearArticle[$articleFormatedDate][] = $articleValue;
-                // }
                 $monthsYearArticle[$articleFormatedDate][] = $articleValue;
             }
 
             return view('frontend.category.cicm', compact('category', 'articles', 'monthsYearArticle', 'users'));
         } else {
-            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
+            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
         }
 
         if ($slug == 'issue-brief') {
-            return view('frontend.category.issue-brief', compact('category', 'articles'));
+            $opinionTagIds = [42, 43, 44, 46, 48, 50, 51, 52, 54, 59];
+
+            $opinionTags = Tag::whereIn('id', $opinionTagIds)
+                ->orderBy('tag')
+                ->get();
+
+            return view('frontend.category.issue-brief', compact(
+                'category',
+                'articles',
+                'opinionTags'
+            ));
         } else if ($slug == 'cicm-insights') {
             return view('frontend.category.cicm-insights', compact('category', 'articles'));
         } else if ($slug == 'expert-speak') {
             return view('frontend.category.expert-speak', compact('category', 'articles'));
         } else if ($slug == 'special-report') {
             return view('frontend.category.special-report', compact('category', 'articles'));
-        } else { //opinion-pieces,reviewing-chinese-culture,backgrounders
+        } else if ($slug == 'opinion-pieces') {
+            $opinionTagIds = [42, 43, 44, 46, 48, 50, 51, 52, 54, 59];
+
+            $opinionTags = Tag::whereIn('id', $opinionTagIds)
+                ->orderBy('tag')
+                ->get();
+
+            return view('frontend.category.opinion-pieces', compact(
+                'category',
+                'articles',
+                'opinionTags'
+            ));
+        } else { //reviewing-chinese-culture,backgrounders
             return view('frontend.category.view', compact('category', 'articles'));
         }
     }

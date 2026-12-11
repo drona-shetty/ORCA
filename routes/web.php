@@ -27,6 +27,7 @@ use App\Http\Controllers\{
     UserController,
     ConsultancyController,
     PdfStatController,
+    ProvinceController,
 };
 
 use App\Http\Controllers\Event\{
@@ -179,6 +180,18 @@ Route::middleware(['auth', 'admin'])->group(function () {
             Route::post('section_four', 'section_four');
             Route::post('section_five', 'section_five');
         });
+
+        //ProvinceController group
+        Route::get('province', [ProvinceController::class, 'index'])->name('province.meta.index');;
+        // Province Metadata
+        Route::post('province/meta', [ProvinceController::class, 'add_meta'])
+            ->name('province.meta.store');
+
+        Route::post('province/meta/{id}/update', [ProvinceController::class, 'edit_meta'])
+            ->name('province.meta.update');
+
+        Route::delete('province/meta/{id}/delete', [ProvinceController::class, 'delete_meta'])
+            ->name('province.meta.delete');
 
         // SubscriberController group
         Route::controller(SubscriberController::class)->group(function () {
