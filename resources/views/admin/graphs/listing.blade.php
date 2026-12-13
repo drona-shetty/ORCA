@@ -49,6 +49,27 @@
                         <input type="text" class="form-control" id="designation" name="designation">
                     </div>
                     <div class="col-12 col-md-6">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Senior Leadership" {{ old('category') == 'Senior Leadership' ? 'selected' : '' }}>
+                                Senior Leadership
+                            </option>
+                            <option value="Research Staff" {{ old('category') == 'Research Staff' ? 'selected' : '' }}>
+                                Research Staff
+                            </option>
+                            <option value="Consultants" {{ old('category') == 'Consultants' ? 'selected' : '' }}>
+                                Consultants
+                            </option>
+                            <option value="Interns" {{ old('category') == 'Interns' ? 'selected' : '' }}>
+                                Interns
+                            </option>
+                            <option value="Other Staff" {{ old('category') == 'Other Staff' ? 'selected' : '' }}>
+                                Other Staff
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
                         <label for="facebook" class="form-label">Facebook(Link)(Optional)</label>
                         <input type="text" class="form-control" id="facebook" name="facebook" value="#">
                     </div>
@@ -85,6 +106,7 @@
                             <!-- <th>#</th> -->
                             <th>Sequence</th>
                             <th>Image</th>
+                            <th>Category</th>
                             <th>Content</th>
                             <th>Action</th>
                         </tr>
@@ -102,6 +124,7 @@
                                         {{'-'}}
                                     @endif
                                 </td>
+                                <td> {{ $graph->category }} </td>
                                 <td>
                                     @if($graph->content != null)
                                         {{ $graph->content }}

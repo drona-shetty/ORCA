@@ -10,5 +10,5 @@ class Graphs extends Model
     use HasFactory;
 
     protected $table = 'graphs_page';
-    protected $fillable = ['image', 'content', 'sequence_no', 'name', 'designation', 'facebook', 'twitter', 'instagram', 'linkedin'];
+    protected $fillable = ['image', 'content', 'sequence_no', 'category', 'name', 'designation', 'facebook', 'twitter', 'instagram', 'linkedin'];
 }

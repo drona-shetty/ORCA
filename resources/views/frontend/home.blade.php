@@ -112,7 +112,7 @@
         }
     </style>
 
-    <div class='popup-onload'>
+    <div class='popup-onload d-none'>
         <div class='cnt223'>
             <!-- Add the close symbol (X) -->
             <span class="close x">X</span>

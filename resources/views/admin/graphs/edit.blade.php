@@ -46,6 +46,41 @@
                         <input type="text" class="form-control" id="designation" name="designation" value="{{$graph->designation}}">
                     </div>
                     <div class="col-12 col-md-6">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">Select Category</option>
+
+                            @php
+                                $selectedCategory = old('category', $graph->category);
+                            @endphp
+
+                            <option value="Senior Leadership"
+                                {{ $selectedCategory == 'Senior Leadership' ? 'selected' : '' }}>
+                                Senior Leadership
+                            </option>
+
+                            <option value="Research Staff"
+                                {{ $selectedCategory == 'Research Staff' ? 'selected' : '' }}>
+                                Research Staff
+                            </option>
+
+                            <option value="Consultants"
+                                {{ $selectedCategory == 'Consultants' ? 'selected' : '' }}>
+                                Consultants
+                            </option>
+
+                            <option value="Interns"
+                                {{ $selectedCategory == 'Interns' ? 'selected' : '' }}>
+                                Interns
+                            </option>
+
+                            <option value="Other Staff"
+                                {{ $selectedCategory == 'Other Staff' ? 'selected' : '' }}>
+                                Other Staff
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
                         <label for="facebook" class="form-label">Facebook(Link)(Optional)</label>
                         <input type="text" class="form-control" id="facebook" name="facebook" value="{{$graph->facebook}}">
                     </div>

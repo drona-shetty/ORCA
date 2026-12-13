@@ -33,6 +33,7 @@ class GraphsController extends Controller
             'image' => 'required|image',
             'name' => 'required',
             'designation' => 'required',
+            'category' => 'required',
         ]);
 
         $request = request()->all();
@@ -43,6 +44,10 @@ class GraphsController extends Controller
 
         if (isset($request['sequence']) && !empty($request['sequence'])) {
             $request['sequence_no'] = $request['sequence'];
+        }
+
+        if (isset($request['category']) && !empty($request['category'])) {
+            $request['category'] = $request['category'];
         }
 
         if (isset($request['content']) && !empty($request['content'])) {
@@ -126,6 +131,7 @@ class GraphsController extends Controller
             'sequence' => 'required',
             'name' => 'required',
             'designation' => 'required',
+            'category' => 'required',
         ]);
 
         $Graph = Graphs::where('id', $id);
@@ -185,6 +191,7 @@ class GraphsController extends Controller
             'twitter' => $request['twitter'],
             'instagram' => $request['instagram'],
             'linkedin' => $request['linkedin'],
+            'category' => $request['category'],
         ]);
 
         return redirect('yn-admin/graphsPage')
