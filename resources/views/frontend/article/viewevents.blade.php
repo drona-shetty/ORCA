@@ -53,14 +53,14 @@
 .orca-speakers-heading{margin-bottom:22px}
 .orca-speakers-title{font-size:27px;line-height:1.1;font-weight:750;margin:0;color:#171717}
 .orca-speakers-grid{display:flex;flex-direction:column;gap:22px}
-.orca-speaker-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;min-width:0;padding-bottom:20px;border-bottom:1px solid #d9d9cf}
+.orca-speaker-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;min-width:0;padding-bottom:20px;border-bottom:1px solid #d9d9cf}
 .orca-speaker-avatar-link{display:block;width:76px;height:76px;border-radius:50%;overflow:hidden;flex-shrink:0}
 .orca-speaker-image,.orca-speaker-placeholder{width:76px;height:76px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#e8e8e0;color:#777;font-size:27px}
 .orca-speaker-details{min-width:0}
 .orca-speaker-name{font-size:16px;line-height:1.3;font-weight:750;margin:0 0 6px;color:#171717}
 .orca-speaker-name a{color:inherit;text-decoration:none;transition:color .2s ease}
 .orca-speaker-name a:hover{color:#e31f24}
-.orca-speaker-bio{font-size:12px;line-height:1.6;color:#555;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.orca-speaker-bio{font-size:12px;line-height:1.6;color:#555;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:991px){.orca-event-layout{grid-template-columns:minmax(0,1fr) 270px;gap:32px}}
 @media(max-width:767px){.orca-event-hero{min-height:450px}.orca-event-layout{grid-template-columns:1fr;gap:48px}.orca-speakers{position:static;border-top:1px solid #d9d9cf;padding-top:28px}.orca-speakers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.orca-speaker-card{grid-template-columns:64px minmax(0,1fr);gap:11px}.orca-speaker-avatar-link,.orca-speaker-image,.orca-speaker-placeholder{width:64px;height:64px}}
 @media(max-width:575px){.orca-event-hero{min-height:420px}.orca-event-hero-inner{padding:80px 0 48px}.orca-event-main{padding:45px 0 60px}.orca-speakers-grid{grid-template-columns:1fr;gap:16px}}
