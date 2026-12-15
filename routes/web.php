@@ -250,6 +250,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
             'orcafiles' => OrcaFileController::class,
         ]);
 
+        // Individual event page speakers (separate from GCNS speaker records)
+        Route::resource('event-page-speakers', \\App\\Http\\Controllers\\EventPageSpeakerController::class)->except(['create', 'show']);
+
         //Consultancy
         Route::prefix('consultancy')->group(function(){
             Route::controller(ConsultancyController::class)->group(function(){

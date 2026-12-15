@@ -488,6 +488,17 @@
             </li><!-- End GCNS 23 Nav -->
 
             <li class="nav-item">
+                @if (str_contains(url()->current(), '/yn-admin/event-page-speakers'))
+                    <a class="nav-link" href="{{ url('yn-admin/event-page-speakers') }}">
+                @else
+                    <a class="nav-link collapsed" href="{{ url('yn-admin/event-page-speakers') }}">
+                @endif
+                <i class="bi bi-person-lines-fill"></i>
+                <span>Event Page Speakers</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
                 @if (str_contains(url()->current(), '/yn-admin/orcafiles'))
                     <a class="nav-link" data-bs-target="#orcafiles-nav" data-bs-toggle="collapse" href="#"
                         aria-expanded="true">

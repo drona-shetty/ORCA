@@ -31,4 +31,11 @@ class Article extends Model
     {
         return $this->belongsToMany(Tag::class, 'article_tag', 'article_id', 'tag_id');
     }
+
+    public function eventPageSpeakers()
+    {
+        return $this->hasMany(EventPageSpeaker::class, 'article_id')
+            ->orderBy('sequence_no')
+            ->orderBy('id');
+    }
 }
