@@ -41,6 +41,7 @@
     }
     .orca-special-kicker:before { content: ""; width: 34px; height: 2px; background: #e31f24; }
     .orca-special-hero h1 {
+        font-family: "Montserrat", sans-serif;
         max-width: 900px;
         color: #fff;
         font-size: clamp(42px, 6vw, 76px);
