@@ -52,10 +52,7 @@
     .mc-article a{color:inherit}
     .mc-article-hero{background:#f5f5f1;padding:42px 0 52px;border-bottom:1px solid #e6e6e1}
     .mc-article-hero-inner{max-width:1080px;margin:0 auto;padding:0 24px}
-    .mc-back{display:inline-flex;align-items:center;gap:9px;color:#555!important;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:42px}
-    .mc-back:before{content:"←";font-size:17px;color:#e31f24}
-    .mc-label{display:flex;align-items:center;gap:10px;color:#e31f24;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;margin-bottom:18px}
-    .mc-label:before{content:"";width:28px;height:2px;background:#e31f24}
+    .mc-title-rule{width:34px;height:3px;background:#e31f24;margin:0 0 22px}
     .mc-article-title{max-width:940px;margin:0 0 18px;color:#151515;font-family:var(--secondary-font,"Proxima Nova",sans-serif);font-size:clamp(34px,5vw,62px);font-weight:750;letter-spacing:-.035em;line-height:1.04}
     .mc-article-subtitle{max-width:850px;margin:0;color:#5d6064;font-size:clamp(16px,1.7vw,20px);line-height:1.65}
     .mc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:27px;color:#666;font-size:12px}
@@ -74,7 +71,7 @@
     .mc-feature-action:hover{background:#e31f24;color:#fff!important}
     .mc-caption{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:12px 2px 0;color:#777;font-size:11px;line-height:1.6}
     .mc-caption strong{color:#444;font-weight:700}
-    .mc-content-layout{max-width:1180px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:minmax(0,760px) 230px;gap:70px;align-items:start}
+    .mc-content-layout{max-width:1280px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:42px minmax(0,760px) 230px;gap:42px;align-items:start}
     .mc-content{min-width:0;color:#282828;font-size:16px;line-height:1.9}
     .mc-introduction{font-size:18px;line-height:1.8;color:#424242;margin:0 0 34px;padding-left:20px;border-left:3px solid #e31f24}
     .mc-content p{margin:0 0 22px;color:#333;line-height:1.9}
@@ -92,12 +89,14 @@
     .mc-content th,.mc-content td{padding:10px 12px;border:1px solid #deded8;text-align:left}
     .mc-content th{background:#f3f3ef;font-weight:700}
     .mc-content .table-scroll{overflow-x:auto;width:100%}
-    .mc-sidebar{position:sticky;top:110px}
+    .mc-share-sidebar{position:sticky;top:110px;grid-column:1;grid-row:1;align-self:start}
+    .mc-share-sidebar .mc-share{display:flex;flex-direction:column;align-items:center;gap:17px}
+    .mc-share-sidebar .mc-share a{width:28px;height:28px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#333;font-size:16px}
+    .mc-share-sidebar .mc-share a:hover{color:#e31f24}
+    .mc-share-sidebar .mc-share-line{display:block;width:1px;height:38px;background:#333;margin-top:2px}
+    .mc-sidebar{position:sticky;top:110px;grid-column:3;grid-row:1}
     .mc-sidebar-block{padding:18px 0;border-top:2px solid #e31f24;margin-bottom:26px}
     .mc-sidebar-title{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#777;margin:0 0 14px}
-    .mc-share{display:flex;gap:9px}
-    .mc-share a{width:34px;height:34px;border:1px solid #deded8;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#444}
-    .mc-share a:hover{background:#e31f24;border-color:#e31f24;color:#fff}
     .mc-author{display:flex;gap:12px;align-items:center;margin-bottom:15px}
     .mc-author img{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#eee}
     .mc-author-name{font-size:13px;font-weight:700;margin:0 0 3px}
@@ -119,16 +118,15 @@
     .mc-related-card h3{font-size:16px;line-height:1.4;margin:9px 0 0;color:#222}
     .mc-related-card h3 a{text-decoration:none}
     .mc-related-card h3 a:hover{color:#e31f24}
-    @media(max-width:900px){.mc-content-layout{grid-template-columns:minmax(0,1fr);gap:28px}.mc-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.mc-sidebar-block{margin:0}}
-    @media(max-width:640px){.mc-article-hero{padding:28px 0 35px}.mc-back{margin-bottom:30px}.mc-article-hero-inner,.mc-feature,.mc-content-layout,.mc-related-inner{padding-left:18px;padding-right:18px}.mc-feature{padding-top:22px}.mc-feature-actions{top:9px;right:9px}.mc-feature-action{padding:8px 10px;font-size:10px}.mc-feature-action span{display:none}.mc-content-layout{padding-top:34px;padding-bottom:48px}.mc-content{font-size:15px}.mc-sidebar{grid-template-columns:1fr}.mc-related{padding:42px 0}.mc-related-grid{grid-template-columns:1fr}.mc-related-card-image{height:205px}.mc-related-heading{align-items:start;flex-direction:column}}
+    @media(max-width:900px){.mc-content-layout{grid-template-columns:minmax(0,1fr);gap:28px}.mc-share-sidebar{position:static;grid-column:1;grid-row:auto}.mc-share-sidebar .mc-share{flex-direction:row;justify-content:flex-start;gap:16px}.mc-share-sidebar .mc-share-line{width:38px;height:1px;margin:0 0 0 2px}.mc-sidebar{position:static;grid-column:1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.mc-sidebar-block{margin:0}}
+    @media(max-width:640px){.mc-article-hero{padding:28px 0 35px}.mc-title-rule{margin-bottom:18px}.mc-article-hero-inner,.mc-feature,.mc-content-layout,.mc-related-inner{padding-left:18px;padding-right:18px}.mc-feature{padding-top:22px}.mc-feature-actions{top:9px;right:9px}.mc-feature-action{padding:8px 10px;font-size:10px}.mc-feature-action span{display:none}.mc-content-layout{padding-top:34px;padding-bottom:48px}.mc-content{font-size:15px}.mc-sidebar{grid-template-columns:1fr}.mc-related{padding:42px 0}.mc-related-grid{grid-template-columns:1fr}.mc-related-card-image{height:205px}.mc-related-heading{align-items:start;flex-direction:column}}
     @media print{.mc-back,.mc-feature-actions,.mc-sidebar,.mc-related{display:none!important}.mc-article-hero{background:#fff;padding:20px 0}.mc-content-layout{display:block;padding:20px 0}.mc-feature{padding:15px 0}}
 </style>
 
 <main class="mc-article">
     <header class="mc-article-hero">
         <div class="mc-article-hero-inner">
-            <a class="mc-back" href="{{ url('category/mapping-china') }}">Back to Mapping China</a>
-            <div class="mc-label">Mapping China · ORCA Research</div>
+            <div class="mc-title-rule" aria-hidden="true"></div>
             <h1 class="mc-article-title">{{ $article->title }}</h1>
             @if($article->subtitle)
                 <p class="mc-article-subtitle">{{ $article->subtitle }}</p>
@@ -176,6 +174,14 @@
     @endif
 
     <section class="mc-content-layout">
+        <aside class="mc-share-sidebar" aria-label="Share this article">
+            <div class="mc-share">
+                <a href="https://www.facebook.com/sharer.php?u={{ urlencode(url()->current()) }}" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/share?text={{ urlencode($article->title) }}&url={{ urlencode(url()->current()) }}" aria-label="Share on X"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ urlencode(url()->current()) }}" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <span class="mc-share-line" aria-hidden="true"></span>
+            </div>
+        </aside>
         <article class="mc-content">
             @if($article->introduction)
                 <p class="mc-introduction">{{ $article->introduction }}</p>
@@ -185,15 +191,6 @@
         </article>
 
         <aside class="mc-sidebar">
-            <div class="mc-sidebar-block">
-                <h2 class="mc-sidebar-title">Share this map</h2>
-                <div class="mc-share">
-                    <a href="https://www.facebook.com/sharer.php?u={{ urlencode(url()->current()) }}" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://twitter.com/intent/tweet?text={{ urlencode($article->title) }}&url={{ urlencode(url()->current()) }}" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url()->current()) }}" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://api.whatsapp.com/send?text={{ urlencode($article->title . ' ' . url()->current()) }}" aria-label="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                </div>
-            </div>
             @if($authors->isNotEmpty())
                 <div class="mc-sidebar-block">
                     <h2 class="mc-sidebar-title">Contributors</h2>
