@@ -1,618 +1,400 @@
 @extends('web')
-@section('title', $category->category . ' | Organisation for Research on China and Asia')
-@section('meta_keywords', 'ORCA')
-@section('meta_description', 'ORCA')
+
+@section('title', 'Conversations in Chinese Media (CiCM) | ORCA')
+@section('meta_keywords', 'Conversations in Chinese Media, CiCM, China media, Chinese media monitoring, ORCA')
+@section('meta_description', 'Conversations in Chinese Media (CiCM) is ORCA’s daily media monitor, tracking and contextualising important conversations across Chinese media.')
 
 @section('content')
-    <style>
-        .shock-header .navbar .navbar-nav .nav-link {
-            color: black !important;
-        }
+@php
+    $cicmArticles = collect($articles ?? []);
+    $featured = $cicmArticles->first();
+    $archiveArticles = $cicmArticles->skip(1)->values();
+    $editorialTeam = $users ?? collect();
+    $years = $archiveArticles->map(function ($article) {
+        return \Carbon\Carbon::parse($article->created_at)->format('Y');
+    })->unique()->sortDesc()->values();
+@endphp
 
-        #overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #000;
-            filter: alpha(opacity=70);
-            -moz-opacity: 0.7;
-            -khtml-opacity: 0.7;
-            opacity: 0.7;
-            z-index: 100;
-            display: none;
-        }
+<style>
+    .cicm-page {
+        --cicm-red: #e31f24;
+        --cicm-ink: #171717;
+        --cicm-muted: #777;
+        color: var(--cicm-ink);
+        background: #fff;
+        font-size: 15px;
+    }
+    .cicm-page * { box-sizing: border-box; }
+    .cicm-page a { text-decoration: none; }
+    .cicm-page .cicm-container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .cicm-kicker {
+        display: inline-flex; align-items: center; gap: 10px;
+        color: var(--cicm-red); font-size: 11px; font-weight: 800;
+        letter-spacing: .16em; text-transform: uppercase;
+    }
+    .cicm-kicker:before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    .cicm-hero { padding: 76px 0 64px; background: #f5f5f3; border-bottom: 1px solid #e6e6e6; }
+    .cicm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .65fr); gap: 70px; align-items: end; }
+    .cicm-hero h1 {
+        max-width: 850px; margin: 20px 0 18px; color: #111;
+        font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+        font-size: clamp(54px, 8vw, 100px); line-height: .88;
+        letter-spacing: .025em; text-transform: uppercase;
+    }
+    .cicm-hero h1 span { color: var(--cicm-red); }
+    .cicm-hero-copy { max-width: 700px; margin: 0; color: #555; font-size: 17px; line-height: 1.8; }
+    .cicm-hero-aside { padding: 22px 0 4px 24px; border-left: 2px solid var(--cicm-red); }
+    .cicm-hero-aside strong { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .cicm-hero-aside p { margin: 0; color: #666; font-size: 13px; line-height: 1.8; }
+    .cicm-hero-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; }
+    .cicm-text-link { display: inline-flex; align-items: center; gap: 9px; color: #111; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .cicm-text-link:hover { color: var(--cicm-red); }
+    .cicm-text-link i { color: var(--cicm-red); }
+    .cicm-section { padding: 76px 0; }
+    .cicm-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .cicm-section-heading h2 { margin: 10px 0 0; font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+    .cicm-section-heading p { max-width: 440px; margin: 0; color: var(--cicm-muted); line-height: 1.7; }
+    .cicm-featured { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); min-height: 430px; background: #171717; color: #fff; }
+    .cicm-featured-image { min-height: 430px; overflow: hidden; background: #292929; }
+    .cicm-featured-image img { width: 100%; height: 100%; min-height: 430px; object-fit: cover; display: block; transition: transform .6s ease; }
+    .cicm-featured:hover .cicm-featured-image img { transform: scale(1.025); }
+    .cicm-featured-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 58px); }
+    .cicm-featured-content .cicm-kicker { color: #ff666a; }
+    .cicm-featured-content h3 { margin: 20px 0 14px; font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: clamp(34px, 4vw, 49px); line-height: 1.03; letter-spacing: .025em; }
+    .cicm-featured-content h3 a { color: #fff; }
+    .cicm-featured-content h3 a:hover { color: #ff777b; }
+    .cicm-featured-content > p { color: #c6c6c6; line-height: 1.8; }
+    .cicm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; color: #aaa; font-size: 12px; }
+    .cicm-meta a { color: inherit; }
+    .cicm-meta a:hover { color: #fff; }
+    .cicm-meta img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 6px; }
+    .cicm-featured-cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 25px; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .cicm-featured-cta i { color: #ff666a; }
+    .cicm-archive-section { background: #f5f5f3; }
+    .cicm-archive-tools { display: grid; grid-template-columns: minmax(220px, 1fr) 180px; gap: 12px; margin-bottom: 25px; }
+    .cicm-archive-tools input, .cicm-archive-tools select {
+        width: 100%; min-height: 48px; padding: 0 15px; border: 1px solid #d8d8d8;
+        border-radius: 0; background: #fff; color: #222; font: inherit; outline: none;
+    }
+    .cicm-archive-tools input:focus, .cicm-archive-tools select:focus { border-color: var(--cicm-red); }
+    .cicm-archive-list { border-top: 1px solid #d7d7d7; }
+    .cicm-article-row { display: grid; grid-template-columns: 100px minmax(0, 1fr) 120px; gap: 24px; align-items: center; padding: 23px 0; border-bottom: 1px solid #d7d7d7; }
+    .cicm-article-date { color: var(--cicm-red); font-size: 11px; font-weight: 800; letter-spacing: .08em; line-height: 1.6; text-transform: uppercase; }
+    .cicm-article-row h3 { margin: 0 0 7px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+    .cicm-article-row h3 a { color: #171717; }
+    .cicm-article-row h3 a:hover { color: var(--cicm-red); }
+    .cicm-article-row p { margin: 0; color: #777; font-size: 13px; line-height: 1.65; }
+    .cicm-article-arrow { justify-self: end; color: #999; font-size: 18px; }
+    .cicm-article-row:hover .cicm-article-arrow { color: var(--cicm-red); transform: translateX(4px); }
+    .cicm-empty { padding: 35px 0; color: #777; text-align: center; }
+    .cicm-load-more { display: inline-flex; align-items: center; justify-content: center; min-width: 180px; min-height: 48px; margin-top: 28px; padding: 0 24px; border: 1px solid #222; background: transparent; color: #222; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+    .cicm-load-more:hover { border-color: var(--cicm-red); background: var(--cicm-red); color: #fff; }
+    .cicm-pdf-section { background: #171717; color: #fff; }
+    .cicm-pdf-section .cicm-section-heading h2 { color: #fff; }
+    .cicm-pdf-section .cicm-section-heading p { color: #aaa; }
+    .cicm-pdf-list { border-top: 1px solid #444; }
+    .cicm-pdf-month { border-bottom: 1px solid #444; }
+    .cicm-pdf-month summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px 4px; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
+    .cicm-pdf-month summary::-webkit-details-marker { display: none; }
+    .cicm-pdf-month summary:after { content: "+"; color: #ff666a; font-size: 23px; font-weight: 400; }
+    .cicm-pdf-month[open] summary:after { content: "−"; }
+    .cicm-pdf-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; padding: 0 0 20px; }
+    .cicm-pdf-days a { display: flex; justify-content: space-between; gap: 8px; padding: 12px; background: #242424; color: #ddd; font-size: 12px; }
+    .cicm-pdf-days a:hover { background: #303030; color: #fff; }
+    .cicm-pdf-days i { color: #ff666a; }
+    .cicm-team-section { padding: 70px 0; border-top: 1px solid #eee; }
+    .cicm-team-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+    .cicm-team-member { min-width: 0; text-align: center; }
+    .cicm-team-member img { display: block; width: 104px; height: 104px; margin: 0 auto 15px; border-radius: 50%; object-fit: cover; background: #eee; }
+    .cicm-team-member h3 { margin: 0; font-size: 14px; line-height: 1.4; }
+    .cicm-team-member h3 a { color: #171717; }
+    .cicm-team-member h3 a:hover { color: var(--cicm-red); }
+    .cicm-team-member span { display: block; margin-top: 5px; color: #888; font-size: 11px; }
+    .cicm-newsletter { padding: 34px 0; background: var(--cicm-red); color: #fff; }
+    .cicm-newsletter-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .cicm-newsletter h2 { margin: 0 0 5px; font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: 34px; letter-spacing: .04em; }
+    .cicm-newsletter p { margin: 0; color: rgba(255,255,255,.85); font-size: 13px; }
+    .cicm-newsletter form { display: flex; width: min(440px, 100%); }
+    .cicm-newsletter input { flex: 1; min-width: 0; height: 46px; padding: 0 13px; border: 0; border-radius: 0; font: inherit; }
+    .cicm-newsletter button { height: 46px; padding: 0 18px; border: 1px solid #fff; background: #171717; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; cursor: pointer; }
+    .cicm-newsletter button:hover { background: #333; }
+    @media (max-width: 991px) {
+        .cicm-hero-grid { grid-template-columns: 1fr; gap: 30px; }
+        .cicm-hero-aside { max-width: 500px; }
+        .cicm-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 30px; }
+        .cicm-pdf-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+        .cicm-page .cicm-container { width: min(100% - 32px, 600px); }
+        .cicm-hero { padding: 54px 0 45px; }
+        .cicm-hero h1 { font-size: clamp(49px, 15vw, 76px); }
+        .cicm-hero-copy { font-size: 15px; }
+        .cicm-section { padding: 52px 0; }
+        .cicm-section-heading { display: block; }
+        .cicm-section-heading p { margin-top: 14px; }
+        .cicm-featured { grid-template-columns: 1fr; }
+        .cicm-featured-image, .cicm-featured-image img { min-height: 260px; max-height: 300px; }
+        .cicm-featured-content { padding: 28px 23px 32px; }
+        .cicm-archive-tools { grid-template-columns: 1fr; }
+        .cicm-article-row { grid-template-columns: 72px minmax(0, 1fr); gap: 13px; padding: 19px 0; }
+        .cicm-article-row h3 { font-size: 16px; }
+        .cicm-article-row p { font-size: 12px; }
+        .cicm-article-arrow { display: none; }
+        .cicm-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 15px; }
+        .cicm-team-member img { width: 88px; height: 88px; }
+        .cicm-pdf-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cicm-newsletter-inner { display: block; }
+        .cicm-newsletter form { margin-top: 18px; }
+    }
+</style>
 
-        .popup-onload {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: fixed;
-            z-index: 101;
-            background: #000000b0;
-        }
-
-        .cnt223 {
-            min-width: 600px;
-            width: 80%;
-            max-width: 800px;
-            /* Added to limit the maximum width for larger screens */
-            min-height: auto;
-            margin: 100px auto;
-            background: #030303;
-            position: relative;
-            z-index: 103;
-            padding: 15px 35px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px #000;
-        }
-
-        /* Add the following CSS */
-        .cnt223 input[type="text"],
-        .cnt223 input[type="email"] {
-            color: white !important;
-        }
-
-        .cnt223 label {
-            color: white !important;
-        }
-
-        .cnt223 input[type="text"]::placeholder,
-        .cnt223 input[type="email"]::placeholder {
-            color: white !important;
-        }
-
-        .cnt223 .x {
-            position: absolute;
-            top: 10px;
-            padding: 0.5rem;
-            right: 10px;
-            font-size: 24px;
-            color: white;
-            cursor: pointer;
-        }
-
-        @media (max-width: 767px) {
-            .popup-onload {
-                align-items: center;
-            }
-
-            .cnt223 {
-                min-width: 100%;
-                width: 90%;
-                margin: auto;
-            }
-        }
-    </style>
-
-    <div class='popup-onload'>
-        <div class='cnt223'>
-
-            <!-- Add the close symbol (X) -->
-            <span class="close x">X</span>
-
-            <div class="row mt-4 mb-4 m-1">
-                <div class="col-12 col-md-6 align-h-center align-v-center">
-                    <!-- Intro -->
-                    <div class="side-intro">
-                        <h2 class="title white">
-
-                            <span class="text-2 text-style-10 text-italic">Subscribe now to our <mark
-                                    class="animated-underline primary">newsletter</mark> !</span>
-                        </h2>
-                        <div class="description gray">
-                            <p class="graycolor">Subscribe to our newsletter and follow our content closely.<br>Receive news
-                                based on what has to do with you.</p>
-                            <p>
-
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 align-h-center align-v-center">
-                    <!-- Form -->
-                    <div class="form-area scheme-2 primary">
-                        <form method="post" action="{{ url('add-subscriber') }}"
-                            class="form-fields needs-validation ajax-form" novalidate="novalidate">
-                            @csrf
-                            <div class="form-row row">
-                                <div class="form-col form-floating col-12 col-md-6">
-                                    <input type="text" name="name" id="name" class="form-control"
-                                        placeholder="Name" required="required">
-                                    <label for="InputFloatingName" class="form-label">Name</label>
-                                    <div class="invalid-feedback">Please enter your name.</div>
-                                    <div class="valid-feedback">Looks good.</div>
-                                </div>
-                                <div class="form-col form-floating col-12 col-md-6">
-                                    <input type="email" name="email" id="email" class="form-control"
-                                        placeholder="name@example.com" required="required">
-                                    <label for="InputFloatingEmail" class="form-label">Email</label>
-                                    <div class="invalid-feedback">Please enter a valid email address.</div>
-                                    <div class="valid-feedback">Looks good.</div>
-                                </div>
-                            </div>
-                            <!-- <div class="form-row row">
-                                                   <div class="form-col col-12">
-                                                      <div class="form-check">
-                                                         <input type="checkbox" name="terms" id="InputCheckbox" class="form-check-input" required="required">
-                                                         <label class="form-label form-check-label" for="InputCheckbox">
-                                                         I agree to the <a href="#" class="link white primary-hover"><u>terms of use</u>.</a>
-                                                         </label>
-                                                         <div class="invalid-feedback">Please accept the terms to continue.</div>
-                                                      </div>
-                                                   </div>
-                                                </div> -->
-                            <div class="form-row row">
-                                <div class="form-col form-floating col-12">
-                                    <!-- Button -->
-                                    <button type="submit" id="popup-box-dismiss"
-                                        class="button arrow-button next scheme-2 primary">
-                                        <span class="arrow">
-                                            <span class="item"></span>
-                                            <span class="item"></span>
-                                        </span>
-                                        <span class="line"></span>
-                                        <span class="text">SUBSCRIBE</span>
-                                    </button>
-
-                                </div>
-                            </div>
-
-                            <!--
-                                                   <span class="form-alert success">Your have subscribed successfully. Thanks.</span>
-                                                   <span class="form-alert error">Your have subscribed successfully. Thanks.</span>
-                                                   -->
-                        </form>
-
-                    </div>
+<div class="cicm-page">
+    <header class="cicm-hero">
+        <div class="cicm-container cicm-hero-grid">
+            <div>
+                <span class="cicm-kicker">ORCA Research · Daily Media Monitor</span>
+                <h1>Conversations<br>in Chinese <span>Media</span></h1>
+                <p class="cicm-hero-copy">
+                    {{ $category->title ?: 'A daily window into the conversations shaping China’s media landscape. CiCM tracks, translates and contextualises important stories and debates across Chinese-language media.' }}
+                </p>
+                <div class="cicm-hero-links">
+                    <a class="cicm-text-link" href="#cicm-latest">Read the latest <i class="fa-solid fa-arrow-right"></i></a>
+                    <a class="cicm-text-link" href="#cicm-archive">Explore the archive <i class="fa-solid fa-arrow-down"></i></a>
                 </div>
             </div>
-
+            <aside class="cicm-hero-aside">
+                <strong>Conversations in Chinese Media (CiCM)</strong>
+                <p>An ORCA media-monitoring initiative bringing key Chinese media conversations into focus for readers, researchers and policymakers.</p>
+            </aside>
         </div>
-    </div>
+    </header>
 
-    <!-- Featured -->
-    <section class="shock-section has-holder pb-4 pt-2 gray-10">
-        <div class="container">
-            <div class="row g-0">
-
-                {{-- Intro --}}
-                <div class="col-12">
-                    <div class="basic-intro text-center mb-35">
-                        <h2 class="title black">
-                            <span class="text-1 text-style-5">
-                                {{ $category->category ?? '' }}
-                            </span>
-                        </h2>
-
-                        <div class="description gray">
-                            <p>{{ $category->title ?? '' }}</p>
-
-                            <p>
-                                CiCM Editorial Team:
-                                <span>
-                                    @foreach (($users ?? collect()) as $user)
-                                        @if ($user->meta && $user->meta->slug)
-                                            <a href="{{ url('author/' . $user->meta->slug) }}">
-                                                {{ $user->name }}
-                                            </a>
-                                        @else
-                                            {{ $user->name }}
-                                        @endif
-                                        @if (!$loop->last), @endif
-                                    @endforeach
-                                </span>
-                            </p>
-
-                            <p><a href="#archive">Click here</a> to explore our archives</p>
-                        </div>
+    @if ($featured)
+        @php
+            $featuredAuthor = $featured->authors->first();
+            $featuredAuthorMeta = $featuredAuthor ? $featuredAuthor->meta : null;
+        @endphp
+        <section class="cicm-section" id="cicm-latest">
+            <div class="cicm-container">
+                <div class="cicm-section-heading">
+                    <div>
+                        <span class="cicm-kicker">The latest edition</span>
+                        <h2>In focus</h2>
                     </div>
+                    <p>Our most recent selection from the Chinese media landscape.</p>
                 </div>
-
-                {{-- Featured Article --}}
-                @if (!empty($articles) && isset($articles[0]))
-                    @php
-                        $featured = $articles[0];
-                        $author = $featured->authors->first();
-                        $authorMeta = $author ? $author->meta : null;
-                    @endphp
-
-                    <div class="col-12">
-                        <div class="card has-full-image is-featured-left small-shadow rounded parent">
-
-                            <div class="image-wrapper hover-up-down">
-                                <img src="{{ asset('images/article/' . $featured->title_image) }}"
-                                    alt="{{ $featured->title }}" class="image" loading="lazy" />
-                            </div>
-
-                            <div class="card-body align-v-bottom">
-                                <div class="holder">
-
-                                    <a href="{{ url('category/' . $category->slug) }}" class="link">
-                                        <span class="badge primary-50 primary-hover">
-                                            <span class="badge-text white white-hover">
-                                                {{ $category->category }}
-                                            </span>
-                                        </span>
-                                    </a>
-
-                                    <a href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}">
-                                        <h3 class="title text-style-9 white">
-                                            {{ $featured->title }}
-                                        </h3>
-                                    </a>
-
-                                    <p class="description line-clamp-3">
-                                        {{ $featured->subtitle }}
-                                    </p>
-
-                                    <hr class="gray-25">
-
-                                    <div class="card-metadata">
-                                        @if ($author && $authorMeta)
-                                            <div class="item">
-                                                <a href="{{ url('author/' . $authorMeta->slug) }}"
-                                                    class="link gray primary-hover d-flex">
-                                                    <x-webp-image width="25"
-                                                        style="margin-right:5px;border-radius:50%;"
-                                                        src="{{ asset('images/author/' . $authorMeta->avatar) }}"
-                                                        alt="{{ $author->name }}" />
-                                                    {{ $author->name }}
-                                                </a>
-                                            </div>
-                                        @endif
-
-                                        <div class="item">
-                                            <span class="link gray">
-                                                <i class="fa-solid fa-calendar-days icon"></i>
-                                                {{ \Carbon\Carbon::parse($featured->created_at)->format('F j, Y') }}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="overlay black"></div>
-                            </div>
-                        </div>
-                    </div>
-                @endif
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Carousel -->
-    <section class="shock-section pt-4 pb-4 gray-10 js-auto-width">
-        <div class="container">
-            <div class="js-auto-width-wrapper">
-                <div class="vertical-tab scheme-1 primary">
-                    <!-- Tab navigation -->
-                    <ul id="v-tab" class="nav nav-pills" role="tablist" aria-orientation="vertical">
-                        <?php $i = 1; ?>
-                        @foreach ($monthsYearArticle as $articleKey => $articleValue)
-                            <li class="nav-item" role="presentation">
-                                <?php $activeClass = date('F Y') == $articleKey ? 'active' : ''; ?>
-                                <button id="v-{{ $i }}-tab" class="nav-link cicmTab" aria-selected="true"
-                                    aria-controls="v-{{ $i }}" data-bs-target="#v-{{ $i }}"
-                                    data-bs-toggle="tab" role="tab">
-                                    {{ $articleKey }}
-                                </button>
-                            </li>
-                            <?php $i++; ?>
-                        @endforeach
-                    </ul>
-                    <!-- Tab content -->
-                    <div class="tab-content pt-0 overflow-hidden">
-                        <?php $i = 1; ?>
-                        @foreach ($monthsYearArticle as $articleKey => $articleValue)
-                            <?php $activeClass = date('F Y') == $articleKey ? 'active' : ''; ?>
-                            <div id="v-{{ $i }}" class="tab-pane fade" role="tabpanel">
-                                <!-- Carousel -->
-                                <div class="swiper slider stretched-top has-navigation has-pagination stretched-side-on-mobile has-gap has-overflow-right has-drag-text scheme-{{ $i }} primary tertiary"
-                                    data-columns="3,2,1,1">
-                                    <div class="swiper-wrapper">
-                                        @foreach ($articleValue as $article)
-                                            <div class="swiper-slide">
-                                                <div class="card has-full-image vh-50 small-shadow rounded parent">
-                                                    <!-- Image -->
-                                                    <div class="image-wrapper hover-up-down">
-                                                        <x-webp-image
-                                                            src="{{ asset('images/article/' . $article->title_image) }}"
-                                                            alt="Image name" class="image" />
-                                                    </div>
-                                                    <!-- Body -->
-                                                    <div class="card-body align-v-bottom">
-                                                        <div class="holder">
-                                                            <a href="{{ url('category/' . $category->slug) }}"
-                                                                class="link">
-                                                                <span class="badge tertiary-50 tertiary-hover">
-                                                                    <span
-                                                                        class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                </span>
-                                                            </a>
-                                                            <a
-                                                                href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
-                                                                <h3 class="title text-style-12 white">
-                                                                    {{ $article->title }}</h3>
-                                                            </a>
-                                                            <p class="description line-clamp-3">{{ $article->subtitle }}
-                                                            </p>
-                                                            <hr class="gray-25">
-                                                            <!-- Metadata -->
-                                                            <?php
-                                                            $author = $article->authors->first();
-                                                            $author_meta = $author ? $author->meta : null; ?>
-                                                            <div class="card-metadata">
-                                                                <!-- <div class="item">
-                                                          <a href="{{ url('author/' . $author_meta->slug) }}" class="link gray tertiary-hover"><i class="fa-solid fa-user icon"></i>{{ $author->name }}</a>
-                                                        </div> -->
-                                                                <div class="item">
-                                                                    <a href="#" class="link gray tertiary-hover"><i
-                                                                            class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- Overlay -->
-                                                        <div class="overlay black"></div>
-                                                        <!-- Link -->
-                                                        <!-- <a href="#your-link" class="full-link"></a> -->
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    <div class="swiper-button-prev"></div>
-                                    <div class="swiper-button-next"></div>
-                                    <div class="swiper-pagination"></div>
-                                    <div class="drag-text">
-                                        <i class="fa-solid fa-arrow-left icon"></i>
-                                        <div class="text">Drag to navigate</div>
-                                        <i class="fa-solid fa-arrow-right icon"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php $i++; ?>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Faq -->
-    <section id="archive" class="shock-section has-holder pt-5 pb-5" style="background:#000;">
-        <div class="container max-w-85">
-            <!-- Intro -->
-            <div class="basic-intro mb-35 text-center">
-                <h2 class="title">
-                    <span class="text-1 d-block text-style-1 primary">CiCM Archive</span>
-                </h2>
-                <hr class="gray-25">
-            </div>
-            <!-- Collapse -->
-            <div class="collapsible max-w-100 mx-auto">
-
-                <!-- Monthly PDF archive: July 2021 through December 2025 -->
-                @php
-                    $startDate = strtotime('2025-12-31');
-                    $endDate = strtotime('2021-07-19');
-                    $currentDate = $startDate;
-                @endphp
-
-                @while ($currentDate >= $endDate)
-                    @php
-                        $year = date('Y', $currentDate);
-                        $month = date('F', $currentDate);
-                        $monthLower = date('M', $currentDate);
-                        $daysInMonth = cal_days_in_month(
-                            CAL_GREGORIAN,
-                            date('m', $currentDate),
-                            date('Y', $currentDate),
-                        );
-                    @endphp
-
-                    <div class="collapse-group">
-                        <a href="#collapse-{{ $monthLower . $year }}" class="collapse-toggle parent"
-                            aria-expanded="false" aria-controls="collapse-{{ $monthLower . $year }}"
-                            data-bs-toggle="collapse">
-                            <div class="collapse-button outline primary-25">
-                                <span class="arrow-button cross scheme-2 primary">
-                                    <span class="arrow">
-                                        <span class="item"></span>
-                                        <span class="item"></span>
-                                    </span>
-                                    <span class="line"></span>
-                                </span>
-                            </div>
-                            <h3 class="title text-style-11 white">{{ $month }} {{ $year }}</h3>
-                        </a>
-                        <hr class="gray-25">
-                        <div id="collapse-{{ $monthLower . $year }}" class="collapse-content collapse">
-                            <!-- month and year -->
-                            <div class="row g-2" data-display="{{ $daysInMonth }}" data-columns="3">
-                                <!-- Generated code for each day of the month -->
-                                <!-- Loop for generating code for each day -->
-                                @php
-                                    $currentDay = $daysInMonth;
-                                @endphp
-                                @while ($currentDay >= 1)
-                                    @if ($currentDate > $endDate)
-                                        <div class="col-12 col-md-6 col-lg-4">
-                                            <div class="card has-full-image vh-25 small-shadow rounded parent">
-                                                <!-- Body -->
-                                                <div class="card-body align-v-bottom">
-                                                    <div class="holder">
-                                                        @php
-                                                            $day = sprintf('%02d', $currentDay);
-                                                            $formattedMonth = sprintf('%02d', date('m', $currentDate));
-                                                        @endphp
-                                                        <h3 class="mb-0 text-style-9 white">
-                                                            {{ $day }}.{{ $formattedMonth }}.{{ $year }}
-                                                        </h3>
-                                                        <p class="white"></p>
-                                                        <!-- Button -->
-                                                        <a href="{{ asset('images/cicmpdf/' . $day . '.' . $formattedMonth . '.' . substr($year, -2) . '.pdf') }}"
-                                                            class="button mt-1 outline rounded primary primary-hover hover-up">
-
-                                                            <span class="button-text primary white-hover">Download</span>
-                                                            <span class="button-duocolor primary white-hover">
-                                                                <i
-                                                                    class="fa-solid fa-arrow-down button-icon white primary-hover"></i>
-                                                            </span>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <!-- Overlay -->
-                                                <div class="overlay secondary-25"></div>
-                                            </div>
-                                        </div>
+                <article class="cicm-featured">
+                    <a class="cicm-featured-image" href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}" aria-label="{{ $featured->title }}">
+                        <x-webp-image src="{{ asset('images/article/' . $featured->title_image) }}" alt="{{ $featured->title }}" loading="lazy" />
+                    </a>
+                    <div class="cicm-featured-content">
+                        <span class="cicm-kicker">{{ \Carbon\Carbon::parse($featured->created_at)->format('F j, Y') }}</span>
+                        <h3><a href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}">{{ $featured->title }}</a></h3>
+                        @if ($featured->subtitle)
+                            <p>{{ $featured->subtitle }}</p>
+                        @endif
+                        <div class="cicm-meta">
+                            @if ($featuredAuthor && $featuredAuthorMeta && $featuredAuthorMeta->slug)
+                                <a href="{{ url('author/' . $featuredAuthorMeta->slug) }}">
+                                    @if ($featuredAuthorMeta->avatar)
+                                        <x-webp-image src="{{ asset('images/author/' . $featuredAuthorMeta->avatar) }}" alt="{{ $featuredAuthor->name }}" />
                                     @endif
-                                    @php
-                                        $currentDay--;
-                                        $currentDate = strtotime('-1 day', $currentDate);
-                                    @endphp
-                                @endwhile
-                                <!-- End of loop -->
-                            </div>
+                                    {{ $featuredAuthor->name }}
+                                </a>
+                            @elseif ($featuredAuthor)
+                                <span>{{ $featuredAuthor->name }}</span>
+                            @endif
                         </div>
+                        <a class="cicm-featured-cta" href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}">Read the edition <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
-                @endwhile
+                </article>
+            </div>
+        </section>
+    @endif
 
+    <section class="cicm-section cicm-archive-section" id="cicm-archive">
+        <div class="cicm-container">
+            <div class="cicm-section-heading">
+                <div>
+                    <span class="cicm-kicker">Browse previous editions</span>
+                    <h2>From the archive</h2>
+                </div>
+                <p>Search previous CiCM editions by keyword or narrow the list by year.</p>
+            </div>
+
+            <div class="cicm-archive-tools">
+                <input type="search" id="cicm-search" placeholder="Search editions by title…" aria-label="Search CiCM editions">
+                <select id="cicm-year" aria-label="Filter editions by year">
+                    <option value="">All years</option>
+                    @foreach ($years as $year)
+                        <option value="{{ $year }}">{{ $year }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="cicm-archive-list" id="cicm-article-list">
+                @forelse ($archiveArticles as $article)
+                    <article class="cicm-article-row" data-title="{{ strtolower($article->title . ' ' . ($article->subtitle ?? '')) }}" data-year="{{ \Carbon\Carbon::parse($article->created_at)->format('Y') }}">
+                        <div class="cicm-article-date">{{ \Carbon\Carbon::parse($article->created_at)->format('d M Y') }}</div>
+                        <div>
+                            <h3><a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">{{ $article->title }}</a></h3>
+                            @if ($article->subtitle)
+                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->subtitle), 155) }}</p>
+                            @endif
+                        </div>
+                        <a class="cicm-article-arrow" href="{{ url('article/' . $article->id . '/' . $article->slug) }}" aria-label="Read {{ $article->title }}"><i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                @empty
+                    <p class="cicm-empty">There are no previous editions to display yet.</p>
+                @endforelse
+            </div>
+
+            @if ($archiveArticles->isNotEmpty())
+                <div class="text-center">
+                    <button type="button" class="cicm-load-more" id="cicm-load-more">Load more editions</button>
+                </div>
+                <p class="cicm-empty" id="cicm-no-results" style="display:none;">No editions match your search.</p>
+            @endif
+        </div>
+    </section>
+
+    <section class="cicm-section cicm-pdf-section" id="cicm-pdf-archive">
+        <div class="cicm-container">
+            <div class="cicm-section-heading">
+                <div>
+                    <span class="cicm-kicker">Daily editions · PDF</span>
+                    <h2>CiCM PDF archive</h2>
+                </div>
+                <p>Access the daily PDF editions organised by month. Select a month to view available downloads.</p>
+            </div>
+
+            <div class="cicm-pdf-list">
+                @php
+                    $pdfStart = \Carbon\Carbon::create(2025, 12, 31);
+                    $pdfEnd = \Carbon\Carbon::create(2021, 7, 19);
+                    $pdfMonth = $pdfStart->copy()->startOfMonth();
+                @endphp
+                @while ($pdfMonth->greaterThanOrEqualTo($pdfEnd->copy()->startOfMonth()))
+                    @php
+                        $monthStart = $pdfMonth->copy()->startOfMonth();
+                        $monthEnd = $pdfMonth->copy()->endOfMonth();
+                        $firstDay = $monthStart->equalTo($pdfEnd->copy()->startOfMonth()) ? $pdfEnd->day : 1;
+                        $lastDay = $monthEnd->equalTo($pdfStart->copy()->startOfMonth()) ? $pdfStart->day : $monthEnd->day;
+                    @endphp
+                    <details class="cicm-pdf-month">
+                        <summary>{{ $pdfMonth->format('F Y') }}</summary>
+                        <div class="cicm-pdf-days">
+                            @for ($day = $lastDay; $day >= $firstDay; $day--)
+                                @php
+                                    $pdfDate = $pdfMonth->copy()->day($day);
+                                    $pdfName = $pdfDate->format('d.m.y') . '.pdf';
+                                @endphp
+                                <a href="{{ asset('images/cicmpdf/' . $pdfName) }}" target="_blank" rel="noopener">
+                                    <span>{{ $pdfDate->format('d M Y') }}</span><i class="fa-solid fa-download"></i>
+                                </a>
+                            @endfor
+                        </div>
+                    </details>
+                    @php $pdfMonth->subMonth(); @endphp
+                @endwhile
             </div>
         </div>
     </section>
+
+    @if ($editorialTeam->isNotEmpty())
+        <section class="cicm-team-section" id="cicm-team">
+            <div class="cicm-container">
+                <div class="cicm-section-heading">
+                    <div>
+                        <span class="cicm-kicker">The people behind CiCM</span>
+                        <h2>Editorial team</h2>
+                    </div>
+                    <p>Meet the team contributing to Conversations in Chinese Media.</p>
+                </div>
+                <div class="cicm-team-grid">
+                    @foreach ($editorialTeam as $member)
+                        @php $memberMeta = $member->meta; @endphp
+                        <div class="cicm-team-member">
+                            @if ($memberMeta && $memberMeta->slug)
+                                <a href="{{ url('author/' . $memberMeta->slug) }}" aria-label="View {{ $member->name }}'s profile">
+                                    @if ($memberMeta->avatar)
+                                        <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
+                                    @else
+                                        <img src="{{ asset('images/default-avatar.png') }}" alt="{{ $member->name }}">
+                                    @endif
+                                </a>
+                                <h3><a href="{{ url('author/' . $memberMeta->slug) }}">{{ $member->name }}</a></h3>
+                            @else
+                                @if ($memberMeta && $memberMeta->avatar)
+                                    <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
+                                @endif
+                                <h3>{{ $member->name }}</h3>
+                            @endif
+                            <span>CiCM Editorial Team</span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <section class="cicm-newsletter">
+        <div class="cicm-container cicm-newsletter-inner">
+            <div>
+                <h2>Stay connected with ORCA</h2>
+                <p>Subscribe to receive updates on our latest research and publications.</p>
+            </div>
+            <form method="post" action="{{ url('add-subscriber') }}">
+                @csrf
+                <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
+                <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+</div>
 @endsection
+
 @section('scripts')
-    <script>
-        $(document).ready(function() {
-            $('.ajax-form').submit(function(event) {
-                event.preventDefault(); // Prevent the default form submission
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const search = document.getElementById('cicm-search');
+        const year = document.getElementById('cicm-year');
+        const list = document.getElementById('cicm-article-list');
+        const loadMore = document.getElementById('cicm-load-more');
+        const noResults = document.getElementById('cicm-no-results');
 
-                // Perform AJAX form submission
-                $.ajax({
-                    url: $(this).attr('action'),
-                    type: $(this).attr('method'),
-                    data: $(this).serialize(),
-                    success: function(response) {
-                        // Handle the successful form submission here
-                        // You can display a success message or perform any other actions
+        if (!list) return;
 
-                        // Close the popup
-                        $('.popup-onload').hide();
-                        $('#overlay').hide();
-                    },
-                    error: function(error) {
-                        // Handle the form submission error here
-                        // You can display an error message or perform any other actions
-                    }
-                });
+        const rows = Array.from(list.querySelectorAll('.cicm-article-row'));
+        const pageSize = 9;
+        let visibleCount = pageSize;
+
+        function filterRows() {
+            const term = (search ? search.value : '').trim().toLowerCase();
+            const selectedYear = year ? year.value : '';
+            const matches = rows.filter(row => {
+                const matchesText = !term || row.dataset.title.includes(term);
+                const matchesYear = !selectedYear || row.dataset.year === selectedYear;
+                return matchesText && matchesYear;
             });
 
-            // Close the popup when the "Close" link is clicked
-            $('.close').click(function(event) {
-                event.preventDefault();
-                $('.popup-onload').hide();
-                $('#overlay').hide();
-            });
-        });
-    </script>
+            rows.forEach(row => row.style.display = 'none');
+            matches.slice(0, visibleCount).forEach(row => row.style.display = 'grid');
 
-    <script>
-        $(function() {
-            var overlay = $('<div id="overlay"></div>');
-            overlay.show();
-            overlay.appendTo(document.body);
-            $('.popup-onload').show();
-            $('.close').click(function() {
-                $('.popup-onload').hide();
-                overlay.appendTo(document.body).remove();
-                return false;
-            });
-
-
-
-
-            $('.x').click(function() {
-                $('.popup').hide();
-                overlay.appendTo(document.body).remove();
-                return false;
-            });
-        });
-    </script>
-
-    <script>
-        // Check if the popup should be shown
-        function shouldShowPopup() {
-            return !getCookie('subscribed');
-        }
-
-        // Set a cookie with the given name, value, and expiry days
-        function setCookie(name, value, days) {
-            var expires = '';
-            if (days) {
-                var date = new Date();
-                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-                expires = '; expires=' + date.toUTCString();
+            if (loadMore) {
+                loadMore.style.display = matches.length > visibleCount ? 'inline-flex' : 'none';
             }
-            document.cookie = name + '=' + (value || '') + expires + '; path=/';
-        }
-
-        // Get the value of the cookie with the given name
-        function getCookie(name) {
-            var nameEQ = name + '=';
-            var cookies = document.cookie.split(';');
-            for (var i = 0; i < cookies.length; i++) {
-                var cookie = cookies[i];
-                while (cookie.charAt(0) == ' ') {
-                    cookie = cookie.substring(1, cookie.length);
-                }
-                if (cookie.indexOf(nameEQ) == 0) {
-                    return cookie.substring(nameEQ.length, cookie.length);
-                }
-            }
-            return null;
-        }
-
-        // Subscribe the user and set the subscribed cookie
-        function subscribeUser() {
-            // Perform subscription logic here
-
-            // Set the subscribed cookie
-            setCookie('subscribed', 'true', 365);
-        }
-
-        // Show or hide the popup based on the subscription status
-        function togglePopup() {
-            var popup = document.querySelector('.popup-onload');
-            if (shouldShowPopup()) {
-                popup.style.display = 'flex';
-            } else {
-                popup.style.display = 'none';
+            if (noResults) {
+                noResults.style.display = matches.length === 0 ? 'block' : 'none';
             }
         }
 
-        // Attach event listeners
-        window.addEventListener('DOMContentLoaded', togglePopup);
-        document.getElementById('popup-box-dismiss').addEventListener('click', subscribeUser);
-    </script>
+        if (search) search.addEventListener('input', function () { visibleCount = pageSize; filterRows(); });
+        if (year) year.addEventListener('change', function () { visibleCount = pageSize; filterRows(); });
+        if (loadMore) loadMore.addEventListener('click', function () { visibleCount += pageSize; filterRows(); });
 
-    <script>
-        $(document).ready(function() {
-            $("#v-1-tab").addClass("active");
-            $("#v-1").addClass("show active");
-            $(".nav-link .cicmTab").click(function(e) {
-                e.preventDefault();
-                $(".tab-pane").removeClass("show active");
-                $(".nav-link .cicmTab").removeClass("active");
-
-                var elementId = $(this).attr("data-bs-target");
-                $(elementId + "-tab").addClass("active");
-                $(elementId).addClass("show active");
-            });
-        });
-    </script>
+        filterRows();
+    });
+</script>
 @endsection
