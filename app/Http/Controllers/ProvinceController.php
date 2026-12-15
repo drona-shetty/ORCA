@@ -8,6 +8,27 @@ use App\Models\ProvinceMeta;
 
 class ProvinceController extends Controller
 {
+    public function mappingChina()
+    {
+        $provinces = Province::with('meta')->orderBy('name')->get();
+
+        $provinceData = $provinces->mapWithKeys(function ($province) {
+            $key = strtolower(preg_replace('/[^a-z0-9]/i', '', $province->name));
+
+            return [$key => [
+                'name' => $province->name,
+                'meta' => $province->meta->map(function ($item) {
+                    return [
+                        'key' => $item->meta_key,
+                        'value' => $item->meta_description,
+                    ];
+                })->values(),
+            ]];
+        });
+
+        return view('frontend.mapping-china', compact('provinceData'));
+    }
+
     public function index(Request $request) {
         $provinces = Province::with('meta')
             ->when($request->filled('search'), function ($query) use ($request) {
