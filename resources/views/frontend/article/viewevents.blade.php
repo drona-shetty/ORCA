@@ -75,6 +75,7 @@
                 <p class="orca-event-subtitle">{{ $article->subtitle }}</p>
             @endif
             <div class="orca-event-meta">
+                <span><i class="fa-regular fa-calendar"></i>{{ $article->created_at->format('d F Y') }}</span>
                 <span><i class="fa-solid fa-layer-group"></i> {{ $category->category }}</span>
             </div>
         </div>
@@ -93,7 +94,7 @@
                 @if(isset($speakers) && $speakers->isNotEmpty())
                     <aside class="orca-speakers" aria-labelledby="orca-speakers-title">
                         <div class="orca-speakers-heading">
-                            <h2 class="orca-speakers-title" id="orca-speakers-title">Speakers</h2>
+                            <h2 class="orca-speakers-title" id="orca-speakers-title">Participants</h2>
                         </div>
                         <div class="orca-speakers-grid">
                             @foreach($speakers as $speaker)
