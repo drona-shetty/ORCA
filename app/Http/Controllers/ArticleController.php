@@ -229,6 +229,19 @@ class ArticleController extends Controller
             return redirect($viewMap[$slug]);
         }
 
+        // Mapping China gets its own editorial article template.
+        if ($slug === 'mapping-china') {
+            return view('frontend.article.mapping-china', compact(
+                'article',
+                'tags',
+                'authors',
+                'category',
+                'isIssueBrief',
+                'isOpinionPiece',
+                'relatedArticles'
+            ));
+        }
+
         return view('frontend.article.view', compact(
             'article',
             'tags',
