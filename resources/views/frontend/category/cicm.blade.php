@@ -194,18 +194,14 @@
                                 CiCM Editorial Team:
                                 <span>
                                     @foreach (($users ?? collect()) as $user)
-                                        @php
-                                            $meta = App\Models\UserMeta::where('user_id', $user->id)->first();
-                                        @endphp
-
-                                        @if ($meta)
-                                            <a href="{{ url('author/' . $meta->slug) }}">
+                                        @if ($user->meta && $user->meta->slug)
+                                            <a href="{{ url('author/' . $user->meta->slug) }}">
                                                 {{ $user->name }}
                                             </a>
-                                            @if (!$loop->last)
-                                                ,
-                                            @endif
+                                        @else
+                                            {{ $user->name }}
                                         @endif
+                                        @if (!$loop->last), @endif
                                     @endforeach
                                 </span>
                             </p>
