@@ -92,7 +92,7 @@ Support : codings.dev
 
 :root {
 	--primary-font: lato, sans-serif;
-	--secondary-font: proxima-nova, sans-serif;
+	--secondary-font: "Montserrat", sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
