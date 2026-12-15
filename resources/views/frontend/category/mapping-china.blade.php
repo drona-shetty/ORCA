@@ -68,6 +68,7 @@
             </div>
             <div class="mapping-china-map">
                 @include('frontend.map.map')
+                @include('frontend.mapmodals')
             </div>
         </div>
     </section>
