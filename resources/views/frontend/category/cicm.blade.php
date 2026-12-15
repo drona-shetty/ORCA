@@ -193,7 +193,7 @@
                             <p>
                                 CiCM Editorial Team:
                                 <span>
-                                    @foreach (($users ?? collect())->sortBy('name')->take(5) as $user)
+                                    @foreach (($users ?? collect()) as $user)
                                         @php
                                             $meta = App\Models\UserMeta::where('user_id', $user->id)->first();
                                         @endphp
@@ -400,12 +400,9 @@
             <!-- Collapse -->
             <div class="collapsible max-w-100 mx-auto">
 
-                <!-- for May 2023 to July 2021 months -->
-
-                <!-- for May 2023 to July 2021 months -->
-                <!-- for May 2023 to July 2021 months -->
+                <!-- Monthly PDF archive: July 2021 through December 2025 -->
                 @php
-                    $startDate = strtotime('2023-05-31');
+                    $startDate = strtotime('2025-12-31');
                     $endDate = strtotime('2021-07-19');
                     $currentDate = $startDate;
                 @endphp
