@@ -204,4 +204,6 @@ class AuthorController extends Controller
         return Article::whereHas('authors', function ($query) use ($id) {
             $query->where('users.id', $id);
         })->get(['title', 'id']);
-    }}
+    }
+}
+

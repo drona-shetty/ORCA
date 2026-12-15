@@ -219,10 +219,8 @@
                 @if (!empty($articles) && isset($articles[0]))
                     @php
                         $featured = $articles[0];
-                        $authorIds = @unserialize($featured->author_id);
-                        $authorId = is_array($authorIds) ? $authorIds[0] : $featured->author_id;
-                        $author = App\Models\User::find($authorId);
-                        $authorMeta = $author ? App\Models\UserMeta::where('user_id', $author->id)->first() : null;
+                        $author = $featured->authors->first();
+                        $authorMeta = $author ? $author->meta : null;
                     @endphp
 
                     <div class="col-12">
