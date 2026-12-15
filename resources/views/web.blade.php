@@ -1045,6 +1045,11 @@ if (Auth::check()) {
                                 <span class="text">GCNS</span>
                             </a>
                         </li>
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/digital-media') }}">
+                                <span class="text">Digital Media</span>
+                            </a>
+                        </li>
                         <li class="nav-item has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/events') }}">
                                 <span class="text">Events</span>
