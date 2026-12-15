@@ -126,6 +126,22 @@ if (Auth::check()) {
         .shock-header .navbar.navbar-sticky {
             box-shadow: 0 8px 15px -5px rgba(0, 0, 0, 0.15);
         }
+
+        /* Keep the navigation typography compact while the site heading font is updated. */
+        .shock-header .navbar-nav > .nav-item > .nav-link,
+        .shock-header .navbar-nav > .nav-item > .nav-link .text {
+            font-size: 14px !important;
+        }
+
+        .shock-header .megamenu .nav-list .nav-link,
+        .shock-header .megamenu .nav-list .nav-link .text {
+            font-size: 14px !important;
+        }
+
+        .shock-header .megamenu .megamenu-item > .title,
+        .shock-header .megamenu .megamenu-item > a > .title {
+            font-size: 15px !important;
+        }
     </style>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
