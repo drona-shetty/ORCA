@@ -351,20 +351,6 @@
         </section>
     @endif
 
-    <section class="cicm-newsletter">
-        <div class="cicm-container cicm-newsletter-inner">
-            <div>
-                <h2>Stay connected with ORCA</h2>
-                <p>Subscribe to receive updates on our latest research and publications.</p>
-            </div>
-            <form method="post" action="{{ url('add-subscriber') }}">
-                @csrf
-                <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-                <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
-                <button type="submit">Subscribe</button>
-            </form>
-        </div>
-    </section>
 </div>
 @endsection
 
