@@ -142,7 +142,7 @@
             <!-- Intro -->
             <?php
             $reviewingccCategory = App\Models\Category::where('slug', 'reviewing-chinese-culture')->first();
-            $reviewingccArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $reviewingccCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
+            $reviewingccArticles = App\Models\Article::with(['authors.meta', 'articleTags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $reviewingccCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
             ?>
             <div class="basic-intro text-center">
                 <h1 class="title black">
@@ -222,7 +222,7 @@
             <!-- Intro -->
             <?php
             $backgroundersCategory = App\Models\Category::where('slug', 'backgrounders')->first();
-            $backgroundersArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $backgroundersCategory['id'])->orderBy('created_at', 'desc')->limit(4)->get();
+            $backgroundersArticles = App\Models\Article::with(['authors.meta', 'articleTags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $backgroundersCategory['id'])->orderBy('created_at', 'desc')->limit(4)->get();
             ?>
             <div class="basic-intro text-center">
                 <h1 class="title black">
@@ -308,10 +308,10 @@
                 <!-- Tab navigation -->
                 <?php
                 $cicmCategory = App\Models\Category::where('slug', 'cicm')->first();
-                $cicmArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $cicmCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
+                $cicmArticles = App\Models\Article::with(['authors.meta', 'articleTags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $cicmCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
                 
                 $cicmInsightCategory = App\Models\Category::where('slug', 'cicm-insights')->first();
-                $cicmInsightArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $cicmInsightCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
+                $cicmInsightArticles = App\Models\Article::with(['authors.meta', 'articleTags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $cicmInsightCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
                 // dd($cicmInsightCategory);
                 ?>
                 <ul id="h-tab" class="nav nav-tabs" role="tablist" aria-orientation="horizontal">
@@ -461,7 +461,7 @@
                     <!-- Intro -->
                     <?php
                     $issueCategory = App\Models\Category::where('slug', 'issue-brief')->first();
-                    $issueArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $issueCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
+                    $issueArticles = App\Models\Article::with(['authors.meta', 'articleTags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $issueCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
                     // dd($issueArticles);
                     ?>
                     <div class="basic-intro text-center mb-35">

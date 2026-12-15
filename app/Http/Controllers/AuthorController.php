@@ -186,7 +186,7 @@ class AuthorController extends Controller
                 'image_caption' => $request->input('image_caption'), 'introduction' => $request->input('introduction'),
                 'read_time' => $read_time, 'created_at' => $request->input('created_at', now()), 'status' => 'draft',
             ]);
-            $article->tags()->sync($request->input('tags', []));
+            $article->articleTags()->sync($request->input('tags', []));
             $article->authors()->sync([Auth::id()]);
         });
 

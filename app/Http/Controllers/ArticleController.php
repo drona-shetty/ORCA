@@ -251,7 +251,7 @@ class ArticleController extends Controller
         $categories = Category::all();
         $authors = User::whereIn('role', ['author', 'administrator'])->get();
 
-        $tag_ids = $article->tags()->pluck('tags.id')->map(function ($id) { return (int) $id; })->all();
+        $tag_ids = $article->articleTags()->pluck('tags.id')->map(function ($id) { return (int) $id; })->all();
         $author_ids = $article->authors()->pluck('users.id')->map(function ($id) { return (int) $id; })->all();
 
         return view('admin.article.edit', compact('tags', 'tag_ids', 'categories', 'article', 'authors', 'author_ids'));
@@ -299,7 +299,7 @@ class ArticleController extends Controller
         ]);
 
         DB::transaction(function () use ($article, $request) {
-            $article->tags()->sync($request->input('tags', []));
+            $article->articleTags()->sync($request->input('tags', []));
             $article->authors()->sync($request->input('author_id', []));
         });
 
@@ -353,10 +353,10 @@ class ArticleController extends Controller
     {
         $article = Article::where('slug', $slug)->firstOrFail();
 
-        $article->load(['authors.meta', 'tags', 'articleCategory']);
+        $article->load(['authors.meta', 'articleTags', 'articleCategory']);
         $authors = $article->authors;
         $category = $article->articleCategory;
-        $tags = $article->tags;
+        $tags = $article->articleTags;
 
         return view('frontend.article.special-report', compact('article', 'tags', 'authors', 'category'));
     }
@@ -373,8 +373,8 @@ class ArticleController extends Controller
             return redirect('/');
         }
 
-        $article->load(['authors.meta', 'tags']);
-        $tags = $article->tags;
+        $article->load(['authors.meta', 'articleTags']);
+        $tags = $article->articleTags;
         $authors = $article->authors;
 
         return view($view, compact('article', 'tags', 'authors', 'category'));
