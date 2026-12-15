@@ -103,7 +103,7 @@
         <!-- Intro -->
         <div class="basic-intro text-center">
             <h1 class="title black">
-                <span class="text-1 d-block text-style-2" style="font-family: Monserat;">
+                <span class="text-1 d-block text-style-2" style="font-family: "Montserrat", sans-serif;">
                     {{ $category->category }}
                 </span>
             </h1>
