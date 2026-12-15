@@ -8,28 +8,25 @@ class CreateEventPageSpeakersTable extends Migration
 {
     public function up()
     {
-        if (!Schema::hasTable('event_page_speakers')) {\n            Schema::create('event_page_speakers', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->unsignedBigInteger('article_id');
-            $table->string('name');
-            $table->string('designation')->nullable();
-            $table->string('organisation')->nullable();
-            $table->string('image')->nullable();
-            $table->text('biography')->nullable();
-            $table->unsignedInteger('sequence_no')->default(0);
-            $table->timestamps();
-
-            $table->foreign('article_id')
-                ->references('id')
-                ->on('articles')
-                ->onDelete('cascade');
-
-            $table->index(['article_id', 'sequence_no']);
-        });
+        // Preserve a table created by an earlier partially-failed migration attempt.
+        if (!Schema::hasTable('event_page_speakers')) {
+            Schema::create('event_page_speakers', function (Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->unsignedBigInteger('article_id');
+                $table->string('name');
+                $table->string('designation')->nullable();
+                $table->string('organisation')->nullable();
+                $table->string('image')->nullable();
+                $table->text('biography')->nullable();
+                $table->unsignedInteger('sequence_no')->default(0);
+                $table->timestamps();
+                $table->index(['article_id', 'sequence_no']);
+            });
+        }
     }
 
     public function down()
     {
-        Schema::dropIfExists('event_page_speakers');
+        // Intentionally non-destructive: this table may contain existing speaker data.
     }
 }
