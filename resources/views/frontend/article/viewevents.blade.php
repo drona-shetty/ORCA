@@ -57,11 +57,10 @@
 <section class="orca-event-hero">
 <img src="{{ asset('images/article/' . $article->title_image) }}" alt="{{ $article->title }}">
 <div class="container orca-event-hero-inner">
-<div class="orca-event-kicker">ORCA · Events and Dialogues</div>
 <h1 class="orca-event-title">{{ $article->title }}</h1>
 @if($article->subtitle)<p class="orca-event-subtitle">{{ $article->subtitle }}</p>@endif
 <div class="orca-event-meta">
-<span><i class="fa-regular fa-calendar"></i> Published {{ $article->created_at->format('d F Y') }}</span>
+<span><i class="fa-regular fa-calendar"></i>{{ $article->created_at->format('d F Y') }}</span>
 <span><i class="fa-solid fa-layer-group"></i> {{ $category->category }}</span>
 </div>
 </div>
@@ -70,7 +69,6 @@
 <div class="container">
 <div class="orca-event-layout">
 <article>
-<div class="orca-event-breadcrumb"><a href="{{ url('pages/events') }}">Events</a> / {{ $article->title }}</div>
 @if($article->introduction)<p class="orca-event-intro">{{ $article->introduction }}</p>@endif
 <div class="orca-event-content">{!! $article->content !!}</div>
 </article>
