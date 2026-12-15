@@ -181,7 +181,7 @@ class AuthorController extends Controller
         DB::transaction(function () use ($request, $slug, $read_time) {
             $article = Article::create([
                 'title' => $request->input('title'), 'subtitle' => $request->input('subtitle'),
-                'content' => $request->input('content'), 'category' => $request->input('category'),
+                'content' => $request->input('content'), 'author_id' => '', 'tags' => '', 'category' => $request->input('category'),
                 'slug' => $slug, 'title_image' => $_FILES['title_image']['name'],
                 'image_caption' => $request->input('image_caption'), 'introduction' => $request->input('introduction'),
                 'read_time' => $read_time, 'created_at' => $request->input('created_at', now()), 'status' => 'draft',

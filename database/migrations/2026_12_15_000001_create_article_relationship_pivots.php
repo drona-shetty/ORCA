@@ -16,8 +16,8 @@ class CreateArticleRelationshipPivots extends Migration
     {
         if (!Schema::hasTable('article_user')) {
             Schema::create('article_user', function (Blueprint $table) {
-                $table->unsignedBigInteger('article_id');
-                $table->unsignedBigInteger('user_id');
+                $table->integer('article_id');
+                $table->integer('user_id');
                 $table->unique(['article_id', 'user_id']);
                 $table->index('user_id');
             });
@@ -26,7 +26,7 @@ class CreateArticleRelationshipPivots extends Migration
         if (!Schema::hasTable('article_tag')) {
             Schema::create('article_tag', function (Blueprint $table) {
                 $table->unsignedBigInteger('article_id');
-                $table->unsignedBigInteger('tag_id');
+                $table->integer('tag_id');
                 $table->unique(['article_id', 'tag_id']);
                 $table->index('tag_id');
             });

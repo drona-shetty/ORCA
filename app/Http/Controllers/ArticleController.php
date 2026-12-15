@@ -89,6 +89,8 @@ class ArticleController extends Controller
             'title' => $request['title'],
             'subtitle' => $request['subtitle'],
             'content' => $request['content'],
+            'author_id' => '',
+            'tags' => '',
             'category' => $request['category'],
             'slug' => $slug,
             'title_image' => $_FILES['title_image']['name'],

@@ -13,7 +13,8 @@ class Article extends Model
     use HasFactory;
 
     protected $table = 'articles';
-    protected $fillable = ['title', 'subtitle', 'slug', 'title_image', 'half_image', 'content_image', 'image_caption', 'keywords',
+    // Legacy columns remain temporarily required by the existing database schema; new code writes empty placeholders only.
+    protected $fillable = ['author_id', 'tags', 'title', 'subtitle', 'slug', 'title_image', 'half_image', 'content_image', 'image_caption', 'keywords',
         'introduction', 'content', 'category', 'status', 'views', 'created_at', 'p_color', 'a_color', 'section_bg'];
 
     public function articleCategory()
