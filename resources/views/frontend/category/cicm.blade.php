@@ -182,6 +182,43 @@
         </div>
     </header>
 
+    @if ($editorialTeam->isNotEmpty())
+        <section class="cicm-team-section" id="cicm-team">
+            <div class="cicm-container">
+                <div class="cicm-section-heading">
+                    <div>
+                        <span class="cicm-kicker">The people behind CiCM</span>
+                        <h2>Editorial team</h2>
+                    </div>
+                    <p>Meet the team contributing to Conversations in Chinese Media.</p>
+                </div>
+                <div class="cicm-team-grid">
+                    @foreach ($editorialTeam as $member)
+                        @php $memberMeta = $member->meta; @endphp
+                        <div class="cicm-team-member">
+                            @if ($memberMeta && $memberMeta->slug)
+                                <a href="{{ url('author/' . $memberMeta->slug) }}" aria-label="View {{ $member->name }}'s profile">
+                                    @if ($memberMeta->avatar)
+                                        <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
+                                    @else
+                                        <img src="{{ asset('images/default-avatar.png') }}" alt="{{ $member->name }}">
+                                    @endif
+                                </a>
+                                <h3><a href="{{ url('author/' . $memberMeta->slug) }}">{{ $member->name }}</a></h3>
+                            @else
+                                @if ($memberMeta && $memberMeta->avatar)
+                                    <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
+                                @endif
+                                <h3>{{ $member->name }}</h3>
+                            @endif
+                            <span>CiCM Editorial Team</span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     @if ($featured)
         @php
             $featuredAuthor = $featured->authors->first();
@@ -313,43 +350,6 @@
             </div>
         </div>
     </section>
-
-    @if ($editorialTeam->isNotEmpty())
-        <section class="cicm-team-section" id="cicm-team">
-            <div class="cicm-container">
-                <div class="cicm-section-heading">
-                    <div>
-                        <span class="cicm-kicker">The people behind CiCM</span>
-                        <h2>Editorial team</h2>
-                    </div>
-                    <p>Meet the team contributing to Conversations in Chinese Media.</p>
-                </div>
-                <div class="cicm-team-grid">
-                    @foreach ($editorialTeam as $member)
-                        @php $memberMeta = $member->meta; @endphp
-                        <div class="cicm-team-member">
-                            @if ($memberMeta && $memberMeta->slug)
-                                <a href="{{ url('author/' . $memberMeta->slug) }}" aria-label="View {{ $member->name }}'s profile">
-                                    @if ($memberMeta->avatar)
-                                        <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
-                                    @else
-                                        <img src="{{ asset('images/default-avatar.png') }}" alt="{{ $member->name }}">
-                                    @endif
-                                </a>
-                                <h3><a href="{{ url('author/' . $memberMeta->slug) }}">{{ $member->name }}</a></h3>
-                            @else
-                                @if ($memberMeta && $memberMeta->avatar)
-                                    <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
-                                @endif
-                                <h3>{{ $member->name }}</h3>
-                            @endif
-                            <span>CiCM Editorial Team</span>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 
 </div>
 @endsection
