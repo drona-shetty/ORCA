@@ -11,7 +11,7 @@
             <!-- Intro -->
             <div class="basic-intro text-center">
                 <h1 class="title black">
-                    <span class="text-1 d-block text-style-2 white">{{ $category->category }}</span>
+                    <span class="text-1 d-block text-style-2 white" style="font-family: Montserrat, sans-serif;">{{ $category->category }}</span>
 
                 </h1>
                 <div class="description gray">
