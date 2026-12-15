@@ -73,7 +73,7 @@ class CategoryController extends Controller
             $currentDate = date("Y-m-d");
             $firstDateOfMonth = date('Y-m-01 H:i:s', strtotime($currentDate));
 
-            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
+            $articles = Article::with(['authors.meta', 'tags'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
             // dd($articles);
 
             $currentFormatedYear = date('Y');
@@ -88,7 +88,7 @@ class CategoryController extends Controller
 
             return view('frontend.category.cicm', compact('category', 'articles', 'monthsYearArticle', 'users'));
         } else {
-            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
+            $articles = Article::with(['authors.meta', 'tags'])->select('id', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
         }
 
         if ($slug == 'issue-brief') {

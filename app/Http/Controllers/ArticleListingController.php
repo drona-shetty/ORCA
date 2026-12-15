@@ -14,7 +14,7 @@ class ArticleListingController extends Controller
     public function index()
     {
         // Fetch articles with related tags, authors, and category
-        $articles = Article::with(['tags', 'authors', 'category'])
+        $articles = Article::with(['tags', 'authors', 'articleCategory'])
             ->paginate(10); // Paginate for better performance
 
         return view('frontend.article.listing', compact('articles'));

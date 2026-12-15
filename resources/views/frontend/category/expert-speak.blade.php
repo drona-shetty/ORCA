@@ -49,9 +49,9 @@
                                         </span>
                                     </a>
                                     <?php
-                                    $author_id = unserialize($article->author_id);
-                                    $author = App\Models\User::where('id', $author_id)->first();
-                                    $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                    $author = $article->authors->first();
+                                    
+                                    $author_meta = $author ? $author->meta : null; ?>
                                     <a href="{{ url('category/' . $category->slug) }}" class="link">
                                         <span class="badge outline gray-50 tertiary-hover">
                                             <span class="badge-text gray white-hover">{{ $author->name }}</span>

@@ -44,9 +44,9 @@
 
                 @foreach ($articles as $article)
                     <?php
-                    $author_id = unserialize($article->author_id);
-                    $author = App\Models\User::where('id', $author_id)->first();
-                    $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first();
+                    $author = $article->authors->first();
+                    
+                    $author_meta = $author ? $author->meta : null;
                     ?>
 
                     <article class="col-12 col-md-6 col-lg-4 load-more-item-2" itemscope

@@ -349,9 +349,8 @@
                                                             <hr class="gray-25">
                                                             <!-- Metadata -->
                                                             <?php
-                                                            $author_id = unserialize($article->author_id);
-                                                            $author = App\Models\User::where('id', $author_id)->first();
-                                                            $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                                            $author = $article->authors->first();
+                                                            $author_meta = $author ? $author->meta : null; ?>
                                                             <div class="card-metadata">
                                                                 <!-- <div class="item">
                                                           <a href="{{ url('author/' . $author_meta->slug) }}" class="link gray tertiary-hover"><i class="fa-solid fa-user icon"></i>{{ $author->name }}</a>

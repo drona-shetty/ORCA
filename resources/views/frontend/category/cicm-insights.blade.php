@@ -46,9 +46,9 @@
                                 <span class="label-vertical to-bottom-right-out">
                                     <span class="label-line gray"></span>
                                     <?php
-                                    $author_id = unserialize($article->author_id);
-                                    $author = App\Models\User::where('id', $author_id)->first();
-                                    $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                    $author = $article->authors->first();
+                                    
+                                    $author_meta = $author ? $author->meta : null; ?>
                                     <a href="{{ url('author/' . $author_meta->slug) }}">
                                         <span class="label-text gray"><i class="icon fas fa-user-circle"></i>
                                             {{ $author->name }}</span>

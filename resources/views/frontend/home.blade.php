@@ -544,7 +544,7 @@
                     $latest_articles = collect();
                     
                     foreach ($categories as $catId) {
-                        $article = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'subtitle', 'title_image', 'created_at', 'introduction')->where('category', $catId)->where('status', 'approved')->orderBy('created_at', 'desc')->first();
+                        $article = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category', 'read_time', 'title', 'slug', 'subtitle', 'title_image', 'created_at', 'introduction')->where('category', $catId)->where('status', 'approved')->orderBy('created_at', 'desc')->first();
                     
                         if ($article) {
                             $latest_articles->push($article);
@@ -554,8 +554,7 @@
 
                     @foreach ($latest_articles as $article)
                         <?php $category = App\Models\Category::where('id', $article->category)->first();
-                        $author_id = unserialize($article->author_id);
-                        $author = App\Models\User::where('id', $author_id)->first();
+                        $author = $article->authors->first();
                         ?>
                         <div class="swiper-slide">
                             <div class="card has-full-image vh-65 small-shadow parent">

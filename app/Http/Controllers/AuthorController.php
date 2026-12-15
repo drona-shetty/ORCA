@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\UserMeta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class AuthorController extends Controller
@@ -77,14 +78,9 @@ class AuthorController extends Controller
 
     public function articles()
     {
-        $a = Article::select('id', 'category', 'status', 'title', 'slug', 'created_at', 'views', 'author_id')->get();
-        $articles = [];
-        foreach ($a as $article) {
-            $authors = unserialize($article->author_id);
-            if (in_array(Auth::user()->id, $authors)) {
-                $articles[] = $article;
-            }
-        }
+        $articles = Auth::user()->articles()->with('articleCategory')
+            ->select('articles.id', 'articles.category', 'articles.status', 'articles.title', 'articles.slug', 'articles.created_at', 'articles.views')
+            ->latest('articles.created_at')->get();
         return view('author.listing', compact('articles'));
     }
 
@@ -105,7 +101,9 @@ class AuthorController extends Controller
         }
 
         $slug = Str::of($request['title'])->slug('-');
-        $article = Article::where('id', $id);
+        $article = Article::whereKey($id)->whereHas('authors', function ($query) {
+            $query->where('users.id', Auth::id());
+        })->firstOrFail();
 
         if ($_FILES['title_image']['name'] != '') {
             $tmpFile = $_FILES['title_image']['tmp_name'];
@@ -113,22 +111,19 @@ class AuthorController extends Controller
             $result = move_uploaded_file($tmpFile, $newFile);
             $title_image = $_FILES['title_image']['name'];
         } else {
-            $title_image = $article->first()->title_image;
+            $title_image = $article->title_image;
         }
 
-        $article->update([
-            'title' => $request['title'],
-            'content' => $request['content'],
-            'tags' => serialize($request['tags']),
-            'category' => $request['category'],
-            'slug' => $slug,
-            'subtitle' => $request['subtitle'],
-            'title_image' => $title_image,
-            'image_caption' => $request['image_caption'],
-            'introduction' => $request['introduction'],
-            'read_time' => $read_time,
-            'created_at' => $request['created_at'],
-        ]);
+        DB::transaction(function () use ($article, $request, $slug, $title_image, $read_time) {
+            $article->update([
+                'title' => $request->input('title'), 'content' => $request->input('content'),
+                'category' => $request->input('category'), 'slug' => $slug,
+                'subtitle' => $request->input('subtitle'), 'title_image' => $title_image,
+                'image_caption' => $request->input('image_caption'), 'introduction' => $request->input('introduction'),
+                'read_time' => $read_time, 'created_at' => $request->input('created_at'),
+            ]);
+            $article->tags()->sync($request->input('tags', []));
+        });
 
         return redirect('yn-author/articles')
             ->with('success', 'Article updated successfully');
@@ -138,14 +133,18 @@ class AuthorController extends Controller
     {
         $tags = Tag::all();
         $categories = Category::all();
-        $article = Article::where('id', $id)->first();
-        $tag_ids = unserialize($article->tags);
+        $article = Article::whereKey($id)->whereHas('authors', function ($query) {
+            $query->where('users.id', Auth::id());
+        })->with('tags')->firstOrFail();
+        $tag_ids = $article->tags->pluck('id')->map(function ($id) { return (int) $id; })->all();
         return view('author.edit-article', compact('tags', 'categories', 'article', 'tag_ids'));
     }
 
     public function delete_article($id)
     {
-        $article = Article::where('id', $id);
+        $article = Article::whereKey($id)->whereHas('authors', function ($query) {
+            $query->where('users.id', Auth::id());
+        })->firstOrFail();
         $article->delete();
 
         return redirect('yn-author/articles');
@@ -178,17 +177,18 @@ class AuthorController extends Controller
         $newFile = 'images/article/' . $_FILES['title_image']['name'];
         $result = move_uploaded_file($tmpFile, $newFile);
 
-        $request = request()->all();
-        $slug = Str::of($request['title'])->slug('-');
-        $tags = serialize($request['tags']);
-        $authors = serialize($request['author_id']);
-        $request['author_id'] = $authors;
-        $request['tags'] = $tags;
-        $request['title_image'] = $_FILES['title_image']['name'];
-        $request['slug'] = $slug;
-        $request['read_time'] = $read_time;
-
-        Article::create($request);
+        $slug = Str::of($request->input('title'))->slug('-');
+        DB::transaction(function () use ($request, $slug, $read_time) {
+            $article = Article::create([
+                'title' => $request->input('title'), 'subtitle' => $request->input('subtitle'),
+                'content' => $request->input('content'), 'category' => $request->input('category'),
+                'slug' => $slug, 'title_image' => $_FILES['title_image']['name'],
+                'image_caption' => $request->input('image_caption'), 'introduction' => $request->input('introduction'),
+                'read_time' => $read_time, 'created_at' => $request->input('created_at', now()), 'status' => 'draft',
+            ]);
+            $article->tags()->sync($request->input('tags', []));
+            $article->authors()->sync([Auth::id()]);
+        });
 
         return redirect('yn-author/articles')
             ->with('success', 'Article created successfully.');
@@ -201,15 +201,7 @@ class AuthorController extends Controller
 
     public function hasArticle($id)
     {
-        $a = Article::select('title', 'id')->get();
-        $articles = [];
-        foreach ($a as $article) {
-            $authors = unserialize($article->author_id);
-            if (in_array($id, $authors)) {
-                $articles[] = $article;
-            }
-        }
-
-        return $articles;
-    }
-}
+        return Article::whereHas('authors', function ($query) use ($id) {
+            $query->where('users.id', $id);
+        })->get(['title', 'id']);
+    }}

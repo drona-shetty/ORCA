@@ -61,7 +61,7 @@
             <!-- Intro -->
             <?php
             $opinionCategory = App\Models\Category::where('slug', 'opinion-pieces')->first();
-            $opinionArticles = App\Models\Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $opinionCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
+            $opinionArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $opinionCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
             
             ?>
             <div class="basic-intro text-center">
@@ -102,9 +102,7 @@
                                     <hr class="gray-25">
                                     <!-- Metadata -->
                                     <?php
-                                    $author_id = unserialize($article->author_id);
-                                    $author = App\Models\User::where('id', $author_id)->first();
-                                    $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                    $author = $article->authors->first(); $author_meta = $author ? $author->meta : null; ?>
                                     <div class="card-metadata">
                                         <div class="item">
                                             <a href="{{ url('author/' . $author_meta->slug) }}"
@@ -144,7 +142,7 @@
             <!-- Intro -->
             <?php
             $reviewingccCategory = App\Models\Category::where('slug', 'reviewing-chinese-culture')->first();
-            $reviewingccArticles = App\Models\Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $reviewingccCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
+            $reviewingccArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $reviewingccCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
             ?>
             <div class="basic-intro text-center">
                 <h1 class="title black">
@@ -165,9 +163,7 @@
                         <div class="card has-image shadow parent">
                             <!-- Label -->
                             <?php
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first();
-                            $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                            $author = $article->authors->first(); $author_meta = $author ? $author->meta : null; ?>
                             <span class="label-vertical to-bottom-right-out">
                                 <span class="label-line gray"></span>
                                 <a href="{{ url('author/' . $author_meta->slug) }}" class="link">
@@ -226,7 +222,7 @@
             <!-- Intro -->
             <?php
             $backgroundersCategory = App\Models\Category::where('slug', 'backgrounders')->first();
-            $backgroundersArticles = App\Models\Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $backgroundersCategory['id'])->orderBy('created_at', 'desc')->limit(4)->get();
+            $backgroundersArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $backgroundersCategory['id'])->orderBy('created_at', 'desc')->limit(4)->get();
             ?>
             <div class="basic-intro text-center">
                 <h1 class="title black">
@@ -247,9 +243,7 @@
 
                             <!-- Label -->
                             <?php
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first();
-                            $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                            $author = $article->authors->first(); $author_meta = $author ? $author->meta : null; ?>
                             <span class="label-vertical to-bottom-right-out">
                                 <span class="label-line gray"></span>
                                 <a href="{{ url('author/' . $author_meta->slug) }}" class="link">
@@ -314,10 +308,10 @@
                 <!-- Tab navigation -->
                 <?php
                 $cicmCategory = App\Models\Category::where('slug', 'cicm')->first();
-                $cicmArticles = App\Models\Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $cicmCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
+                $cicmArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $cicmCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
                 
                 $cicmInsightCategory = App\Models\Category::where('slug', 'cicm-insights')->first();
-                $cicmInsightArticles = App\Models\Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $cicmInsightCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
+                $cicmInsightArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $cicmInsightCategory['id'])->orderBy('created_at', 'desc')->limit(5)->get();
                 // dd($cicmInsightCategory);
                 ?>
                 <ul id="h-tab" class="nav nav-tabs" role="tablist" aria-orientation="horizontal">
@@ -367,9 +361,7 @@
                                                     <hr class="gray-25">
                                                     <!-- Metadata -->
                                                     <?php
-                                                    $author_id = unserialize($article->author_id);
-                                                    $author = App\Models\User::where('id', $author_id)->first();
-                                                    $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                                    $author = $article->authors->first(); $author_meta = $author ? $author->meta : null; ?>
                                                     <div class="card-metadata">
                                                         <div class="item">
                                                             <a href="{{ url('author/' . $author_meta->slug) }}"
@@ -427,9 +419,7 @@
                                                     <hr class="gray-25">
                                                     <!-- Metadata -->
                                                     <?php
-                                                    $author_id = unserialize($article->author_id);
-                                                    $author = App\Models\User::where('id', $author_id)->first();
-                                                    $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                                    $author = $article->authors->first(); $author_meta = $author ? $author->meta : null; ?>
                                                     <div class="card-metadata">
                                                         <div class="item">
                                                             <a href="{{ url('author/' . $author_meta->slug) }}"
@@ -471,7 +461,7 @@
                     <!-- Intro -->
                     <?php
                     $issueCategory = App\Models\Category::where('slug', 'issue-brief')->first();
-                    $issueArticles = App\Models\Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $issueCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
+                    $issueArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $issueCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
                     // dd($issueArticles);
                     ?>
                     <div class="basic-intro text-center mb-35">
@@ -503,9 +493,8 @@
                                 <hr class="gray-25">
                                 <!-- Metadata -->
                                 <?php
-                                $author_id = unserialize($issueArticles[0]->author_id);
-                                $author = App\Models\User::where('id', $author_id)->first();
-                                $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                $author = $issueArticles[0]->authors->first();
+                                $author_meta = $author ? $author->meta : null; ?>
                                 <div class="card-metadata">
                                     <div class="item">
                                         <a href="{{ url('author/' . $author_meta->slug) }}"
@@ -547,9 +536,8 @@
                                 <hr class="gray-25">
                                 <!-- Metadata -->
                                 <?php
-                                $author_id_sec = unserialize($issueArticles[1]->author_id);
-                                $author_sec = App\Models\User::where('id', $author_id_sec)->first();
-                                $author_sec_meta = App\Models\UserMeta::where('user_id', $author_sec->id)->first(); ?>
+                                $author_sec = $issueArticles[1]->authors->first();
+                                $author_sec_meta = $author_sec ? $author_sec->meta : null; ?>
                                 <div class="card-metadata">
                                     <div class="item">
                                         <a href="{{ url('author/' . $author_sec_meta->slug) }}"
@@ -588,9 +576,8 @@
                                 <hr class="gray-25">
                                 <!-- Metadata -->
                                 <?php
-                                $author_id_thrd = unserialize($issueArticles[1]->author_id);
-                                $author_thrd = App\Models\User::where('id', $author_id_thrd)->first();
-                                $author_thrd_meta = App\Models\UserMeta::where('user_id', $author_thrd->id)->first(); ?>
+                                $author_thrd = $issueArticles[2]->authors->first();
+                                $author_thrd_meta = $author_thrd ? $author_thrd->meta : null; ?>
                                 <div class="card-metadata">
                                     <div class="item">
                                         <a href="{{ url('author/' . $author_thrd_meta->slug) }}"

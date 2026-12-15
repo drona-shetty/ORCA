@@ -11,4 +11,9 @@ class Tag extends Model
 
     protected $table = 'tags';
     protected $fillable = ['tag', 'slug'];
+
+    public function articles()
+    {
+        return $this->belongsToMany(Article::class, 'article_tag', 'tag_id', 'article_id');
+    }
 }

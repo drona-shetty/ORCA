@@ -480,25 +480,14 @@
                 @foreach($articles as $index => $article)
                     @php
                         // Article Tags
-                        $articleTagIds = @unserialize($article->tags);
+                        $articleTagIds = $article->tags->pluck('id')->all();
                         if (!is_array($articleTagIds)) {
                             $articleTagIds = [];
                         }
                         $articleTagIds = array_map('intval', $articleTagIds);
                         // Authors
-                        $authorIds = @unserialize($article->author_id);
-
-                        // Handle both old single-author and multiple-author records
-                        if (!is_array($authorIds)) {
-                            $authorIds = !empty($authorIds) ? [$authorIds] : [];
-                        }
-
-                        $authors = App\Models\User::whereIn('id', $authorIds)->get();
-
-                        $authorMetas = App\Models\UserMeta::whereIn(
-                            'user_id',
-                            $authors->pluck('id')
-                        )->get()->keyBy('user_id');
+                        $authors = $article->authors;
+                        $authorMetas = $authors->mapWithKeys(function ($author) { return [$author->id => $author->meta]; });
                     @endphp
                     <article
                         class="opinion-article {{ $index % 2 === 0 ? 'image-left' : 'image-right' }}"

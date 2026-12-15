@@ -19,25 +19,23 @@
     <tbody>
         <?php $count = $articles->firstItem(); ?>
         @foreach ($articles as $article)
-            <?php $author = App\Models\User::select('name')
-                ->where('id', unserialize($article->author_id)[0])
-                ->first(); ?>
-            <?php $author_meta = App\Models\UserMeta::select('avatar')
-                ->where('user_id', unserialize($article->author_id)[0])
-                ->first(); ?>
-            <?php $category = App\Models\Category::where('id', $article->category)->first(); ?>
+            @php
+                $author = $article->authors->first();
+                $author_meta = $author ? $author->meta : null;
+                $category = $article->articleCategory;
+            @endphp
             <tr>
                 <th><?= $count ?></th>
                 <td> {{ $article->title }} </td>
                 <td>
                     <img width="40" height="40" class="rounded-circle"
-                        src="{{ asset('images/author/' . $author_meta->avatar) }}" alt="">
-                    {{ $author->name }}
+                        src="{{ asset('images/author/' . ($author_meta ? $author_meta->avatar : 'default.png')) }}" alt="">
+                    {{ $author ? $author->name : '—' }}
                 </td>
                 <td>{{ $article->views }}</td>
                 <td>{{ $article->downloads }}</td>
                 <td>
-                    {{ $category->category }}
+                    {{ $category ? $category->category : '—' }}
                 </td>
                 <td>
                     <span class="badge rounded-pill text-bg-info text-white">{{ $article->status }}</span>

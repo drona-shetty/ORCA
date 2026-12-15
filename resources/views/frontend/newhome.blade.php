@@ -76,12 +76,11 @@ if(Auth::check()){
       </div>
       
       
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('18'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('18'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
       <!-- Slide 1 -->
       <div class="slide-item side-intro current-slide bgblackslider">
@@ -131,12 +130,11 @@ if(Auth::check()){
          @endforeach
          
                
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('19'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('19'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
       <!-- Slide 2 -->
       <div class="slide-item side-intro">
@@ -190,12 +188,11 @@ if(Auth::check()){
          
          
                         
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('20'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('20'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
       <!-- Slide 3 -->
       <div class="slide-item side-intro">
@@ -248,12 +245,11 @@ if(Auth::check()){
          @endforeach
          
                                  
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('21'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at', 'introduction')->whereIn('category', array('21'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
       <!-- Slide 4 -->
       <div class="slide-item side-intro">
@@ -306,12 +302,11 @@ if(Auth::check()){
          @endforeach
          
                                  
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at','introduction')->whereIn('category', array('22'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at','introduction')->whereIn('category', array('22'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
       <!-- Slide 5 -->
       <div class="slide-item side-intro">
@@ -364,12 +359,11 @@ if(Auth::check()){
          @endforeach
          
                                  
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at','introduction')->whereIn('category', array('23'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at','introduction')->whereIn('category', array('23'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
       <!-- Slide 3 -->
       <div class="slide-item side-intro">
@@ -2921,12 +2915,11 @@ html {
         <div class="swiper slider has-gap has-navigation has-pagination scheme-2 tertiary" data-columns="3,2,1,1">
           <div class="swiper-wrapper">
                   
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('18'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('18'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
             <div class="swiper-slide">
               <div class="card has-full-image vh-65 small-shadow parent">
@@ -2968,12 +2961,11 @@ html {
             @endforeach
             
                               
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('19'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('19'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
             <div class="swiper-slide">
               <div class="card has-full-image vh-65 small-shadow parent">
@@ -3015,12 +3007,11 @@ html {
             @endforeach
             
                               
-<?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('20'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+<?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('20'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
             <div class="swiper-slide">
               <div class="card has-full-image vh-65 small-shadow parent">
@@ -3060,12 +3051,11 @@ html {
               </div>
             </div>
             @endforeach
-            <?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('21'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+            <?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('21'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
             <div class="swiper-slide">
               <div class="card has-full-image vh-65 small-shadow parent">
@@ -3105,12 +3095,11 @@ html {
               </div>
             </div>
             @endforeach
-            <?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('22'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+            <?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('22'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
             <div class="swiper-slide">
               <div class="card has-full-image vh-65 small-shadow parent">
@@ -3150,12 +3139,11 @@ html {
               </div>
             </div>
             @endforeach
-            <?php $latest_articles = App\Models\Article::select('id','author_id','category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('23'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
+            <?php $latest_articles = App\Models\Article::with(['authors.meta', 'articleCategory'])->select('id', 'category','read_time','title','slug','subtitle','title_image','created_at')->whereIn('category', array('23'))->where('status', 'approved')->orderBy('created_at', 'desc')->limit(1)->get();
                             ?>
                             @foreach($latest_articles as $article)
                             <?php $category = App\Models\Category::where('id',$article->category)->first();
-                            $author_id = unserialize($article->author_id);
-                            $author = App\Models\User::where('id', $author_id)->first()
+                            $author = $article->authors->first();
                             ?>
             <div class="swiper-slide">
               <div class="card has-full-image vh-65 small-shadow parent">

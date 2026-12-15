@@ -54,10 +54,10 @@
                                     <!-- Metadata -->
                                     <div class="card-metadata">
                                         <?php
-                                        $author_id = unserialize($article->author_id);
+                                        $author = $article->authors->first();
                                         
-                                        $author = App\Models\User::where('id', $author_id)->first();
-                                        $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                        
+                                        $author_meta = $author ? $author->meta : null; ?>
                                         <div class="item">
                                             <a href="{{ url('author/' . $author_meta->slug) }}"
                                                 class="link gray primary-hover"><i
