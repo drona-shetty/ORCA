@@ -46,7 +46,7 @@
     .cicm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .65fr); gap: 70px; align-items: end; }
     .cicm-hero h1 {
         max-width: 850px; margin: 20px 0 18px; color: #111;
-        font-family: var(--secondary-font, "Proxima Nova", sans-serif);
+        font-family: "Montserrat", sans-serif;
         font-size: clamp(54px, 8vw, 100px); line-height: .88;
         letter-spacing: .025em; text-transform: uppercase;
     }
