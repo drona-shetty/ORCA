@@ -150,7 +150,7 @@
             @foreach ($articles as $article)
                 @php
                     // Retrieve serialized article tags
-                    $articleTagIds = $article->tags->pluck('id')->all();
+                    $articleTagIds = $article->articleTags->pluck('id')->all();
                     $articleTagIds = is_array($articleTagIds)
                         ? array_map('strval', $articleTagIds)
                         : [];

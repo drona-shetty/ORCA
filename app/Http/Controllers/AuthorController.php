@@ -122,7 +122,7 @@ class AuthorController extends Controller
                 'image_caption' => $request->input('image_caption'), 'introduction' => $request->input('introduction'),
                 'read_time' => $read_time, 'created_at' => $request->input('created_at'),
             ]);
-            $article->tags()->sync($request->input('tags', []));
+            $article->articleTags()->sync($request->input('tags', []));
         });
 
         return redirect('yn-author/articles')
@@ -135,8 +135,8 @@ class AuthorController extends Controller
         $categories = Category::all();
         $article = Article::whereKey($id)->whereHas('authors', function ($query) {
             $query->where('users.id', Auth::id());
-        })->with('tags')->firstOrFail();
-        $tag_ids = $article->tags->pluck('id')->map(function ($id) { return (int) $id; })->all();
+        })->with('articleTags')->firstOrFail();
+        $tag_ids = $article->articleTags->pluck('id')->map(function ($id) { return (int) $id; })->all();
         return view('author.edit-article', compact('tags', 'categories', 'article', 'tag_ids'));
     }
 

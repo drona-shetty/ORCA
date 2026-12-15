@@ -61,7 +61,7 @@
             <!-- Intro -->
             <?php
             $opinionCategory = App\Models\Category::where('slug', 'opinion-pieces')->first();
-            $opinionArticles = App\Models\Article::with(['authors.meta', 'tags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $opinionCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
+            $opinionArticles = App\Models\Article::with(['authors.meta', 'articleTags', 'articleCategory'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $opinionCategory['id'])->orderBy('created_at', 'desc')->limit(3)->get();
             
             ?>
             <div class="basic-intro text-center">

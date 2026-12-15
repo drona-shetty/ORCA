@@ -480,7 +480,7 @@
                 @foreach($articles as $index => $article)
                     @php
                         // Article Tags
-                        $articleTagIds = $article->tags->pluck('id')->all();
+                        $articleTagIds = $article->articleTags->pluck('id')->all();
                         if (!is_array($articleTagIds)) {
                             $articleTagIds = [];
                         }

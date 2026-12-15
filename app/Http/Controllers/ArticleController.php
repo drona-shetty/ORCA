@@ -108,7 +108,7 @@ class ArticleController extends Controller
         ]);
 
         DB::transaction(function () use ($article, $request) {
-            $article->tags()->sync($request->input('tags', []));
+            $article->articleTags()->sync($request->input('tags', []));
             $article->authors()->sync($request->input('author_id', []));
         });
 
@@ -120,7 +120,7 @@ class ArticleController extends Controller
         // ==========================================
         // 1. FETCH ARTICLE
         // ==========================================
-        $article = Article::with(['authors.meta', 'tags', 'articleCategory'])->find($id);
+        $article = Article::with(['authors.meta', 'articleTags', 'articleCategory'])->find($id);
 
         if (!$article) {
             return abort(404);
@@ -130,7 +130,7 @@ class ArticleController extends Controller
         // 2. FETCH TAGS, AUTHORS AND CATEGORY
         // ==========================================
         $authors = $article->authors;
-        $tags = $article->tags;
+        $tags = $article->articleTags;
         $category = $article->articleCategory;
         $tag_ids = $tags->pluck('id')->map(function ($id) { return (int) $id; })->all();
 
@@ -189,10 +189,10 @@ class ArticleController extends Controller
 
                 $similarArticles = Article::where('status', 'approved')
                     ->whereNotIn('id', $existingIds)
-                    ->whereHas('tags', function ($query) use ($currentTagIds) {
+                    ->whereHas('articleTags', function ($query) use ($currentTagIds) {
                         $query->whereIn('tags.id', $currentTagIds);
                     })
-                    ->withCount(['tags as similarity_score' => function ($query) use ($currentTagIds) {
+                    ->withCount(['articleTags as similarity_score' => function ($query) use ($currentTagIds) {
                         $query->whereIn('tags.id', $currentTagIds);
                     }])
                     ->orderByDesc('similarity_score')
