@@ -19,7 +19,7 @@
     .mapping-china-hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(227,31,36,.35);border-radius:50%;right:-120px;top:-205px;box-shadow:0 0 0 48px rgba(227,31,36,.035),0 0 0 100px rgba(227,31,36,.025);pointer-events:none}
     .mapping-china-kicker{display:flex;align-items:center;gap:12px;color:#f05a5e;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
     .mapping-china-kicker:before{content:"";width:34px;height:2px;background:#e31f24}
-    .mapping-china-hero h1{font-size:clamp(44px,6.5vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:750;margin:23px 0 20px;color:#fff}
+    .mapping-china-hero h1{font-family:"Montserrat",sans-serif;font-size:clamp(44px,6.5vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:750;margin:23px 0 20px;color:#fff}
     .mapping-china-hero p{max-width:760px;color:#c7c9ce;font-size:18px;line-height:1.8;margin:0}
     .mapping-china-map-section{padding:68px 0 74px}
     .mapping-china-intro{text-align:center;max-width:850px;margin:0 auto 34px}
