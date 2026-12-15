@@ -54,14 +54,15 @@
 .orca-speakers-title{font-size:27px;line-height:1.1;font-weight:750;margin:0;color:#171717}
 .orca-speakers-grid{display:flex;flex-direction:column;gap:22px}
 .orca-speaker-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;min-width:0;padding-bottom:20px;border-bottom:1px solid #d9d9cf}
-.orca-speaker-image,.orca-speaker-placeholder{width:76px;height:86px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#e8e8e0;color:#777;font-size:27px}
+.orca-speaker-avatar-link{display:block;width:76px;height:76px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.orca-speaker-image,.orca-speaker-placeholder{width:76px;height:76px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#e8e8e0;color:#777;font-size:27px}
 .orca-speaker-details{min-width:0}
 .orca-speaker-name{font-size:16px;line-height:1.3;font-weight:750;margin:0 0 6px;color:#171717}
-.orca-speaker-bio{font-size:12px;line-height:1.6;color:#555;margin:8px 0 8px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.orca-speaker-profile{display:inline-block;color:#e31f24;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
-.orca-speaker-profile:hover{color:#171717}
+.orca-speaker-name a{color:inherit;text-decoration:none;transition:color .2s ease}
+.orca-speaker-name a:hover{color:#e31f24}
+.orca-speaker-bio{font-size:12px;line-height:1.6;color:#555;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:991px){.orca-event-layout{grid-template-columns:minmax(0,1fr) 270px;gap:32px}}
-@media(max-width:767px){.orca-event-hero{min-height:450px}.orca-event-layout{grid-template-columns:1fr;gap:48px}.orca-speakers{position:static;border-top:1px solid #d9d9cf;padding-top:28px}.orca-speakers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.orca-speaker-card{grid-template-columns:64px minmax(0,1fr);gap:11px}.orca-speaker-image,.orca-speaker-placeholder{width:64px;height:72px}}
+@media(max-width:767px){.orca-event-hero{min-height:450px}.orca-event-layout{grid-template-columns:1fr;gap:48px}.orca-speakers{position:static;border-top:1px solid #d9d9cf;padding-top:28px}.orca-speakers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.orca-speaker-card{grid-template-columns:64px minmax(0,1fr);gap:11px}.orca-speaker-avatar-link,.orca-speaker-image,.orca-speaker-placeholder{width:64px;height:64px}}
 @media(max-width:575px){.orca-event-hero{min-height:420px}.orca-event-hero-inner{padding:80px 0 48px}.orca-event-main{padding:45px 0 60px}.orca-speakers-grid{grid-template-columns:1fr;gap:16px}}
 </style>
 
@@ -96,20 +97,24 @@
                         </div>
                         <div class="orca-speakers-grid">
                             @foreach($eventSpeakers as $speaker)
+                                @php
+                                    $speakerProfileUrl = url('author/' . ($speaker->meta->slug ?? ''));
+                                @endphp
                                 <article class="orca-speaker-card">
-                                    @if($speaker->meta && $speaker->meta->avatar)
-                                        <img class="orca-speaker-image" src="{{ asset('images/author/' . $speaker->meta->avatar) }}" alt="{{ $speaker->name }}" loading="lazy">
-                                    @else
-                                        <div class="orca-speaker-placeholder" aria-hidden="true">
-                                            <i class="fa-regular fa-user"></i>
-                                        </div>
-                                    @endif
+                                    <a href="{{ $speakerProfileUrl }}" class="orca-speaker-avatar-link" aria-label="View {{ $speaker->name }}'s profile">
+                                        @if($speaker->meta && $speaker->meta->avatar)
+                                            <img class="orca-speaker-image" src="{{ asset('images/author/' . $speaker->meta->avatar) }}" alt="{{ $speaker->name }}" loading="lazy">
+                                        @else
+                                            <span class="orca-speaker-placeholder" aria-hidden="true">
+                                                <i class="fa-regular fa-user"></i>
+                                            </span>
+                                        @endif
+                                    </a>
                                     <div class="orca-speaker-details">
-                                        <h3 class="orca-speaker-name">{{ $speaker->name }}</h3>
+                                        <h3 class="orca-speaker-name"><a href="{{ $speakerProfileUrl }}">{{ $speaker->name }}</a></h3>
                                         @if($speaker->meta && $speaker->meta->about)
                                             <p class="orca-speaker-bio">{{ $speaker->meta->about }}</p>
                                         @endif
-                                        <a href="{{ url('author/' . ($speaker->meta->slug ?? '')) }}" class="orca-speaker-profile">Author profile</a>
                                     </div>
                                 </article>
                             @endforeach
