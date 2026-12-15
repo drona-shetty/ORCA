@@ -251,7 +251,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
         ]);
 
         // Individual event page speakers (separate from GCNS speaker records)
-        Route::resource('event-page-speakers', \App\Http\Controllers\EventPageSpeakerController::class)->except(['create', 'show']);
+        Route::resource('event-page-speakers', \App\Http\Controllers\EventPageSpeakerController::class)->only(['index', 'store', 'update']);
 
         //Consultancy
         Route::prefix('consultancy')->group(function(){
