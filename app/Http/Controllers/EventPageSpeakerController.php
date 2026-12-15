@@ -1,28 +1,39 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\\Http\\Controllers;
 
-use App\Models\Article;
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\\Models\\Article;
+use App\\Models\\User;
+use Illuminate\\Http\\Request;
+use Illuminate\\Support\\Facades\\DB;
 
 class EventPageSpeakerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $events = Article::with(['eventSpeakers.meta'])
-            ->select('id', 'title', 'category', 'created_at')
+        $events = Article::select('id', 'title', 'category', 'created_at')
             ->where('category', 31)
             ->orderByDesc('created_at')
             ->get();
+
+        $selectedEvent = null;
+
+        if ($request->filled('event_id')) {
+            $request->validate([
+                'event_id' => 'integer|exists:articles,id',
+            ]);
+
+            $selectedEvent = Article::with(['eventSpeakers.meta'])
+                ->where('category', 31)
+                ->findOrFail($request->input('event_id'));
+        }
 
         $authors = User::with('meta')
             ->whereIn('role', ['author', 'administrator'])
             ->orderBy('name')
             ->get();
 
-        return view('admin.event-page-speakers.index', compact('events', 'authors'));
+        return view('admin.event-page-speakers.index', compact('events', 'authors', 'selectedEvent'));
     }
 
     public function store(Request $request)
@@ -36,7 +47,7 @@ class EventPageSpeakerController extends Controller
         $article = $this->event($validated['article_id']);
         $this->syncSpeakers($article, $validated['speaker_ids'] ?? []);
 
-        return redirect('yn-admin/event-page-speakers')
+        return redirect('yn-admin/event-page-speakers?event_id=' . $article->id)
             ->with('success', 'Event speakers updated successfully.');
     }
 
@@ -50,7 +61,7 @@ class EventPageSpeakerController extends Controller
         $article = $this->event($id);
         $this->syncSpeakers($article, $validated['speaker_ids'] ?? []);
 
-        return redirect('yn-admin/event-page-speakers')
+        return redirect('yn-admin/event-page-speakers?event_id=' . $article->id)
             ->with('success', 'Event speakers updated successfully.');
     }
 
