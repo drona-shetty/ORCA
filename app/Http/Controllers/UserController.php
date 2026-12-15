@@ -120,11 +120,14 @@ class UserController extends Controller
     {
         $user_meta = UserMeta::where('slug', $slug)->first();
         $user = User::where('id', $user_meta->user_id)->first();
-        $a = Article::select('id', 'tags', 'title_image', 'views', 'author_id', 'title', 'created_at', 'category', 'slug')
+        $a = Article::with(['authors.meta', 'articleCategory'])
             ->where('status', 'approved')
-            ->where('author_id', 'LIKE', '%:"' . $user->id . '";%')
-            ->get();
+            ->whereHas('authors', function ($query) use ($user) {
+                $query->where('users.id', $user->id);
+            })
+            ->get(); 
 
+        // DMArticle still uses its own legacy author field; it is migrated separately.
         $episodes = DMArticle::select('id', 'tags', 'title_image', 'views', 'author_id', 'title', 'created_at', 'category', 'slug')
             ->where('status', 'approved')
             ->where('author_id', 'LIKE', '%:"' . $user->id . '";%')

@@ -1,201 +1,87 @@
 @extends('web')
-
-@section('title', $article->title)
-@section('meta_keywords', $article->keywords)
-@section('meta_description', $article->introduction)
-
+@section('title', $article->title . ' | ORCA Events')
+@section('meta_keywords', $article->keywords ?: 'ORCA events, China, Asia, policy dialogue')
+@section('meta_description', $article->introduction ?: $article->subtitle)
+@section('og_image', asset('images/article/' . $article->title_image))
 @section('meta')
-
-    {{-- Canonical (VERY IMPORTANT for SEO ranking stability) --}}
-    <link rel="canonical" href="{{ url()->current() }}">
-
-    {{-- Open Graph --}}
-    <meta property="og:url" content="{{ url()->current() }}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="{{ $article->title }}" />
-    <meta property="og:description" content="{{ $article->introduction }}" />
-    <meta property="og:image" content="{{ asset('images/article/' . $article->title_image) }}" />
-
-    {{-- Twitter --}}
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $article->title }}">
-    <meta name="twitter:description" content="{{ $article->introduction }}">
-    <meta name="twitter:image" content="{{ asset('images/article/' . $article->title_image) }}">
-
-    {{-- SEO: Article Schema (CRITICAL FOR GOOGLE) --}}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "{{ $article->title }}",
-        "description": "{{ $article->introduction }}",
-        "image": "{{ asset('images/article/' . $article->title_image) }}",
-        "url": "{{ url()->current() }}",
-        "datePublished": "{{ $article->created_at->toW3cString() }}",
-        "dateModified": "{{ $article->updated_at ? $article->updated_at->toW3cString() : $article->created_at->toW3cString() }}",
-
-        "author": [
-            @foreach ($authors as $author)
-                <?php $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
-                {
-                    "@type": "Person",
-                    "name": "{{ $author->name }}",
-                    "url": "{{ url('author/' . $author_meta->slug) }}"
-                }@if(!$loop->last),@endif
-            @endforeach
-        ],
-
-        "publisher": {
-            "@type": "Organization",
-            "name": "ORCA",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "{{ asset('images/ORCA Website Banner Logo PNG.png') }}"
-            }
-        }
-    }
-    </script>
-
+<link rel="canonical" href="{{ url()->current() }}">
+<meta property="og:type" content="event">
+<meta property="og:title" content="{{ $article->title }}">
+<meta property="og:description" content="{{ $article->introduction ?: $article->subtitle }}">
+<meta property="og:image" content="{{ asset('images/article/' . $article->title_image) }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $article->title }}">
+<meta name="twitter:description" content="{{ $article->introduction ?: $article->subtitle }}">
+<meta name="twitter:image" content="{{ asset('images/article/' . $article->title_image) }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": @json($article->title),
+  "description": @json($article->introduction ?: $article->subtitle),
+  "image": @json(asset('images/article/' . $article->title_image)),
+  "url": @json(url()->current()),
+  "datePublished": @json($article->created_at->toW3cString()),
+  "dateModified": @json(($article->updated_at ?: $article->created_at)->toW3cString()),
+  "publisher": {"@type":"Organization","name":"Organisation for Research on China and Asia","url":@json(url('/'))}
+}
+</script>
 @endsection
-
 @section('content')
-
-    <style>
-        img {
-            max-width: 100%;
-            object-fit: cover;
-            max-height: 700px;
-            height: auto;
-        }
-
-        p {
-            color: #000 !important;
-        }
-
-        p.introduction {
-            text-align: justify;
-        }
-
-        .aticlesubtitle {
-            color: #fff !important;
-            text-align: center;
-        }
-
-        .white {
-            color: #fff !important;
-        }
-
-        ul,
-        li {
-            color: black;
-        }
-    </style>
-
-    <!-- Banner -->
-    <section class="shock-section has-overlay">
-        <div class="banner">
-            <div class="content-wrapper">
-
-                <div class="extended-intro max-w-65 mb-25">
-                    <h1 class="title white">
-                        <div class="logo-print-only">
-                            <img src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}"
-                                style="width:200px;margin-bottom:2rem;" alt="ORCA" />
-                        </div>
-
-                        <span class="text-1 text-center text-style-5">{{ $article->title }}</span>
-                    </h1>
-
-                    <p class="aticlesubtitle text-style-9">{{ $article->subtitle }}</p>
-                </div>
-
-            </div>
-
-            <div class="banner-metadata absolute">
-                @foreach ($authors as $author)
-                    <?php $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
-                    <div class="item">
-                        <a href="{{ url('author/' . $author_meta->slug) }}" rel="author">
-                            <h5 class="text text-style-11 white">
-                                <i class="icon fas fa-user-circle"></i>{{ $author->name }}
-                            </h5>
-                        </a>
-                    </div>
-                @endforeach
-
-                <div class="item">
-                    <h5 class="text text-style-11 white">
-                        <i class="icon fas fa-calendar-alt"></i>
-                        {{ date_format(date_create($article->created_at), 'M j, Y') }}
-                    </h5>
-                </div>
-
-                <a href="{{ url('category/' . $category->slug) }}">
-                    <div class="item">
-                        <h5 class="text text-style-11 white">
-                            <i class="icon fas fa-layer-group"></i>{{ $category->category }}
-                        </h5>
-                    </div>
-                </a>
-            </div>
-
-            <div class="image-wrapper">
-                <img src="{{ asset('images/article/' . $article->title_image) }}" class="image vh-100 fit-cover"
-                    alt="{{ $article->title }}" />
-            </div>
-
-            <div class="overlay black-50"></div>
-        </div>
-    </section>
-
-    <!-- Post -->
-    <section class="shock-section pt-5 pb-5">
-        <div class="container max-w-75">
-            <div class="content scheme-1">
-
-                <p class="introduction">
-                    <strong>
-                        <em>
-                            @if ($article->introduction != null)
-                                {{ $article->introduction }}
-                            @endif
-                        </em>
-                    </strong>
-                </p>
-
-                <div class="article-content">
-                    {!! $article->content !!}
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Side Widget -->
-    <div class="side-widget to-left invert-color mix-blend-difference d-only-desktop">
-        <div class="item">
-            <span class="widget label-icons">
-                <a href="https://www.facebook.com/sharer.php?u={{ url()->current() }}" class="link black black-hover">
-                    <i class="icon fab fa-facebook-f"></i>
-                </a>
-
-                <a href="https://twitter.com/share?&text={{ $article->title }}&url={{ url()->current() }}"
-                    class="link black black-hover">
-                    <i class="icon fab fa-twitter"></i>
-                </a>
-
-                <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ url()->current() }}"
-                    class="link black black-hover">
-                    <i class="icon fab fa-linkedin-in"></i>
-                </a>
-
-                <span class="label-line black"></span>
-            </span>
-        </div>
-    </div>
-
+<style>
+.orca-event{background:#f7f7ea;color:#171717}
+.orca-event-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;background:#111;overflow:hidden}
+.orca-event-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.orca-event-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.22))}
+.orca-event-hero-inner{position:relative;z-index:1;width:100%;padding:100px 0 75px}
+.orca-event-kicker{color:#ff5559;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}
+.orca-event-title{color:#fff;font-size:clamp(36px,5.5vw,68px);line-height:1.06;font-weight:700;max-width:980px;margin:20px 0}
+.orca-event-subtitle{color:#e6e6e6;font-size:19px;line-height:1.65;max-width:800px}
+.orca-event-meta{display:flex;gap:24px;flex-wrap:wrap;color:#fff;font-size:13px;margin-top:28px}
+.orca-event-meta span{display:inline-flex;align-items:center;gap:9px}
+.orca-event-main{padding:70px 0 90px}
+.orca-event-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:55px;align-items:start}
+.orca-event-intro{font-size:19px;line-height:1.8;font-weight:500;color:#333;margin-bottom:35px}
+.orca-event-content{font-size:16px;line-height:1.85;color:#222}
+.orca-event-content img{max-width:100%;height:auto}
+.orca-event-content h2,.orca-event-content h3{margin-top:2em;color:#171717}
+.orca-event-sidebar{border-top:4px solid #e31f24;background:#fff;padding:26px;position:sticky;top:110px}
+.orca-event-sidebar h3{font-size:19px;margin:0 0 16px}
+.orca-event-sidebar p{font-size:14px;line-height:1.7;color:#555}
+.orca-event-sidebar .date{font-weight:700;color:#171717}
+.orca-event-breadcrumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.orca-event-breadcrumb a{color:#e31f24}
+@media(max-width:900px){.orca-event-layout{grid-template-columns:1fr}.orca-event-sidebar{position:static}.orca-event-hero{min-height:450px}}
+</style>
+<main class="orca-event">
+<section class="orca-event-hero">
+<img src="{{ asset('images/article/' . $article->title_image) }}" alt="{{ $article->title }}">
+<div class="container orca-event-hero-inner">
+<div class="orca-event-kicker">ORCA · Events and Dialogues</div>
+<h1 class="orca-event-title">{{ $article->title }}</h1>
+@if($article->subtitle)<p class="orca-event-subtitle">{{ $article->subtitle }}</p>@endif
+<div class="orca-event-meta">
+<span><i class="fa-regular fa-calendar"></i> Published {{ $article->created_at->format('d F Y') }}</span>
+<span><i class="fa-solid fa-layer-group"></i> {{ $category->category }}</span>
+</div>
+</div>
+</section>
+<section class="orca-event-main">
+<div class="container">
+<div class="orca-event-layout">
+<article>
+<div class="orca-event-breadcrumb"><a href="{{ url('pages/events') }}">Events</a> / {{ $article->title }}</div>
+@if($article->introduction)<p class="orca-event-intro">{{ $article->introduction }}</p>@endif
+<div class="orca-event-content">{!! $article->content !!}</div>
+</article>
+<aside class="orca-event-sidebar">
+<h3>Event information</h3>
+<p>Event date, time, venue, registration details and programme information are provided in the event description below.</p>
+<p class="date">ORCA Events</p>
+<p>For further information about ORCA events, please contact the team through the <a href="{{ url('pages/contact') }}" style="color:#e31f24;font-weight:700;">contact page</a>.</p>
+</aside>
+</div>
+</div>
+</section>
+</main>
 @endsection
-
-@php
-    App\Models\Article::where('id', $article->id)->update(['views' => $article->views + 1]);
-@endphp

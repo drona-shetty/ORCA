@@ -454,15 +454,7 @@ if (Auth::check()) {
                                             <!-- Tab navigation -->
                                             <ul id="elements-tab" class="nav nav-tabs js-tabs-event" role="tablist">
                                                 <li class="nav-item" role="presentation">
-                                                    <button id="elements-1-tab" class="title nav-link active"
-                                                        aria-selected="true" aria-controls="elements-1"
-                                                        data-bs-target="#elements-1" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Special Issues
-                                                    </button>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <button id="elements-6-tab" class="title nav-link"
+                                                    <button id="elements-6-tab" class="title nav-link active"
                                                         aria-selected="true" aria-controls="elements-6"
                                                         data-bs-target="#elements-6" data-bs-toggle="tab"
                                                         role="tab">
@@ -514,105 +506,6 @@ if (Auth::check()) {
                                             </ul>
                                             <!-- Tab content -->
                                             <div class="tab-content">
-                                                <div id="elements-1" class="tab-pane fade show active"
-                                                    role="tabpanel">
-                                                    <div class="row g-3">
-                                                        <div class="col-12 col-md-6 col-lg-4">
-                                                            <div class="megamenu-item">
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('article/722/indias-soft-push-for-power-in-south-asia') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA Special Issue
-                                                                                2024</span>
-
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('article/696/transboundary-water-security-in-south-asia') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA-NIICE Special
-                                                                                Issue 2024</span>
-
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('article/117/the-dalai-lamas-succession-strategic-realities-of-the-tibet-question') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA-ISDP Special
-                                                                                Issue 2023</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('article/116/building-the-future-of-eu-india-strategic-partnership-between-trade-technology-security-and-china') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA-WICCI Special
-                                                                                Issue 2023</span>
-
-                                                                        </a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <?php $latest_articles = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'title_image', 'created_at')
-                                                            ->whereIn('category', ['27'])
-                                                            ->where('status', 'approved')
-                                                            ->orderBy('created_at', 'desc')
-                                                            ->limit(2)
-                                                            ->get();
-                                                        ?>
-                                                        @foreach ($latest_articles as $article)
-                                                            <?php $category = App\Models\Category::where('id', $article->category)->first();
-                                                            $author_id = unserialize($article->author_id);
-                                                            $author = App\Models\User::where('id', $author_id)->first();
-                                                            ?>
-                                                            <div class="col-12 col-md-6 col-lg-4">
-                                                                <div class="megamenu-item">
-                                                                    <div
-                                                                        class="card has-full-image vh-30 small-shadow rounded parent">
-                                                                        <!-- Image -->
-                                                                        <div class="image-wrapper hover-up-down">
-                                                                            <x-webp-image
-                                                                                src="{{ asset('images/article/' . $article->title_image) }}"
-                                                                                alt="Image name" class="image" />
-                                                                        </div>
-                                                                        <!-- Body -->
-                                                                        <div class="card-body align-v-bottom">
-                                                                            <div class="holder">
-                                                                                <a href="{{ url('category' . $category->slug) }}"
-                                                                                    class="link">
-                                                                                    <span
-                                                                                        class="badge outline primary primary-hover">
-                                                                                        <span
-                                                                                            class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                                    </span>
-                                                                                </a>
-                                                                                <h3
-                                                                                    class="megamenuimg title text-style-9 white">
-                                                                                    {{ $article->title }}</h3>
-                                                                                <hr class="gray-25">
-                                                                                <!-- Metadata -->
-                                                                                <div class="card-metadata">
-
-                                                                                    <div class="item">
-                                                                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
-                                                                                            class="link gray primary-hover"><i
-                                                                                                class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <!-- Overlay -->
-                                                                        <div class="overlay black"></div>
-                                                                        <!-- Link -->
-                                                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
-                                                                            class="full-link"></a>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                </div>
                                                 <div id="elements-2" class="tab-pane fade" role="tabpanel">
                                                     <div class="row g-3">
                                                         <div class="col-12 col-md-6 col-lg-3">
@@ -950,7 +843,7 @@ if (Auth::check()) {
                                                         @endforeach
                                                     </div>
                                                 </div>
-                                                <div id="elements-6" class="tab-pane fade" role="tabpanel">
+                                                <div id="elements-6" class="tab-pane fade show active" role="tabpanel">
                                                     <div class="row g-3">
                                                         <div class="col-12 col-md-6 col-lg-4">
                                                             <div class="megamenu-item">
@@ -1050,6 +943,44 @@ if (Auth::check()) {
                             <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/gcns') }}">
                                 <span class="text">GCNS</span>
                             </a>
+                        </li>
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/digital-media') }}" data-bs-toggle="dropdown">
+                                <span class="text">Digital Media</span><x-webp-image class="image-icon dropdown-icon"
+                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Open Digital Media menu"
+                                    data-shock-icon="32" />
+                            </a>
+                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
+                                <div class="container">
+                                    <div class="section-inner-expanded">
+                                        <div class="row g-3">
+                                            <div class="col-12 col-md-4">
+                                                <div class="megamenu-item">
+                                                    <h6 class="title"><a href="{{ url('pages/digital-media#dashboards') }}" style="color:inherit;">Dashboards</a></h6>
+                                                    <ul class="nav-list list-unstyled">
+                                                        <li class="nav-item"><a href="{{ url('pages/india-china-trade-dashboard') }}" class="nav-link parent"><span class="text">India–China Trade</span></a></li>
+                                                        <li class="nav-item"><a href="{{ url('pages/china-census-dashboard') }}" class="nav-link parent"><span class="text">China Census</span></a></li>
+                                                        <li class="nav-item"><a href="{{ url('pages/china-provinces-dashboard') }}" class="nav-link parent"><span class="text">China's Provinces</span></a></li>
+                                                        <li class="nav-item"><a href="{{ url('pages/china-public-diplomacy-dashboard') }}" class="nav-link parent"><span class="text">China Public Diplomacy</span></a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-4">
+                                                <div class="megamenu-item">
+                                                    <h6 class="title"><a href="{{ url('pages/mapping-china') }}" style="color:inherit;">Mapping China</a></h6>
+                                                    <p class="graycolor">Explore China's provinces and geographic patterns through interactive maps and visual research.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-4">
+                                                <div class="megamenu-item">
+                                                    <h6 class="title"><a href="{{ url('pages/infographics') }}" style="color:inherit;">Infographics</a></h6>
+                                                    <p class="graycolor">Browse visual explainers and research graphics from ORCA.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </li>
                         <li class="nav-item has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/events') }}">

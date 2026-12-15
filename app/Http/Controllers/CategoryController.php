@@ -67,13 +67,20 @@ class CategoryController extends Controller
      */
     public function show($slug)
     {
-        $category = Category::where('slug', $slug)->first();
+        if ($slug === 'special-issues' || $slug === 'special-issue') {
+            return redirect('/category/special-report', 301);
+        }
+
+        $category = Category::where('slug', $slug)->firstOrFail();
         if ($slug == 'cicm') {
-            $users = User::whereIn('id', [74, 313, 73, 75, 263])->get();
+            $editorialTeam = ['Arushi Sharma', 'Chitra Nair', 'Neha Maurya', 'Omkar Bhole', 'Ophelia Yumlembam', 'Rahul Karan Reddy'];
+            $users = User::whereIn('name', $editorialTeam)->get()->sortBy(function ($user) use ($editorialTeam) {
+                return array_search($user->name, $editorialTeam);
+            })->values();
             $currentDate = date("Y-m-d");
             $firstDateOfMonth = date('Y-m-01 H:i:s', strtotime($currentDate));
 
-            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
+            $articles = Article::with(['authors.meta', 'articleTags'])->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
             // dd($articles);
 
             $currentFormatedYear = date('Y');
@@ -88,7 +95,7 @@ class CategoryController extends Controller
 
             return view('frontend.category.cicm', compact('category', 'articles', 'monthsYearArticle', 'users'));
         } else {
-            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
+            $articles = Article::with(['authors.meta', 'articleTags'])->select('id', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
         }
 
         if ($slug == 'issue-brief') {
@@ -108,6 +115,15 @@ class CategoryController extends Controller
         } else if ($slug == 'expert-speak') {
             return view('frontend.category.expert-speak', compact('category', 'articles'));
         } else if ($slug == 'special-report') {
+            $specialIssueCategoryIds = Category::whereIn('slug', ['special-issues', 'special-issue'])->pluck('id');
+            if ($specialIssueCategoryIds->isNotEmpty()) {
+                $specialIssueArticles = Article::with(['authors.meta', 'articleTags'])
+                    ->select('id', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image')
+                    ->whereIn('category', $specialIssueCategoryIds)
+                    ->orderBy('created_at', 'desc')
+                    ->get();
+                $articles = $articles->concat($specialIssueArticles)->sortByDesc('created_at')->values();
+            }
             return view('frontend.category.special-report', compact('category', 'articles'));
         } else if ($slug == 'opinion-pieces') {
             $opinionTagIds = [42, 43, 44, 46, 48, 50, 51, 52, 54, 59];

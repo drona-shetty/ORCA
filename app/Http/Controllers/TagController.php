@@ -61,18 +61,14 @@ class TagController extends Controller
      */
     public function show($slug)
     {
-        $tag = Tag::where('slug', $slug)->first();
-        $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->orderBy('created_at', 'desc')->get();
+        $tag = Tag::where('slug', $slug)->firstOrFail();
+        $articles = $tag->articles()
+            ->with(['articleCategory', 'authors.meta'])
+            ->where('status', 'approved')
+            ->latest('created_at')
+            ->get();
 
-        $a = [];
-        foreach ($articles as $article) {
-            $tags = unserialize($article->tags);
-            if (in_array($tag['id'], $tags)) {
-                $a[] = $article;
-            }
-        }
-        //$articles = Article::where('tags', unserialize())
-        return view('frontend.tag.view', compact('tag', 'a'));
+        return view('frontend.tag.view', ['tag' => $tag, 'a' => $articles]);
     }
 
     /**
@@ -132,18 +128,10 @@ class TagController extends Controller
 
     public function check_if_used(Request $request)
     {
-        $id = $request->id;
-        $articles = Article::select('title', 'id', 'tags')->get();
-        $a = [];
-        foreach ($articles as $article) {
-            $tags = unserialize($article->tags);
-            if ($tags) {
-                if (in_array($id, $tags)) {
-                    $a[] = $article;
-                }
-            }
-        }
+        $id = (int) $request->input('id');
 
-        return $a;
+        return Article::whereHas('tags', function ($query) use ($id) {
+            $query->where('tags.id', $id);
+        })->get(['title', 'id']);
     }
 }

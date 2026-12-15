@@ -43,69 +43,6 @@ use App\Http\Controllers\Frontend\{
     HomepageController
 };
 
-use App\Models\Article;
-use Illuminate\Support\Facades\DB;
-
-Route::get('/migrate-article-authors', function () {
-
-    $articles = Article::select('id','author_id')->get();
-
-    foreach ($articles as $article) {
-
-        if (!$article->author_id) {
-            continue;
-        }
-
-        $authors = @unserialize($article->author_id);
-
-        if (!$authors) {
-            continue;
-        }
-
-        foreach ($authors as $authorId) {
-
-            DB::table('article_user')->updateOrInsert(
-                [
-                    'article_id' => $article->id,
-                    'user_id' => $authorId
-                ]
-            );
-
-        }
-    }
-
-    return "Author migration completed.";
-});
-
-Route::get('/migrate-tags', function () {
-
-    $articles = Article::select('id','tags')->get();
-
-    foreach ($articles as $article) {
-
-        if (!$article->tags) {
-            continue;
-        }
-
-        $tags = @unserialize($article->tags);
-
-        if (!$tags) {
-            continue;
-        }
-
-        foreach ($tags as $tagId) {
-            DB::table('article_tag')->updateOrInsert(
-                [
-                    'article_id' => $article->id,
-                    'tag_id' => $tagId
-                ]
-            );
-        }
-    }
-
-    return "Tag migration completed.";
-});
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -561,6 +498,8 @@ Route::prefix('pages')->group(function () {
     // Static view routes
     $staticViews = [
         'publication' => 'frontend.publications',
+        'digital-media' => 'frontend.digital-media',
+        'mapping-china' => 'frontend.mapping-china',
         'onv' => 'onv',
         'share' => 'share',
         'submission' => 'submission',

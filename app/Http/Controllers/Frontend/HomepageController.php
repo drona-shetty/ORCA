@@ -9,14 +9,14 @@ class HomepageController extends Controller
     public function index()
     {
         // Hero slider category 23
-        $sliderPrimary = Article::with('category')
+        $sliderPrimary = Article::with(['articleCategory', 'authors.meta'])
             ->where('category', 23)
             ->where('status', 'approved')
             ->latest()
             ->take(3)
             ->get();
         // Secondary slider category 38
-        $sliderSecondary = Article::with('category')
+        $sliderSecondary = Article::with(['articleCategory', 'authors.meta'])
             ->where('category', 38)
             ->where('status', 'approved')
             ->latest()
@@ -26,7 +26,7 @@ class HomepageController extends Controller
         $mixedCategories = [18, 22, 21, 36, 27, 26, 35];
         $mixedSlides = collect();
         foreach ($mixedCategories as $catId) {
-            $article = Article::with('category')
+            $article = Article::with(['articleCategory', 'authors.meta'])
                 ->where('category', $catId)
                 ->where('status', 'approved')
                 ->latest()
@@ -39,7 +39,7 @@ class HomepageController extends Controller
         $publicationCategories = [18, 21, 22, 23];
         $latestPublications = collect();
         foreach ($publicationCategories as $catId) {
-            $article = Article::with('category')
+            $article = Article::with(['articleCategory', 'authors.meta'])
                 ->where('category', $catId)
                 ->where('status', 'approved')
                 ->latest()
@@ -66,13 +66,11 @@ class HomepageController extends Controller
         $articleColumns = [
             'id',
             'category',
-            'author_id',
             'title',
             'subtitle',
             'slug',
             'title_image',
             'read_time',
-            'tags',
             'created_at',
             'updated_at',
         ];
@@ -96,6 +94,7 @@ class HomepageController extends Controller
         $latestCategoryArticles = Article::select($articleColumns)
             ->with([
                 'articleCategory:id,category,slug',
+                'authors:id,name',
             ])
             ->where('status', 'approved')
             ->where('category', 23)
@@ -154,7 +153,7 @@ class HomepageController extends Controller
         // ==========================================
         // 5. CICM LATEST ARTICLE
         // ==========================================
-        $cicmArticle = Article::select($articleColumns)
+        $cicmArticle = Article::with(['authors:id,name', 'articleCategory:id,category,slug'])->select($articleColumns)
             ->where('status', 'approved')
             ->where('category', 20)
             ->latest('updated_at')

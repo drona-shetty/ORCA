@@ -193,7 +193,7 @@
                             <p>
                                 CiCM Editorial Team:
                                 <span>
-                                    @foreach (($users ?? collect())->sortBy('name')->take(5) as $user)
+                                    @foreach (($users ?? collect()) as $user)
                                         @php
                                             $meta = App\Models\UserMeta::where('user_id', $user->id)->first();
                                         @endphp
@@ -219,10 +219,8 @@
                 @if (!empty($articles) && isset($articles[0]))
                     @php
                         $featured = $articles[0];
-                        $authorIds = @unserialize($featured->author_id);
-                        $authorId = is_array($authorIds) ? $authorIds[0] : $featured->author_id;
-                        $author = App\Models\User::find($authorId);
-                        $authorMeta = $author ? App\Models\UserMeta::where('user_id', $author->id)->first() : null;
+                        $author = $featured->authors->first();
+                        $authorMeta = $author ? $author->meta : null;
                     @endphp
 
                     <div class="col-12">
@@ -349,9 +347,8 @@
                                                             <hr class="gray-25">
                                                             <!-- Metadata -->
                                                             <?php
-                                                            $author_id = unserialize($article->author_id);
-                                                            $author = App\Models\User::where('id', $author_id)->first();
-                                                            $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
+                                                            $author = $article->authors->first();
+                                                            $author_meta = $author ? $author->meta : null; ?>
                                                             <div class="card-metadata">
                                                                 <!-- <div class="item">
                                                           <a href="{{ url('author/' . $author_meta->slug) }}" class="link gray tertiary-hover"><i class="fa-solid fa-user icon"></i>{{ $author->name }}</a>
@@ -403,12 +400,9 @@
             <!-- Collapse -->
             <div class="collapsible max-w-100 mx-auto">
 
-                <!-- for May 2023 to July 2021 months -->
-
-                <!-- for May 2023 to July 2021 months -->
-                <!-- for May 2023 to July 2021 months -->
+                <!-- Monthly PDF archive: July 2021 through December 2025 -->
                 @php
-                    $startDate = strtotime('2023-05-31');
+                    $startDate = strtotime('2025-12-31');
                     $endDate = strtotime('2021-07-19');
                     $currentDate = $startDate;
                 @endphp

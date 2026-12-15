@@ -14,7 +14,8 @@ class ArticleController extends Controller
 {
     public function index()
     {
-        $articles = Article::select('id', 'downloads', 'status', 'title_image', 'views', 'author_id', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg')
+        $articles = Article::with(['authors.meta', 'articleCategory'])
+            ->select('id', 'downloads', 'status', 'title_image', 'views', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg')
 
             ->orderBy('created_at', 'desc')
             ->paginate(10); // or any number per page
@@ -25,7 +26,8 @@ class ArticleController extends Controller
     public function search_article(Request $request)
     {
         $query = $request->get('query');
-        $articles = Article::select('id', 'status', 'title_image', 'views', 'author_id', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg')
+        $articles = Article::with(['authors.meta', 'articleCategory'])
+            ->select('id', 'status', 'title_image', 'views', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg')
             ->where('title', 'LIKE', "%$query%")
             ->orderBy('created_at', 'desc')
             ->paginate(10); // Set desired per-page count
@@ -87,7 +89,8 @@ class ArticleController extends Controller
             'title' => $request['title'],
             'subtitle' => $request['subtitle'],
             'content' => $request['content'],
-            'tags' => serialize($request['tags']),
+            'author_id' => '',
+            'tags' => '',
             'category' => $request['category'],
             'slug' => $slug,
             'title_image' => $_FILES['title_image']['name'],
@@ -97,14 +100,17 @@ class ArticleController extends Controller
             'introduction' => $request['introduction'],
             'read_time' => $read_time,
             'keywords' => $request['keywords'],
-            'author_unserialized_id' => $request['author_id'],
-            'author_id' => serialize($request['author_id']),
             'created_at' => $createdDate,
             'p_color' => $request->p_color ?? '#ffffff',
             'a_color' => $request->a_color ?? '#e41e25',
             'section_bg' => $request['section_bg'] ?? '#000000',
 
         ]);
+
+        DB::transaction(function () use ($article, $request) {
+            $article->articleTags()->sync($request->input('tags', []));
+            $article->authors()->sync($request->input('author_id', []));
+        });
 
         return redirect('yn-admin/articles')->with('success', 'Article created successfully.');
     }
@@ -114,7 +120,7 @@ class ArticleController extends Controller
         // ==========================================
         // 1. FETCH ARTICLE
         // ==========================================
-        $article = Article::find($id);
+        $article = Article::with(['authors.meta', 'articleTags', 'articleCategory'])->find($id);
 
         if (!$article) {
             return abort(404);
@@ -123,14 +129,10 @@ class ArticleController extends Controller
         // ==========================================
         // 2. FETCH TAGS, AUTHORS AND CATEGORY
         // ==========================================
-        $tag_ids = unserialize($article->tags ?? '') ?? [];
-        $author_ids = unserialize($article->author_id ?? '') ?? [];
-
-        $authors = User::whereIn('id', $author_ids)->get();
-
-        $category = Category::find($article->category);
-
-        $tags = Tag::whereIn('id', $tag_ids)->get();
+        $authors = $article->authors;
+        $tags = $article->articleTags;
+        $category = $article->articleCategory;
+        $tag_ids = $tags->pluck('id')->map(function ($id) { return (int) $id; })->all();
 
         if (!$category) {
             return abort(404);
@@ -187,37 +189,16 @@ class ArticleController extends Controller
 
                 $similarArticles = Article::where('status', 'approved')
                     ->whereNotIn('id', $existingIds)
-                    ->orderBy('created_at', 'desc')
-                    ->get()
-                    ->map(function ($item) use ($currentTagIds) {
-
-                        $itemTagIds = @unserialize(
-                            $item->tags ?? '',
-                            ['allowed_classes' => false]
-                        );
-
-                        $itemTagIds = is_array($itemTagIds)
-                            ? array_map('intval', $itemTagIds)
-                            : [];
-
-                        $item->similarity_score = count(
-                            array_intersect($currentTagIds, $itemTagIds)
-                        );
-
-                        return $item;
+                    ->whereHas('articleTags', function ($query) use ($currentTagIds) {
+                        $query->whereIn('tags.id', $currentTagIds);
                     })
-                    ->filter(function ($item) {
-                        return $item->similarity_score > 0;
-                    })
-                    ->sort(function ($a, $b) {
-
-                        if ($a->similarity_score !== $b->similarity_score) {
-                            return $b->similarity_score <=> $a->similarity_score;
-                        }
-
-                        return $b->created_at <=> $a->created_at;
-                    })
-                    ->take(4 - $relatedArticles->count());
+                    ->withCount(['articleTags as similarity_score' => function ($query) use ($currentTagIds) {
+                        $query->whereIn('tags.id', $currentTagIds);
+                    }])
+                    ->orderByDesc('similarity_score')
+                    ->orderByDesc('created_at')
+                    ->take(4 - $relatedArticles->count())
+                    ->get();
 
                 $relatedArticles = $relatedArticles
                     ->concat($similarArticles)
@@ -270,8 +251,8 @@ class ArticleController extends Controller
         $categories = Category::all();
         $authors = User::whereIn('role', ['author', 'administrator'])->get();
 
-        $tag_ids = unserialize($article->tags ?? '') ?? [];
-        $author_ids = unserialize($article->author_id ?? '') ?? [];
+        $tag_ids = $article->articleTags()->pluck('tags.id')->map(function ($id) { return (int) $id; })->all();
+        $author_ids = $article->authors()->pluck('users.id')->map(function ($id) { return (int) $id; })->all();
 
         return view('admin.article.edit', compact('tags', 'tag_ids', 'categories', 'article', 'authors', 'author_ids'));
     }
@@ -301,7 +282,6 @@ class ArticleController extends Controller
             'title' => $request['title'],
             'subtitle' => $request['subtitle'],
             'content' => $request['content'],
-            'tags' => serialize($request['tags']),
             'category' => $request['category'],
             'slug' => Str::slug($request['title']),
             'title_image' => $article->title_image,
@@ -311,14 +291,17 @@ class ArticleController extends Controller
             'introduction' => $request['introduction'],
             'read_time' => $read_time,
             'keywords' => $request['keywords'],
-            'author_unserialized_id' => $request['author_id'][0] ?? null,
-            'author_id' => serialize($request['author_id']),
             'created_at' => $request['created_at'],
             'p_color' => $request->input('p_color', $article->p_color),
             'a_color' => $request->input('a_color', $article->a_color),
             'section_bg' => $request->input('section_bg', $article->section_bg),
 
         ]);
+
+        DB::transaction(function () use ($article, $request) {
+            $article->articleTags()->sync($request->input('tags', []));
+            $article->authors()->sync($request->input('author_id', []));
+        });
 
         return redirect('yn-admin/articles')->with('success', 'Article updated successfully');
     }
@@ -370,12 +353,10 @@ class ArticleController extends Controller
     {
         $article = Article::where('slug', $slug)->firstOrFail();
 
-        $tag_ids = unserialize($article->tags ?? '') ?? [];
-        $author_ids = unserialize($article->author_id ?? '') ?? [];
-
-        $authors = User::whereIn('id', $author_ids)->get();
-        $category = Category::find($article->category);
-        $tags = Tag::whereIn('id', $tag_ids)->get();
+        $article->load(['authors.meta', 'articleTags', 'articleCategory']);
+        $authors = $article->authors;
+        $category = $article->articleCategory;
+        $tags = $article->articleTags;
 
         return view('frontend.article.special-report', compact('article', 'tags', 'authors', 'category'));
     }
@@ -387,16 +368,14 @@ class ArticleController extends Controller
             return abort(404);
         }
 
-        $category = Category::find($article->category);
+        $category = $article->articleCategory;
         if (!$category || $category->slug !== $categorySlug) {
             return redirect('/');
         }
 
-        $tag_ids = unserialize($article->tags ?? '') ?? [];
-        $author_ids = unserialize($article->author_id ?? '') ?? [];
-
-        $tags = Tag::whereIn('id', $tag_ids)->get();
-        $authors = User::whereIn('id', $author_ids)->get();
+        $article->load(['authors.meta', 'articleTags']);
+        $tags = $article->articleTags;
+        $authors = $article->authors;
 
         return view($view, compact('article', 'tags', 'authors', 'category'));
     }
@@ -404,17 +383,16 @@ class ArticleController extends Controller
     public function search(Request $request)
     {
         $key = $request->s;
-        $articles = DB::table('articles')
-            ->join('users', 'articles.author_unserialized_id', '=', 'users.id')
-            ->select('articles.id', 'articles.title_image', 'articles.status', 'articles.views', 'articles.author_id', 'articles.title', 'articles.subtitle', 'articles.created_at', 'articles.category', 'articles.slug', 'articles.content', 'users.name')
-            ->where('articles.status', 'approved')
+        $articles = Article::with(['articleCategory', 'authors.meta'])
+            ->where('status', 'approved')
             ->where(function ($query) use ($key) {
-                $query->where('articles.title', 'LIKE', "%$key%")
-                    ->orWhere('articles.content', 'LIKE', "%$key%")
-                    ->orWhere('users.name', 'LIKE', "%$key%")
-                ;
+                $query->where('title', 'LIKE', "%$key%")
+                    ->orWhere('content', 'LIKE', "%$key%")
+                    ->orWhereHas('authors', function ($authorQuery) use ($key) {
+                        $authorQuery->where('users.name', 'LIKE', "%$key%");
+                    });
             })
-            ->orderBy('articles.created_at', 'desc')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         return view('frontend.search', compact('articles', 'key'));
@@ -423,7 +401,7 @@ class ArticleController extends Controller
     public function ajax_search(Request $request)
     {
         $key = $request->s;
-        return Article::select('id', 'title_image', 'status', 'views', 'author_id', 'title', 'created_at', 'category', 'slug')
+        return Article::select('id', 'title_image', 'status', 'views', 'title', 'created_at', 'category', 'slug')
             ->where('status', 'approved')
             ->where('title', 'LIKE', "%$key%")
             ->orderBy('created_at', 'desc')

@@ -13,8 +13,9 @@ class Article extends Model
     use HasFactory;
 
     protected $table = 'articles';
-    protected $fillable = ['author_id', 'title', 'subtitle', 'slug', 'title_image', 'half_image', 'content_image', 'image_caption', 'keywords',
-        'introduction', 'content', 'tags', 'category', 'status', 'views', 'created_at', 'p_color', 'a_color', 'section_bg'];
+    // Legacy columns remain temporarily required by the existing database schema; new code writes empty placeholders only.
+    protected $fillable = ['author_id', 'tags', 'title', 'subtitle', 'slug', 'title_image', 'half_image', 'content_image', 'image_caption', 'keywords',
+        'introduction', 'content', 'category', 'status', 'views', 'created_at', 'p_color', 'a_color', 'section_bg'];
 
     public function articleCategory()
     {
@@ -26,7 +27,7 @@ class Article extends Model
         return $this->belongsToMany(User::class, 'article_user', 'article_id', 'user_id');
     }
 
-    public function tags()
+    public function articleTags()
     {
         return $this->belongsToMany(Tag::class, 'article_tag', 'article_id', 'tag_id');
     }
