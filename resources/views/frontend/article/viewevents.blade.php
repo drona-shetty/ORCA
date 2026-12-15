@@ -90,13 +90,13 @@
                     <div class="orca-event-content">{!! $article->content !!}</div>
                 </article>
 
-                @if(isset($eventSpeakers) && $eventSpeakers->isNotEmpty())
+                @if(isset($speakers) && $speakers->isNotEmpty())
                     <aside class="orca-speakers" aria-labelledby="orca-speakers-title">
                         <div class="orca-speakers-heading">
                             <h2 class="orca-speakers-title" id="orca-speakers-title">Speakers</h2>
                         </div>
                         <div class="orca-speakers-grid">
-                            @foreach($eventSpeakers as $speaker)
+                            @foreach($speakers as $speaker)
                                 @php
                                     $speakerProfileUrl = url('author/' . ($speaker->meta->slug ?? ''));
                                 @endphp
