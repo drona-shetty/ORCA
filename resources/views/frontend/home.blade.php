@@ -352,179 +352,18 @@
         </div>
     </section>
 
-    <!-- Scrolling text -->
-    <section class="shock-section">
-
-        <div class="content-wrapper text-center">
-            <!-- Intro -->
-            <div class="basic-intro mb-35">
-                <h2 class="title text-style-5">
-                    <span class="text-2 black"><mark class="animated-underline primary">China's Provinces </mark></span>
-                    <span class="text-2 black">at a glance</span>
-
-                </h2>
-                <div class="description maxwd">
-                    <p>Made with the intention of furthering our audience's knowledge, our interactive map will tell you
-                        some interesting facts about each province in China.
-                    </p>
-                </div>
-            </div>
-
+    <!-- Mapping China feature: map now lives on its dedicated landing page -->
+    <section class="shock-section pt-5 pb-5" style="background:#f7f7ea;">
+        <div class="container text-center" style="max-width:1100px;">
+            <p class="text-uppercase mb-2" style="letter-spacing:.18em;color:#e31f24;font-weight:700;">Digital Media · Mapping China</p>
+            <h2 class="title text-style-5 mb-3">China, mapped and explained</h2>
+            <p class="mx-auto mb-4" style="max-width:760px;color:#555;">
+                Explore China's provinces through interactive maps and research-led visualisations from ORCA.
+            </p>
+            <a href="{{ url('pages/mapping-china') }}" class="button arrow-button next scheme-1 primary">
+                <span class="text">Explore Mapping China</span>
+            </a>
         </div>
-
-        <style>
-            *:focus {
-                outline: none !important;
-            }
-
-            html {
-                scroll-behavior: smooth;
-            }
-
-            svg {
-                max-width: 75%;
-                display: block;
-                margin: 0 auto;
-            }
-
-            .state {
-                fill: #B7B7B7 !important;
-            }
-
-            .state:hover {
-                fill: #CC0033 !important;
-                cursor: pointer;
-            }
-
-            path {
-                transition: fill .25s ease-in-out;
-            }
-
-            .modal {
-                text-align: center;
-            }
-
-            .btn {
-                background-color: #CC0033;
-                color: white;
-            }
-
-            .btn:hover {
-                background-color: black;
-                color: white !important;
-            }
-
-            .hq {
-                color: #CC0033;
-            }
-
-            .zoomer {
-                position: relative;
-                fill: #e74646 !important;
-            }
-
-            .zoomer:hover {
-                z-index: 99999999;
-                fill: #393939 !important;
-            }
-
-            .zoomerautonomus {
-                position: relative;
-                fill: #e86e6e !important;
-            }
-
-            .zoomerautonomus:hover {
-                z-index: 99999999;
-                fill: #6f6f6f !important;
-            }
-
-            .zoomermunicipal {
-                position: relative;
-                fill: #762b2b !important;
-            }
-
-            .zoomermunicipal:hover {
-                z-index: 99999999;
-                fill: #000000 !important;
-            }
-
-            .card.boxed .image-wrapper {
-                width: 100% !important;
-            }
-
-            .label-vertical.outline {
-                bottom: 50% !important;
-                right: -15% !important;
-            }
-
-            .label-vertical {
-                transform: rotate(270deg) !important;
-            }
-
-            .card.boxed .box {
-                left: 37%;
-            }
-
-            .label-vertical.outline {
-                -webkit-text-fill-color: white;
-            }
-
-            .cls-1 {
-                fill: #e86e6e !important;
-            }
-
-            .cls-2 {
-                fill: #e74646 !important;
-            }
-
-            .cls-3 {
-                fill: #762b2b !important;
-            }
-
-            .cls-4 {
-                font-size: 36px;
-            }
-
-            .cls-5 {
-                fill: none;
-                stroke: #fff;
-                stroke-linecap: square;
-                stroke-linejoin: bevel;
-                stroke-width: 4.61px;
-            }
-
-            .cls-6 {
-                fill: #f7f7ea;
-                fill-rule: evenodd;
-            }
-
-            .card.boxed .box {
-                left: 37% !important;
-            }
-
-            @media (max-width: 991px) {
-                .card.boxed .box {
-                    left: 10% !important;
-                    bottom: -21rem;
-                }
-
-                .label-vertical.outline {
-                    display: none;
-                }
-            }
-
-            @media (max-width: 375px) {
-                .card.boxed .box {
-                    left: 10% !important;
-                }
-            }
-        </style>
-
-        <!--- map content -->
-
-        @include('frontend.map')
-
-        <!-- map content ends -->
     </section>
 
     <!-- Blog -->
@@ -663,12 +502,4 @@
                 </span>
             </a>
         </div>
-    </div>
-
-    <!--- map mpdals open --->
-
-    @include('frontend.mapmodals')
-
-    <!-- map modals close -->
-
-@endsection
+    </div>\n@endsection
