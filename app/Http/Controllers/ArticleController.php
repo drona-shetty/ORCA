@@ -109,15 +109,20 @@ class ArticleController extends Controller
         return redirect('yn-admin/articles')->with('success', 'Article created successfully.');
     }
 
-    public function show($id)
+    public function show($id, $slug = null)
     {
-        // ==========================================
-        // 1. FETCH ARTICLE
-        // ==========================================
         $article = Article::find($id);
 
         if (!$article) {
-            return abort(404);
+            abort(404);
+        }
+
+        // Redirect incorrect slugs to the canonical URL
+        if ($slug !== null && $slug !== $article->slug) {
+            return redirect(
+                url("/article/{$article->id}/{$article->slug}"),
+                301
+            );
         }
 
         // ==========================================

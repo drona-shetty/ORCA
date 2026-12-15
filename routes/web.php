@@ -506,7 +506,7 @@ Route::controller(ArticleController::class)->group(function () {
     Route::get('/events/{slug}', 'viewevent');
     Route::get('/infographics/{slug}', 'graphics');
     Route::get('/centralcommittee/20cc/{slug}', 'twentycc');
-    Route::get('/article/{slug}/{id}', 'show');
+    Route::get('/article/{id}/{show}', 'show');
     Route::get('/article/{slug}', 'cicmnews');
     Route::post('/search', 'search');
     Route::post('/search/ajax', 'ajax_search');

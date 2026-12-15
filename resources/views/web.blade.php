@@ -428,7 +428,7 @@ if (Auth::check()) {
                                                             <div class="megamenu-item">
                                                                 <ul class="nav-list list-unstyled">
                                                                     <li class="nav-item">
-                                                                        <a href="{{ url('article/722/indias-soft-push-for-power-in-south-asia') }}"
+                                                                        <a href="{{ url('specialreport/indias-soft-push-for-power-in-south-asia') }}"
                                                                             class="nav-link parent">
                                                                             <span class="text">ORCA Special Issue
                                                                                 2024</span>
@@ -436,7 +436,7 @@ if (Auth::check()) {
                                                                         </a>
                                                                     </li>
                                                                     <li class="nav-item">
-                                                                        <a href="{{ url('article/696/transboundary-water-security-in-south-asia') }}"
+                                                                        <a href="{{ url('specialreport/transboundary-water-security-in-south-asia') }}"
                                                                             class="nav-link parent">
                                                                             <span class="text">ORCA-NIICE Special
                                                                                 Issue 2024</span>
@@ -444,14 +444,14 @@ if (Auth::check()) {
                                                                         </a>
                                                                     </li>
                                                                     <li class="nav-item">
-                                                                        <a href="{{ url('article/117/the-dalai-lamas-succession-strategic-realities-of-the-tibet-question') }}"
+                                                                        <a href="{{ url('specialreport/the-dalai-lamas-succession-strategic-realities-of-the-tibet-question') }}"
                                                                             class="nav-link parent">
                                                                             <span class="text">ORCA-ISDP Special
                                                                                 Issue 2023</span>
                                                                         </a>
                                                                     </li>
                                                                     <li class="nav-item">
-                                                                        <a href="{{ url('article/116/building-the-future-of-eu-india-strategic-partnership-between-trade-technology-security-and-china') }}"
+                                                                        <a href="{{ url('specialreport/building-the-future-of-eu-india-strategic-partnership-between-trade-technology-security-and-china') }}"
                                                                             class="nav-link parent">
                                                                             <span class="text">ORCA-WICCI Special
                                                                                 Issue 2023</span>
@@ -502,7 +502,7 @@ if (Auth::check()) {
                                                                                 <div class="card-metadata">
 
                                                                                     <div class="item">
-                                                                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                                                                        <a href="{{ url('specialreport/' . $article->slug) }}"
                                                                                             class="link gray primary-hover"><i
                                                                                                 class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
                                                                                     </div>
@@ -512,7 +512,7 @@ if (Auth::check()) {
                                                                         <!-- Overlay -->
                                                                         <div class="overlay black"></div>
                                                                         <!-- Link -->
-                                                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                                                        <a href="{{ url('specialreport/' . $article->slug) }}"
                                                                             class="full-link"></a>
                                                                     </div>
                                                                 </div>
