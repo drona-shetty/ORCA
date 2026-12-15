@@ -1,175 +1,34 @@
 @extends('gcns23.main')
 
+@section('title', 'Speakers | GCNS 2023 | ORCA')
+@section('meta_description', 'Meet the speakers at ORCA’s Global Conference on New Sinology 2023.')
+@section('meta_keywords', 'GCNS 2023 speakers, ORCA, New Sinology, China studies')
+
 @section('content')
-    <style>
-        .allspeakers {
-            width: 100% !important;
-            max-height: 500px;
-            min-height: 500px !important;
-            object-fit: cover !important;
-        }
-
-        .container {
-            width: 100% !important;
-            padding: 0 !important;
-        }
-
-        .slidername {
-            color: #000 !important;
-        }
-
-        .video-sec-wrap {
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        .video-sec {
-            width: 85%;
-            margin: 3em auto;
-            border-bottom: 2px solid #353535;
-            text-align: left;
-        }
-
-        .video-sec-middle {
-            grid-template-columns: repeat(4, 1fr);
-            display: grid;
-            justify-content: center;
-            align-content: center;
-            grid-template-rows: auto;
-            grid-row-gap: 15px;
-            grid-column-gap: 10px;
-            padding: 20px 0;
-        }
-
-        .thumb-wrap {
-            display: inline;
-            cursor: pointer;
-        }
-
-        .thumb {
-            display: block;
-            margin: .4em;
-            width: 100%;
-            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-            opacity: 1;
-            transition: all .2s ease-in-out;
-        }
-
-        .thumb:hover {
-            opacity: .8;
-            box-shadow: 0 5px 10px 0 rgba(0, 0, 0, .5);
-        }
-
-        .thumb-info {
-            display: inline-block;
-            height: 100%;
-            width: 100%;
-            padding: .4em;
-        }
-
-        .thumb-title {
-            color: #f5f5f5;
-            margin: 0;
-            font-size: 1.2em;
-        }
-
-        .thumb-user {
-            color: #7e7e7e;
-            display: block;
-            margin: 0;
-            font-size: .9em;
-        }
-
-        .thumb-text {
-            color: #7e7e7e;
-            display: inline-block;
-            margin: 0;
-            font-size: .8em;
-        }
-
-        .video-sec-title {
-            font-weight: bolder;
-            font-size: 1.4em;
-            color: #f5f5f5;
-            margin: 5px 0 10px 10px;
-        }
-
-        .video-showmore {
-            font-weight: bold;
-            font-variant: all-petite-caps;
-            display: block;
-            color: #7e7e7e;
-            padding: 10px;
-            font-size: 1.2em;
-        }
-
-        @media only screen and (max-width: 1456px) {
-            .video-sec-middle {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        @media only screen and (max-width: 1024px) {
-            .video-sec-middle {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media only screen and (max-width: 756px) {
-            .video-sec-middle {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media only screen and (max-width: 496px) {
-            .video-sec-middle {
-                grid-template-columns: repeat(1, 1fr);
-            }
-        }
-    </style>
-
-    <!--BANNER-->
-    <section>
-        <div class="lgx-banner"
-            style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ asset('gcns25/images/Image_GCNS Speaker Section.jpg') }}') top center no-repeat;background-size: cover;">
-            <div class="lgx-page-inner">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <div class="lgx-heading-area">
-                                <div class="lgx-heading lgx-heading-white">
-                                    <h2 class="heading">Who’s Speaking</h2>
-                                    <h3 class="subheading">All speakers for ORCA's Global Conference on
-                                        New Sinology 2023</h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div><!--//.ROW-->
-                </div><!-- //.CONTAINER -->
-            </div><!-- //.INNER -->
+@php
+    $speakerData = App\Models\Gcns\Speaker::orderBy('id', 'asc')->get();
+@endphp
+<section class="gcns-subpage-hero gcns-subpage-hero--speakers">
+    <div class="gcns-subpage-hero__inner">
+        <p class="gcns-kicker">ORCA · GLOBAL CONFERENCE ON NEW SINOLOGY · 2023</p>
+        <h1>Who's Speaking</h1>
+        <p>Meet the scholars, practitioners and experts contributing to GCNS 2023.</p>
+        <div class="gcns-subpage-hero__meta"><span>{{ $speakerData->count() }} speakers</span><a href="{{ url('pages/gcns2023') }}">Explore the conference <span aria-hidden="true">↗</span></a></div>
+    </div>
+</section>
+<main class="gcns-subpage gcns-speakers-page">
+    <div class="gcns-subpage-heading"><div><p class="gcns-kicker">THE PEOPLE BEHIND THE CONVERSATION</p><h2>Conference speakers</h2></div><p>Explore the profiles of this edition’s speakers.</p></div>
+    @if($speakerData->isNotEmpty())
+        <div class="gcns-speaker-grid">
+            @foreach ($speakerData as $speaker)
+                <a class="gcns-speaker-card" href="{{ url('pages/gcns2023/speaker/' . $speaker->id) }}" title="{{ $speaker->name }} — GCNS 2023 Speaker">
+                    <div class="gcns-speaker-card__image"><img src="{{ url('images/event/speaker/' . $speaker->image) }}" alt="{{ $speaker->name }}" loading="lazy" decoding="async"></div>
+                    <div class="gcns-speaker-card__body"><span class="gcns-card-index">GCNS 2023 · SPEAKER</span><h3>{{ $speaker->name }}</h3><p>{{ $speaker->designation }}</p><span class="gcns-card-link">View profile <span aria-hidden="true">↗</span></span></div>
+                </a>
+            @endforeach
         </div>
-    </section> <!--//.Banner Inner-->
-    <!--END BANNER-->
-
-    <!--SPEAKERS-->
-    <section>
-        <article class="video-sec-wrap">
-            <div class="video-sec">
-                <ul class="video-sec-middle" id="vid-grid">
-                    <?php $speakerData = App\Models\Gcns\Speaker::orderBy('id', 'asc')->get(); ?>
-                    @foreach ($speakerData as $speaker)
-                        <li class="thumb-wrap"><a href="{{ url('pages/gcns2023/speaker/') }}/{{ $speaker->id }}">
-                                <img class="thumb allspeakers" src="{{ url('images/event/speaker/' . $speaker->image) }}"
-                                    alt="{{ $speaker->name }}">
-                                <div class="thumb-info">
-                                    <h3 class="slidername">{{ $speaker->name }}</h3>
-                                    <p class="slidername">{{ $speaker->designation }}</p>
-                                </div>
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </article>
-    </section>
+    @else
+        <div class="gcns-empty-state"><h3>Speaker details will be announced soon.</h3><p>Please revisit this page for conference updates.</p></div>
+    @endif
+</main>
 @endsection

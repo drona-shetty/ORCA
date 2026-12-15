@@ -72,7 +72,6 @@ if (Auth::check()) {
     <link rel="preload" href="{{ asset('css/main.css') }}" as="style">
 
     <!-- Vendor CSS -->
-    <link rel="stylesheet" href="{{ asset('css/vendor/preloader.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/font-family.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/font-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/menu-engine.min.css') }}">
@@ -127,10 +126,7 @@ if (Auth::check()) {
     </style>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
-<!-- Preloader -->
-<div id="preloader" class="preloader" data-delay="0" data-limit="3000">
-    <x-webp-image src="{{ asset('images/ORCALogo PNG.png') }}" class="emblem" alt="Emblem" hidden="hidden" />
-</div>
+
 <style>
     .megamenuimg {
         margin-bottom: 0rem !important;
@@ -251,8 +247,7 @@ if (Auth::check()) {
                                                                 <li class="nav-item">
                                                                     <a href="{{ url('pages/authors') }}"
                                                                         class="nav-link parent">
-                                                                        <span class="text">ORCA’s Community of
-                                                                            Scholars</span>
+                                                                        <span class="text">ORCA’s Contributors</span>
                                                                     </a>
                                                                 </li>
                                                                 <li class="nav-item">
@@ -1042,7 +1037,7 @@ if (Auth::check()) {
                         <li class="nav-item has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/orcafiles') }}">
                                 <span class="text"> <i style="color:black;"
-                                        class="fa-solid fa-headphones icon"></i> The ORCA Files</span>
+                                        class="fa-solid fa-headphones icon"></i> Podcast</span>
                             </a>
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
@@ -1368,21 +1363,7 @@ if (Auth::check()) {
             <div class="text">ORCA © {{ now()->year }} - All rights reserved.</div>
         </div>
     </footer>
-    <!-- Cursor -->
-    <svg class="cursor-effect primary" width="220" height="220" viewBox="0 0 220 220">
-        <defs>
-            <filter id="cursor-effect-filter" x="-50%" y="-50%" width="200%" height="200%"
-                filterUnits="objectBoundingBox">
-                <feTurbulence type="fractalNoise" baseFrequency="0" numOctaves="1" result="warp">
-                </feTurbulence>
-                <feOffset dx="-30" result="warpOffset"></feOffset>
-                <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="20" in="SourceGraphic"
-                    in2="warpOffset"></feDisplacementMap>
-            </filter>
-        </defs>
-        <circle class="cursor-effect-inner" cx="110" cy="110" r="20"></circle>
-    </svg>
-
+    
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             function handlePrintOrSave() {
@@ -1410,7 +1391,6 @@ if (Auth::check()) {
     </script>
     <!-- Vendor JavaScript -->
     <script src="{{ asset('js/vendor/imagesloaded.pkgd.min.js') }}"></script>
-    <script src="{{ asset('js/vendor/preloader.min.js') }}"></script>
     <script src="{{ asset('js/vendor/inview.min.js') }}"></script>
     <script src="{{ asset('js/vendor/menu-engine.min.js') }}"></script>
     <script src="{{ asset('js/vendor/menu-grid.min.js') }}"></script>
@@ -1429,7 +1409,6 @@ if (Auth::check()) {
     <script src="{{ asset('js/vendor/gsap.min.js') }}"></script>
     <script src="{{ asset('js/vendor/aos.min.js') }}"></script>
     <script src="{{ asset('js/vendor/lax.min.js') }}"></script>
-    <script src="{{ asset('js/vendor/cursor-effect.min.js') }}"></script>
     <!-- Main JavaScript -->
     <script src="{{ asset('js/main.js') }}"></script>
     <script>

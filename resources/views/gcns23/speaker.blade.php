@@ -1,61 +1,41 @@
 @extends('gcns23.main')
+
+@section('title', $speaker->name . ' | GCNS 2023 Speaker | ORCA')
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($speaker->content), 155))
+@section('meta_keywords', 'GCNS 2023 speaker, ORCA, ' . $speaker->name . ', New Sinology')
+
 @section('content')
-    <!--BANNER-->
-    <section>
-        <div class="lgx-banner"
-            style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ asset('gcns25/images/Image_GCNS Speaker Section.jpg') }}') top center no-repeat;background-size: cover;">
-            <div class="lgx-page-inner">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <div class="lgx-heading-area">
-                                <div class="lgx-heading lgx-heading-white">
-                                    <h2 class="heading">Who’s Speaking</h2>
-                                    <h3 class="subheading">Our speaker {{ $speaker->name }} for ORCA's Global Conference on
-                                        New Sinology 2023</h3>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div><!--//.ROW-->
-                </div><!-- //.CONTAINER -->
-            </div><!-- //.INNER -->
-        </div>
-    </section> <!--//.Banner Inner-->
-    <!--END BANNER-->
-
-    <main>
-        <div class="lgx-post-wrapper">
-            <!--News-->
-            <section>
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <article>
-                                <header>
-                                    <figure>
-                                        <img class="newspeaker" src="{{ url('images/event/speaker/' . $speaker->image) }}"
-                                            alt="{{ $speaker->name }}" />
-                                    </figure>
-                                    <div class="text-area">
-                                        <div class="speaker-info">
-                                            <h1 class="title">{{ $speaker->name }}</h1>
-                                            <h4 class="subtitle">{{ $speaker->designation }}</h4>
-                                        </div>
-
-                                    </div>
-                                </header>
-                                <section>
-                                    <p class="textjustify">
-                                        {{ $speaker->content }}
-                                    </p>
-                                </section>
-                            </article>
-                        </div>
-                    </div>
-                </div><!-- //.CONTAINER -->
-            </section>
-            <!--News END-->
-        </div>
-    </main>
+@php
+    $speakerImage = url('images/event/speaker/' . $speaker->image);
+    $speakerDescription = \Illuminate\Support\Str::limit(strip_tags($speaker->content), 155);
+@endphp
+<link rel="canonical" href="{{ url()->current() }}">
+<meta property="og:title" content="{{ $speaker->name }} | GCNS 2023 Speaker">
+<meta property="og:description" content="{{ $speakerDescription }}">
+<meta property="og:image" content="{{ $speakerImage }}">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $speaker->name }} | GCNS 2023 Speaker">
+<meta name="twitter:description" content="{{ $speakerDescription }}">
+<meta name="twitter:image" content="{{ $speakerImage }}">
+<script type="application/ld+json">@json([
+    '@context' => 'https://schema.org', '@type' => 'Person',
+    'name' => $speaker->name, 'jobTitle' => $speaker->designation,
+    'image' => $speakerImage, 'description' => $speakerDescription,
+    'url' => url()->current(), 'worksFor' => ['@type' => 'Organization', 'name' => 'ORCA']
+])</script>
+<section class="gcns-subpage-hero gcns-subpage-hero--profile">
+    <div class="gcns-subpage-hero__inner">
+        <p class="gcns-kicker">ORCA · GLOBAL CONFERENCE ON NEW SINOLOGY · 2023</p>
+        <h1>{{ $speaker->name }}</h1>
+        <p>{{ $speaker->designation }}</p>
+        <div class="gcns-subpage-hero__meta"><a href="{{ url('pages/gcns2023/allspeakers') }}">← All speakers</a><span>Speaker profile</span></div>
+    </div>
+</section>
+<main class="gcns-subpage gcns-profile-page">
+    <article class="gcns-profile-card">
+        <figure class="gcns-profile-card__image"><img src="{{ $speakerImage }}" alt="{{ $speaker->name }} — GCNS 2023 speaker" loading="eager" decoding="async"></figure>
+        <div class="gcns-profile-card__content"><p class="gcns-kicker">SPEAKER PROFILE</p><h2>{{ $speaker->name }}</h2><p class="gcns-profile-role">{{ $speaker->designation }}</p><div class="gcns-profile-bio">{{ $speaker->content }}</div><a class="gcns-text-link" href="{{ url('pages/gcns2023/allspeakers') }}">← Back to all speakers</a></div>
+    </article>
+</main>
 @endsection

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProvinceController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Response;
 use App\Http\Controllers\{
@@ -178,6 +179,18 @@ Route::middleware(['auth', 'admin'])->group(function () {
             Route::post('section_four', 'section_four');
             Route::post('section_five', 'section_five');
         });
+
+        //ProvinceController group
+        Route::get('province', [ProvinceController::class, 'index'])->name('province.meta.index');;
+        // Province Metadata
+        Route::post('province/meta', [ProvinceController::class, 'add_meta'])
+            ->name('province.meta.store');
+
+        Route::post('province/meta/{id}/update', [ProvinceController::class, 'edit_meta'])
+            ->name('province.meta.update');
+
+        Route::delete('province/meta/{id}/delete', [ProvinceController::class, 'delete_meta'])
+            ->name('province.meta.delete');
 
         // SubscriberController group
         Route::controller(SubscriberController::class)->group(function () {
@@ -486,6 +499,7 @@ Route::controller(UserController::class)->group(function () {
 // Homepage
 Route::get('/', [HomepageController::class, 'index'])->name('homepage');
 Route::view('/news', 'frontend.article.view');
+Route::get('/new-homepage', [HomepageController::class, 'homepage']);
 
 // Article and Related Content
 Route::controller(ArticleController::class)->group(function () {
@@ -595,6 +609,8 @@ Route::post('pdf-log', [ArticleController::class, 'pdfCounter']);
 Route::post('add-consultancy-project', [ConsultancyController::class, 'add_project']);
 Route::view('/careers', 'career')->name('careers');
 Route::view('/provincial', 'frontend.provincial.index')->name('provincial');
+Route::view('/reports', 'report')->name('reports');
+Route::view('/china-map','frontend.map.index')->name('china-map');
 
 // Fallback route to display featured article by slug
 Route::get('/{slug}', [ArticleController::class, 'featured']);

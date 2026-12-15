@@ -1,5 +1,6 @@
 @extends('gcns25.main')
 @section('content')
+<div class="gcns-home-v2 gcns-edition-2025">
     <style>
         .cards-date-num {
             font-size: 35px;
@@ -30,7 +31,7 @@
 
         .break-right-5 {
             position: absolute;
-            bottom: -100%;
+            bottom: -75%;
             left: auto;
             right: 7%;
             color: #fff;
@@ -102,7 +103,7 @@
     @endphp
     <section id="first-section"
         style="background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url({{ asset('gcns25/images/Twitter-cover.jpg') }});background-size: cover;background-repeat: no-repeat;background-position: center;"
-        class="video-section w-background-video w-background-video-atom">
+        class="video-section w-background-video w-background-video-atom gcns-hero">
         <div class="h1-title">
             <h1 data-w-id="5cf9fb86-53b8-43f6-3e05-3e8b6bea676b"
                 style="opacity: 1;transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);transform-style: preserve-3d;"
@@ -111,19 +112,23 @@
             <p data-w-id="5cf9fb86-53b8-43f6-3e05-3e8b6bea676d"
                 style="background: black;padding: 10px;margin-top: 10px;opacity: 1;transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);transform-style: preserve-3d;"
                 class="slogan">{{ $date->desc }}<br><br>{{ $address->desc }}</p>
-            <a class="rdf-button-1" href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf"
-                target="_blank">
-                GCNS 2025 Conference Report
-            </a>
         </div>
     </section>
     <!--BANNER END-->
+    <nav class="gcns-section-nav" aria-label="Conference page sections">
+        <a href="#speakers">Speakers</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#media">Media</a>
+        <a href="#previous-edition">Past editions</a>
+        <a href="#partners">Partners</a>
+    </nav>
+
 
     <!--FEATURES-->
     @php
         $concept = App\Models\Event\About::where('id', 2)->first();
     @endphp
-    <section class="features">
+    <section class="features gcns-concept">
         <div class="sepbar"></div>
         <div class="headingtwo">
             <div class="break-left">
@@ -144,8 +149,7 @@
                     src="{{ asset('gcns25/images/685d961c7776a97bf68b1764_box4.svg') }}" alt="" class="image">
             </div>
             <div class="break-right-5">
-                <h1>DAY 1: REGISTRATIONS ARE CLOSED</h1>
-                <h1>DAY 2: INVITE-ONLY</h1>
+                <h1><a style="text-decoration: none;" href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf" target="_blank">GCNS 2025 CONFERENCE REPORT</a></h1>
             </div>
         </div>
         <div class="concept-note-schedule">
@@ -156,7 +160,7 @@
     <!--FEATURES END-->
 
     <!--SPEAKERS-->
-    <section class="speakers" id="speakers">
+    <section class="speakers gcns-speakers" id="speakers">
         <div data-w-id="1d87f775-9991-63f0-673c-26d16ffec647" style="opacity:1" class="left-event-wrap left">
             <div class="rotateblock">
                 <div class="sepbar-2 white _25"></div>
@@ -220,44 +224,11 @@
     </section>
     <!--SPEAKERS END-->
 
-    <!--FOCUS-->
-    @php
-        $concept = App\Models\Event\About::where('id', 3)->first();
-    @endphp
-    <section class="features">
-        <div class="flexcontainer">
-            <div class="w-layout-grid grid">
-                <div id="w-node-c162a1ea-7beb-61c0-0ebb-c2289ee30f11-53d1b8f2"
-                    data-w-id="c162a1ea-7beb-61c0-0ebb-c2289ee30f11"
-                    style="opacity:1;background-image:url('{{ asset('images/event/media/' . $concept->image) }}')"
-                    class="main_card_contain black _01">
-                    <div class="div-contain">
-                        <h3 class="cards-title">{{ $concept->title }}</h3>
-                        <h4 class="heading white">{{ $concept->desc }}</h4>
-                    </div>
-                </div>
-                @php
-                    $concept = App\Models\Event\About::where('id', 4)->first();
-                @endphp
-                <div id="w-node-c162a1ea-7beb-61c0-0ebb-c2289ee30f18-53d1b8f2"
-                    data-w-id="c162a1ea-7beb-61c0-0ebb-c2289ee30f18"
-                    style="opacity:1;background-image:url('{{ asset('images/event/media/' . $concept->image) }}')"
-                    class="main_card_contain black _02">
-                    <div class="div-contain">
-                        <h1 class="cards-title blue">{{ $concept->title }}</h1>
-                        <p class="heading white">{{ $concept->desc }}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--FOCUS END-->
-
     <!--SCHEDULE-->
     @php
         $concept = App\Models\Event\About::where('id', 5)->first();
     @endphp
-    <div class="scheduele--sect" id="schedule">
+    <div class="scheduele--sect gcns-schedule" id="schedule">
         <div class="faq-container">
             <div class="faq-menu-wrapper">
                 <div class="faq-menu-title">
@@ -277,7 +248,7 @@
     <!--SCHEDULE END-->
 
     <!--MEDIA-->
-    <section class="media" id="media" style="height:auto">
+    <section class="media gcns-media" id="media" style="height:auto">
         <div class="black-wrapper">
             <div class="media-grid" id="media-grid">
                 @php
@@ -299,7 +270,7 @@
     @php
         $concept = App\Models\Event\About::where('id', 6)->first();
     @endphp
-    <section class="concept-note">
+    <section class="concept-note gcns-about">
         <div class="black-wrapper">
             <div class="div-block-7">
                 <h3 class="cards-title">ABout GCNS</h3>
@@ -316,7 +287,7 @@
         $pre_23 = App\Models\Event\About::where('id', 11)->first();
         $pre_26 = App\Models\Event\About::where('id', 39)->first();
     @endphp
-    <section class="past-editions" id="previous-edition">
+    <section class="past-editions gcns-editions" id="previous-edition">
         <div class="break-left">
             <div class="sepbar"></div>
             <h2 class="heading2">OTHER EDITIONS</h2>
@@ -376,16 +347,16 @@
             </div>
             <main class="main-wrapper">
                 <div class="tabs">
-                    <a href="#" class="tabs_link w-inline-block active">
+                    <a href="#" class="tabs_link w-inline-block active" style="background-color:#e21f25">
                         <p class="tabs_heading">GCNS 2026</p>
                     </a>
                     <div class="tabs_content active">
                         <div class="tab_wrap">
                             <div class="break-left fullwidth">
-                                <div class="sepbar"></div>
+                                <div class="sepbar" style="background-color:#e21f25"></div>
                                 <h2 class="heading2">{{ $pre_26->title }}</h2>
                                 <h4 class="heading">{{ $pre_26->desc }}</h4>
-                                <a href="{{ url('pages/gcns2026') }}" class="rdf-button-1 editions w-button">Visit</a>
+                                <a href="{{ url('pages/gcns2026') }}" class="rdf-button-1 editions w-button" style="background-color:#e21f25">Visit</a>
                             </div>
                         </div>
                     </div>
@@ -425,7 +396,7 @@
     @php
         $concept = App\Models\Event\About::where('id', 8)->first();
     @endphp
-    <section class="partners">
+    <section id="partners" class="partners gcns-partners">
         <div class="break-left">
             <div class="sepbar"></div>
             <h2 class="heading2">Partners</h2>
@@ -439,7 +410,7 @@
     @php
         $concept = App\Models\Event\About::where('id', 9)->first();
     @endphp
-    <section class="partners" id="convenors">
+    <section class="partners gcns-partners" id="convenors">
         <div class="break-left">
             <div class="sepbar"></div>
             <h2 class="heading2">Convenors</h2>
@@ -449,4 +420,5 @@
     </section>
     <!--CONVENORS END-->
     @include('gcns25.partials.registeration')
+</div>
 @endsection

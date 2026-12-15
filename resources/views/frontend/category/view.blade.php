@@ -24,7 +24,7 @@
 
             <div class="basic-intro text-center">
                 <h1 class="title black">
-                    <span class="text-1 d-block text-style-2">{{ $category->category }}</span>
+                    <span class="text-1 d-block text-style-2" style="font-family: Monserat;">{{ $category->category }}</span>
                 </h1>
 
                 <div class="description gray">

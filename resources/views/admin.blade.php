@@ -193,6 +193,17 @@
             </li><!-- End Tag Nav -->
 
             <li class="nav-item">
+                @if (str_contains(url()->current(), '/yn-admin/province'))
+                    <a class="nav-link" href="{{ url('yn-admin/province') }}">
+                @else
+                    <a class="nav-link collapsed" href="{{ url('yn-admin/province') }}">
+                @endif
+                <i class="bi bi-tags-fill"></i>
+                <span>All Provinces</span>
+                </a>
+            </li><!-- End Province Nav -->
+
+            <li class="nav-item">
                 @if (request()->is('yn-admin/subscribers'))
                     <a class="nav-link" href="{{ url('yn-admin/subscribers') }}">
                     @else

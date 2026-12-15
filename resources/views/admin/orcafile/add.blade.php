@@ -29,6 +29,10 @@
                             <input type="text" class="form-control" id="title" name="title">
                         </div>
                         <div class="col-12 col-md-6">
+                            <label for="#category" class="form-label">Category</label>
+                            <input type="text" class="form-control" id="category" name="category">
+                        </div>
+                        <div class="col-12 col-md-6">
                             <label for="#description" class="form-label">Description</label>
                             <textarea id="description" name="description" class="form-control" style="height: 100px"></textarea>
                         </div>

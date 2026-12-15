@@ -1,8 +1,11 @@
-@foreach ($media_files as $file)
-    <a href="#" class="grid-4">
-        <div class="media-item">
-            <img style="width:100%" loading="lazy" src="{{ asset('images/event/media/' . $file->files) }}"
-                alt="{{ $file->files }}">
-        </div>
-    </a>
-@endforeach
+<div class="gcns-media-grid">
+    @forelse ($media_files as $file)
+        @php $mediaUrl = asset('images/event/media/' . $file->files); @endphp
+        <a class="gcns-media-card" href="{{ $mediaUrl }}" data-gcns-lightbox aria-label="Open {{ $file->files }}">
+            <img src="{{ $mediaUrl }}" alt="{{ $file->files }}" loading="lazy">
+            <span class="gcns-media-card__overlay" aria-hidden="true">View image ↗</span>
+        </a>
+    @empty
+        <p class="gcns-empty-state">Conference photographs will be added soon.</p>
+    @endforelse
+</div>

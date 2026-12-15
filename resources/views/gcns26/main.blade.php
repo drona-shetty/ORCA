@@ -32,6 +32,12 @@
     <link rel="stylesheet" href="{{ asset('gcns25/css/webflow.css') }}">
     <link rel="stylesheet" href="{{ asset('gcns25/css/parths-dandy-site-f0e9a3.webflow.css') }}">
     <link rel="stylesheet" href="{{ asset('gcns25/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-redesign.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-home-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-partials-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-subpages-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-integration.css') }}">
 
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/favicon/apple-icon-180x180.png') }}">
@@ -125,6 +131,9 @@
         }
 
         @media screen and (max-width: 991px) {
+            .orca-footer {
+                padding: 35px;
+            }
             .media-wrapper {
                 max-height: 300px;
             }
@@ -162,8 +171,8 @@
                 <div class="div-block-3">
                     <div class="rdf-wrap-1">
                         <div class="rdf-wrap-2">
-                            <!--<a href="{{ url('pages/gcns2026') }}#speakers" class="rdf-link-4">Speakers</a>
-                            <a href="{{ url('pages/gcns2026') }}#schedule" class="rdf-link-4">Schedule</a> -->
+                            <a href="{{ url('pages/gcns2026') }}#speakers" class="rdf-link-4">Speakers</a>
+                            <a href="{{ url('pages/gcns2026') }}#schedule" class="rdf-link-4">Schedule</a>
                             <div data-hover="true" data-delay="0" class="rdf-drop-down-1 w-dropdown">
                                 <div class="rdf-toggle-1 w-dropdown-toggle">
                                     <div class="rdf-text-drop-1">Publications</div>
@@ -171,25 +180,40 @@
                                 <nav class="rdf-list-1 w-dropdown-list">
                                     <div class="rdf-wrap-drop-1">
                                         <div class="rdf-grid-drop-1">
-                                            <div id="w-node-_763f9bed-c1b6-f5cf-b1fb-817f4c5e1874-e42662e0"
-                                                class="rdf-wrap-drop-2">
+                                            <div class="rdf-wrap-drop-2">
                                                 <a href="https://orcasia.org/allfiles/GCNS_2023_Report.pdf"
-                                                    class="rdf-link-block-2 w-inline-block">
+                                                    class="rdf-link-block-2 w-inline-block" target="_blank">
                                                     <h2 class="rdf-heading-1">GCNS 2023 Conference Report</h2>
                                                 </a>
                                             </div>
-                                            <div id="w-node-_763f9bed-c1b6-f5cf-b1fb-817f4c5e187a-e42662e0"
-                                                class="rdf-wrap-drop-2">
+                                            <div class="rdf-wrap-drop-2">
                                                 <a href="https://orcasia.org/allfiles/ORCA's_GCNS_2024_Report.pdf"
-                                                    class="rdf-link-block-2 w-inline-block">
+                                                    class="rdf-link-block-2 w-inline-block" target="_blank">
                                                     <h2 class="rdf-heading-1">GCNS 2024 Conference Report</h2>
                                                 </a>
                                             </div>
-                                            <div id="w-node-_763f9bed-c1b6-f5cf-b1fb-817f4c5e187a-e42662e0"
-                                                class="rdf-wrap-drop-2">
+                                            <div class="rdf-wrap-drop-2">
                                                 <a href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf"
-                                                    class="rdf-link-block-2 w-inline-block">
+                                                    class="rdf-link-block-2 w-inline-block" target="_blank">
                                                     <h2 class="rdf-heading-1">GCNS 2025 Conference Report</h2>
+                                                </a>
+                                            </div>
+                                            <div class="rdf-wrap-drop-2">
+                                                <a href="https://orcasia.org/gcns/2023 GCNS Handbook.pdf"
+                                                    class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                    <h2 class="rdf-heading-1">GCNS 2023 Handbook</h2>
+                                                </a>
+                                            </div>
+                                            <div class="rdf-wrap-drop-2">
+                                                <a href="https://orcasia.org/gcns/2024 GCNS Handbook.pdf"
+                                                    class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                    <h2 class="rdf-heading-1">GCNS 2024 Handbook</h2>
+                                                </a>
+                                            </div>
+                                            <div class="rdf-wrap-drop-2">
+                                                <a href="https://orcasia.org/gcns/2025 GCNS Handbook.pdf"
+                                                    class="rdf-link-block-2 w-inline-block">
+                                                    <h2 class="rdf-heading-1">GCNS 2025 Handbook</h2>
                                                 </a>
                                             </div>
                                         </div>
@@ -202,7 +226,7 @@
                                     src="{{ URL::asset('gcns25/images/orca-white_1.svg') }}" loading="lazy"
                                     alt="" class="rdf-pic-1"></a>
                             <div class="rdf-decor-1"></div>
-                            <a href="{{ url('pages/gcns2026') }}" class="rdf-link-block-1 w-inline-block"><img
+                            <a href="{{ url('pages/gcns') }}" class="rdf-link-block-1 w-inline-block"><img
                                     src="{{ URL::asset('gcns25/images/gcns-ww.svg') }}" loading="lazy" alt=""
                                     class="rdf-pic-1"></a>
                         </div>
@@ -243,7 +267,7 @@
                                     </div>
                                 </nav>
                             </div>
-                            <!--<a href="{{ url('pages/gcns2026') }}#convenors" class="rdf-link-4">Convenors</a>-->
+                            <a href="{{ url('pages/gcns2026') }}#convenors" class="rdf-link-4">GCNS Team</a>
                         </div>
                         <div class="rdf-wrap-6"><img
                                 src="{{ URL::asset('gcns25/images/menu-alt-02-svgrepo-com.svg') }}" loading="lazy"
@@ -276,12 +300,12 @@
             </div>
             <div class="fra-wrap-1">
                 <div class="fra-grid-1">
-                    <!--<div id="w-node-_0df85482-465a-8633-f991-b354f9736be3-f9736bb6" class="fra-wrap-2">
+                    <div id="w-node-_0df85482-465a-8633-f991-b354f9736be3-f9736bb6" class="fra-wrap-2">
                         <a href="{{ url('pages/gcns2026') }}#speakers" class="fra-link-1">Speakers-</a>
                     </div>
                     <div id="w-node-_0df85482-465a-8633-f991-b354f9736be3-f9736bb8" class="fra-wrap-2">
                         <a href="{{ url('pages/gcns2026') }}#schedule" class="fra-link-1">Schedule</a>
-                    </div> -->
+                    </div>
                     <div id="w-node-_0df85482-465a-8633-f991-b354f9736bb7-f9736bb6" class="fra-wrap-3">
                         <div data-hover="false" data-delay="0" class="fra-drop-down-1 w-dropdown">
                             <div class="fra-toggle-1 w-dropdown-toggle" id="w-dropdown-toggle-4"
@@ -293,25 +317,40 @@
                                 aria-labelledby="w-dropdown-toggle-4">
                                 <div class="fra-wrap-drop-1">
                                     <div class="fra-grid-2">
-                                        <div id="w-node-_0df85482-465a-8633-f991-b354f9736bbf-f9736bb6"
-                                            class="fra-wrap-drop-2">
+                                        <div class="fra-wrap-drop-2">
                                             <a href="https://orcasia.org/allfiles/GCNS_2023_Report.pdf"
-                                                class="fra-link-block-1 w-inline-block" tabindex="0">
+                                                class="fra-link-block-1 w-inline-block" tabindex="0" target="_blank">
                                                 <h2 class="fra-heading-1">GCNS 2023 Conference Report</h2>
                                             </a>
                                         </div>
-                                        <div id="w-node-_0df85482-465a-8633-f991-b354f9736bc5-f9736bb6"
-                                            class="fra-wrap-drop-2">
+                                        <div class="fra-wrap-drop-2">
                                             <a href="https://orcasia.org/allfiles/ORCA's_GCNS_2024_Report.pdf"
-                                                class="fra-link-block-1 w-inline-block" tabindex="0">
+                                                class="fra-link-block-1 w-inline-block" tabindex="0" target="_blank">
                                                 <h2 class="fra-heading-1">GCNS 2024 Conference Report</h2>
                                             </a>
                                         </div>
-                                        <div id="w-node-_0df85482-465a-8633-f991-b354f9736bbf-f9736bb6"
-                                            class="fra-wrap-drop-2">
+                                        <div class="fra-wrap-drop-2">
                                             <a href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf"
-                                                class="fra-link-block-1 w-inline-block" tabindex="0">
+                                                class="fra-link-block-1 w-inline-block" tabindex="0" target="_blank">
                                                 <h2 class="fra-heading-1">GCNS 2025 Conference Report</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2023 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                <h2 class="rdf-heading-1">GCNS 2023 Handbook</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2024 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                <h2 class="rdf-heading-1">GCNS 2024 Handbook</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2025 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                <h2 class="rdf-heading-1">GCNS 2025 Handbook</h2>
                                             </a>
                                         </div>
                                     </div>
@@ -362,9 +401,9 @@
                             </nav>
                         </div>
                     </div>
-                    <!-- <div id="w-node-_0df85482-465a-8633-f991-b354f9736c15-f9736bb6" class="fra-wrap-2">
+                    <div id="w-node-_0df85482-465a-8633-f991-b354f9736c15-f9736bb6" class="fra-wrap-2">
                         <a href="{{ url('pages/gcns2026') }}#convenors" class="fra-link-1">Convenors</a>
-                    </div> -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -433,12 +472,12 @@
     </footer>
 
     <!-- SCRIPTS (DEFERRED) -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="{{ asset('gcns25/js/webflow.js') }}"></script>
 
     <!-- Swiper -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -449,7 +488,27 @@
                 if (!el) return;
 
                 new Swiper(el, {
-                    slidesPerView: "auto",
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    centeredSlides: true,
+                    loop: true,
+
+                    breakpoints: {
+                        576: {
+                            slidesPerView: 1,
+                            spaceBetween: 15
+                        },
+
+                        768: {
+                            slidesPerView: 2,
+                            spaceBetween: 20
+                        },
+
+                        1024: {
+                            slidesPerView: 3,
+                            spaceBetween: 30
+                        }
+                    },
                     speed: 300,
                     keyboard: {
                         enabled: true
@@ -482,7 +541,7 @@
                     let page = parseInt(btn.dataset.page);
                     btn.disabled = true;
 
-                    const res = await fetch(`/gcns/load-more-media?page=${page}`);
+                    const res = await fetch(`/gcns26/load-more-media?page=${page}`);
                     const html = await res.text();
 
                     if (html.trim()) {
@@ -497,6 +556,7 @@
         });
     </script>
 
+    <script src="{{ asset('gcns25/js/gcns-integration.js') }}"></script>
 </body>
 
 </html>

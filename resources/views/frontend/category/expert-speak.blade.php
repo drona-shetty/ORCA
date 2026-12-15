@@ -16,7 +16,7 @@
                 </h1>
                 <div class="description gray">
                     <p>{{ $category->title }}</p>
-                    <p>(Views mentioned in the {{ $category->category }} belong to the author(s) alone.)</p>
+                    <p>(Views mentioned in the {{ $category->category }} belong to the author.)</p>
                 </div>
                 <?php if(count($articles) < 1) { ?>
                 <span> <?= count($articles) ?> posts </span>

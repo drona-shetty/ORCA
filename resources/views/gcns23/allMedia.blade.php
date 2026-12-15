@@ -1,46 +1,28 @@
 @extends('gcns23.main')
-@section('content')
-    <style>
-        #load-more {
-            margin-inline: auto;
-            display: block;
-        }
-    </style>
-    <!--BANNER-->
-    <section>
-        <div class="lgx-banner"
-            style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ asset('gcns25/images/Image_GCNS Speaker Section.jpg') }}') top center no-repeat;background-size: cover;">
-            <div class="lgx-page-inner">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <div class="lgx-heading-area">
-                                <div class="lgx-heading lgx-heading-white">
-                                    <h2 class="heading">GCNS 2023 Media</h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div><!--//.ROW-->
-                </div><!-- //.CONTAINER -->
-            </div><!-- //.INNER -->
-        </div>
-    </section> <!--//.Banner Inner-->
-    <!--END BANNER-->
 
-    <main>
-        <section class="media" id="media" style="height:auto">
-            <div class="black-wrapper">
-                <div class="media-grid" id="media-grid">
-                    @php
-                        $media_files = App\Models\Gcns\Media::orderBy('sequence_no', 'asc')->paginate(6);
-                    @endphp
-                    @include('gcns23.partials.media', ['media_files' => $media_files])
-                </div>
-                @if ($media_files->hasMorePages())
-                    <button id="load-more" data-page="{{ $media_files->currentPage() + 1 }}"
-                        class="rdf-button-1 editions w-button">Load More</button>
-                @endif
-            </div>
-        </section>
-    </main>
+@section('title', 'GCNS 2023 Media Gallery | ORCA')
+@section('meta_description', 'Photographs and highlights from ORCA’s Global Conference on New Sinology 2023.')
+@section('meta_keywords', 'GCNS 2023 media, conference photographs, ORCA, New Sinology')
+
+@section('content')
+@php
+    $media_files = App\Models\Gcns\Media::orderBy('sequence_no', 'asc')->paginate(6);
+@endphp
+<section class="gcns-subpage-hero gcns-subpage-hero--media">
+    <div class="gcns-subpage-hero__inner">
+        <p class="gcns-kicker">ORCA · GLOBAL CONFERENCE ON NEW SINOLOGY · 2023</p>
+        <h1>Conference in focus</h1>
+        <p>Moments, conversations and highlights from GCNS 2023.</p>
+        <div class="gcns-subpage-hero__meta"><span>Photo archive</span><a href="{{ url('pages/gcns2023') }}">Back to conference <span aria-hidden="true">↗</span></a></div>
+    </div>
+</section>
+<main class="gcns-subpage gcns-media-page">
+    <div class="gcns-subpage-heading"><div><p class="gcns-kicker">THE CONFERENCE, DOCUMENTED</p><h2>Media gallery</h2></div><p>Browse the visual archive of the 2023 conference.</p></div>
+    <div id="media-grid">
+        @include('gcns23.partials.media', ['media_files' => $media_files])
+    </div>
+    @if ($media_files->hasMorePages())
+        <button id="load-more" data-page="{{ $media_files->currentPage() + 1 }}" class="gcns-load-more rdf-button-1 editions w-button" type="button">Load more <span aria-hidden="true">↓</span></button>
+    @endif
+</main>
 @endsection

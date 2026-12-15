@@ -18,7 +18,14 @@ class OrcaFileController extends Controller
     {
         $orcafiles = Orcafile::orderBy('created_at', 'desc')->get();
 
-        return view('orcafiles', compact('orcafiles'));
+        // Get all unique podcast categories
+        $categories = Orcafile::whereNotNull('category')
+            ->where('category', '!=', '')
+            ->distinct()
+            ->orderBy('category', 'asc')
+            ->pluck('category');
+
+        return view('orcafiles', compact('orcafiles', 'categories'));
     }
 
     public function create()
@@ -32,6 +39,7 @@ class OrcaFileController extends Controller
             'title' => 'required',
             'description' => 'required',
             'embed_code' => 'required',
+            'category' => 'required',
         ]);
 
         $request = request()->all();
@@ -53,6 +61,7 @@ class OrcaFileController extends Controller
             'title' => 'required',
             'description' => 'required',
             'embed_code' => 'required',
+            'category' => 'required',
         ]);
 
         $orcafile = Orcafile::where('id', $id);
@@ -60,6 +69,7 @@ class OrcaFileController extends Controller
             'title' => $request['title'],
             'description' => $request['description'],
             'embed_code' => $request['embed_code'],
+            'category' => $request['category'],
             'created_at' => $request['created_at'],
         ]);
 

@@ -122,6 +122,12 @@
     <link rel="stylesheet" type="text/css"
         href="https://fonts.googleapis.com/css?family=Oswald:400,700%7cPoppins:300,400,400i,600,600i,700,800,900">
     <link href="{{ asset('gcns25/css/custom.css') }}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-redesign.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-home-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-partials-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-subpages-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('gcns25/css/gcns-integration.css') }}">
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="{{ asset('images/favicon/ms-icon-144x144.png') }}">
     <meta name="theme-color" content="#ffffff">
@@ -247,25 +253,40 @@
                             <nav class="rdf-list-1 w-dropdown-list">
                                 <div class="rdf-wrap-drop-1">
                                     <div class="rdf-grid-drop-1">
-                                        <div id="w-node-_763f9bed-c1b6-f5cf-b1fb-817f4c5e1874-e42662e0"
-                                            class="rdf-wrap-drop-2">
+                                        <div class="rdf-wrap-drop-2">
                                             <a href="https://orcasia.org/allfiles/GCNS_2023_Report.pdf"
-                                                class="rdf-link-block-2 w-inline-block">
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
                                                 <h2 class="rdf-heading-1">GCNS 2023 Conference Report</h2>
                                             </a>
                                         </div>
-                                        <div id="w-node-_763f9bed-c1b6-f5cf-b1fb-817f4c5e1874-e42662e0"
-                                            class="rdf-wrap-drop-2">
+                                        <div class="rdf-wrap-drop-2">
                                             <a href="https://orcasia.org/allfiles/ORCA's_GCNS_2024_Report.pdf"
-                                                class="rdf-link-block-2 w-inline-block">
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
                                                 <h2 class="rdf-heading-1">GCNS 2024 Conference Report</h2>
                                             </a>
                                         </div>
-                                        <div id="w-node-_763f9bed-c1b6-f5cf-b1fb-817f4c5e1874-e42662e0"
-                                            class="rdf-wrap-drop-2">
+                                        <div class="rdf-wrap-drop-2">
                                             <a href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf"
-                                                class="rdf-link-block-2 w-inline-block">
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
                                                 <h2 class="rdf-heading-1">GCNS 2025 Conference Report</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2023 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                <h2 class="rdf-heading-1">GCNS 2023 Handbook</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2024 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block" target="_blank">
+                                                <h2 class="rdf-heading-1">GCNS 2024 Handbook</h2>
+                                            </a>
+                                        </div>
+                                        <div class="rdf-wrap-drop-2">
+                                            <a href="https://orcasia.org/gcns/2025 GCNS Handbook.pdf"
+                                                class="rdf-link-block-2 w-inline-block">
+                                                <h2 class="rdf-heading-1">GCNS 2025 Handbook</h2>
                                             </a>
                                         </div>
                                     </div>
@@ -278,7 +299,7 @@
                                 src="{{ asset('gcns25/images/orca-white_1.svg') }}" loading="lazy"
                                 alt="" class="rdf-pic-1"></a>
                         <div class="rdf-decor-1"></div>
-                        <a href="{{ url('pages/gcns2024') }}" class="rdf-link-block-1 w-inline-block"><img
+                        <a href="{{ url('pages/gcns') }}" class="rdf-link-block-1 w-inline-block"><img
                                 src="{{ asset('gcns25/images/gcns-ww.svg') }}" loading="lazy" alt=""
                                 class="rdf-pic-1"></a>
                     </div>
@@ -372,25 +393,40 @@
                             aria-labelledby="w-dropdown-toggle-4">
                             <div class="fra-wrap-drop-1">
                                 <div class="fra-grid-2">
-                                    <div id="w-node-_0df85482-465a-8633-f991-b354f9736bbf-f9736bb6"
-                                        class="fra-wrap-drop-2">
+                                    <div class="rdf-wrap-drop-2">
                                         <a href="https://orcasia.org/allfiles/GCNS_2023_Report.pdf"
-                                            class="fra-link-block-1 w-inline-block" tabindex="0">
-                                            <h2 class="fra-heading-1">GCNS 2023 Conference Report</h2>
+                                            class="rdf-link-block-2 w-inline-block" target="_blank">
+                                            <h2 class="rdf-heading-1">GCNS 2023 Conference Report</h2>
                                         </a>
                                     </div>
-                                    <div id="w-node-_0df85482-465a-8633-f991-b354f9736bc5-f9736bb6"
-                                        class="fra-wrap-drop-2">
+                                    <div class="rdf-wrap-drop-2">
                                         <a href="https://orcasia.org/allfiles/ORCA's_GCNS_2024_Report.pdf"
-                                            class="fra-link-block-1 w-inline-block" tabindex="0">
-                                            <h2 class="fra-heading-1">GCNS 2024 Conference Report</h2>
+                                            class="rdf-link-block-2 w-inline-block" target="_blank">
+                                            <h2 class="rdf-heading-1">GCNS 2024 Conference Report</h2>
                                         </a>
                                     </div>
-                                    <div id="w-node-_0df85482-465a-8633-f991-b354f9736bbf-f9736bb6"
-                                        class="fra-wrap-drop-2">
+                                    <div class="rdf-wrap-drop-2">
                                         <a href="https://orcasia.org/allfiles/ORCA%27s%20GCNS_2025%20Conference%20Report.pdf"
-                                            class="fra-link-block-1 w-inline-block" tabindex="0">
-                                            <h2 class="fra-heading-1">GCNS 2025 Conference Report</h2>
+                                            class="rdf-link-block-2 w-inline-block" target="_blank">
+                                            <h2 class="rdf-heading-1">GCNS 2025 Conference Report</h2>
+                                        </a>
+                                    </div>
+                                    <div class="rdf-wrap-drop-2">
+                                        <a href="https://orcasia.org/gcns/2023 GCNS Handbook.pdf"
+                                            class="rdf-link-block-2 w-inline-block" target="_blank">
+                                            <h2 class="rdf-heading-1">GCNS 2023 Handbook</h2>
+                                        </a>
+                                    </div>
+                                    <div class="rdf-wrap-drop-2">
+                                        <a href="https://orcasia.org/gcns/2024 GCNS Handbook.pdf"
+                                            class="rdf-link-block-2 w-inline-block" target="_blank">
+                                            <h2 class="rdf-heading-1">GCNS 2024 Handbook</h2>
+                                        </a>
+                                    </div>
+                                    <div class="rdf-wrap-drop-2">
+                                        <a href="https://orcasia.org/gcns/2025 GCNS Handbook.pdf"
+                                            class="rdf-link-block-2 w-inline-block">
+                                            <h2 class="rdf-heading-1">GCNS 2025 Handbook</h2>
                                         </a>
                                     </div>
                                 </div>
@@ -501,7 +537,7 @@
             </div>
         </div>
     </section>
-    <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=685d7a182b7e482253d1b8a4"
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"
         type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous">
     </script>
     <script src="{{ asset('gcns25/js/webflow.js') }}" type="text/javascript"></script>
@@ -577,6 +613,7 @@
             });
         });
     </script>
+    <script src="{{ asset('gcns25/js/gcns-integration.js') }}"></script>
 </body>
 
 </html>

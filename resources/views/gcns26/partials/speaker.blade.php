@@ -1,29 +1,30 @@
-<div class="team-slider_cms_list swiper-wrapper">
-    @php
-        $speakers = App\Models\Event\Speaker::where('gcns', 2026)->paginate(6);
-    @endphp
-    @foreach ($speakers as $speaker)
-        <div class="team-slider_cms_item swiper-slide">
-            <a data-w-id="70526055-b2ed-4e7e-c089-c78f48128a1e"
-                href="{{ url('pages/gcns2026/speaker/') }}/{{ $speaker->id }}"
-                class="scroll-card w-inline-block">
-                <div class="media-wrapper">
-                    <img loading="lazy" src="{{ asset('images/event/speaker/' . $speaker->image) }}"
-                        alt="{{ $speaker->name }}" class="full-image">
-                </div>
-                <div class="content-wrapper">
-                    <div class="text-wrapper">
-                        <div class="date-card-div">
-                            <h1 class="cards-date-num">{{ $speaker->name }}</h1>
-                        </div>
-                        <h4 class="heading-2 event-title">{{ $speaker->designation }}</h4>
-                    </div>
-                    <div data-w-id="70526055-b2ed-4e7e-c089-c78f48128a2e" class="grow-background"></div>
-                </div>
-            </a>
-        </div>
-    @endforeach
+@php
+    $speakers = App\Models\Event\Speaker::query()->where('gcns', 2026)->paginate(6);
+@endphp
+
+<div class="gcns-speaker-grid">
+    @forelse ($speakers as $speaker)
+        <a class="gcns-speaker-card" href="{{ url('pages/gcns2026/speaker/' . $speaker->id) }}">
+            <div class="gcns-speaker-card__image">
+                <img src="{{ asset('images/event/speaker/' . $speaker->image) }}"
+                     alt="{{ $speaker->name }}" loading="lazy">
+            </div>
+            <div class="gcns-speaker-card__body">
+                <span class="gcns-card-kicker">GCNS 2026 Speaker</span>
+                <h3>{{ $speaker->name }}</h3>
+                @if (!empty($speaker->designation))
+                    <p>{{ $speaker->designation }}</p>
+                @endif
+                <span class="gcns-card-arrow" aria-hidden="true">↗</span>
+            </div>
+        </a>
+    @empty
+        <p class="gcns-empty-state">Speaker details will be announced soon.</p>
+    @endforelse
 </div>
-@if ($speakers->hasMorePages())
-    <a class="rdf-button-1 editions w-button load-more" href="{{ url('pages/gcns2026/all-speakers') }}">View All</a>
+
+@if ($speakers->hasPages())
+    <div class="gcns-partial-actions">
+        <a class="gcns-outline-button" href="{{ url('pages/gcns2026/all-speakers') }}">View all speakers</a>
+    </div>
 @endif
