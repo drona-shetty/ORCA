@@ -379,7 +379,7 @@ class ArticleController extends Controller
 
         $eventSpeakers = collect();
         if ($categorySlug === 'events') {
-            $eventSpeakers = $article->eventPageSpeakers;
+            $eventSpeakers = $article->eventSpeakers()->with('meta')->get();
         }
 
         return view($view, compact('article', 'tags', 'authors', 'category', 'eventSpeakers'));
