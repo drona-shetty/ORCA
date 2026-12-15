@@ -1,0 +1,110 @@
+@extends('web')
+
+@section('title', 'Mapping China | ORCA')
+@section('meta_keywords', 'Mapping China, China provinces, China regional research, ORCA')
+@section('meta_description', 'Explore China’s provinces and autonomous regions through ORCA’s interactive map and latest research.')
+
+@section('meta')
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mapping China | ORCA">
+    <meta property="og:description" content="Explore China’s provinces and autonomous regions through ORCA’s interactive map and latest research.">
+    <meta property="og:url" content="{{ url()->current() }}">
+@endsection
+
+@section('content')
+<style>
+    .mapping-china-page{background:#f7f7ea;color:#171717}
+    .mapping-china-hero{position:relative;overflow:hidden;background:#11151b;color:#fff;padding:86px 0 78px}
+    .mapping-china-hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(227,31,36,.35);border-radius:50%;right:-120px;top:-205px;box-shadow:0 0 0 48px rgba(227,31,36,.035),0 0 0 100px rgba(227,31,36,.025);pointer-events:none}
+    .mapping-china-kicker{display:flex;align-items:center;gap:12px;color:#f05a5e;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    .mapping-china-kicker:before{content:"";width:34px;height:2px;background:#e31f24}
+    .mapping-china-hero h1{font-size:clamp(44px,6.5vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:750;margin:23px 0 20px;color:#fff}
+    .mapping-china-hero p{max-width:760px;color:#c7c9ce;font-size:18px;line-height:1.8;margin:0}
+    .mapping-china-map-section{padding:68px 0 74px}
+    .mapping-china-intro{text-align:center;max-width:850px;margin:0 auto 34px}
+    .mapping-china-intro h2{font-size:clamp(28px,3.6vw,44px);line-height:1.12;font-weight:700;margin:0 0 16px;color:#171717}
+    .mapping-china-intro h2 .accent{color:#e31f24}
+    .mapping-china-intro p{font-size:16px;line-height:1.8;color:#62666d;margin:0 auto}
+    .mapping-china-map{background:#fff;padding:clamp(12px,2vw,28px);border:1px solid #e3e3dd}
+    .mapping-china-map svg{width:100%;max-width:100%;height:auto;display:block;margin:0 auto}
+    .mapping-china-map .zoomer{fill:#e74646!important}
+    .mapping-china-map .zoomer:hover{fill:#393939!important;cursor:pointer}
+    .mapping-china-map path{transition:fill .25s ease-in-out}
+    .mapping-china-map .modal{text-align:center}
+    .mapping-china-articles{padding:68px 0 85px;background:#16161b;color:#fff}
+    .mapping-china-articles-heading{text-align:center;margin-bottom:34px}
+    .mapping-china-articles-heading .eyebrow{color:#e31f24;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .mapping-china-articles-heading h2{color:#fff;font-size:clamp(30px,4vw,46px);font-weight:700;margin:10px 0 0}
+    .mapping-china-card{height:100%;background:#222229;position:relative;overflow:hidden;display:flex;flex-direction:column}
+    .mapping-china-card-image{height:230px;overflow:hidden;background:#303038}
+    .mapping-china-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .mapping-china-card:hover .mapping-china-card-image img{transform:scale(1.04)}
+    .mapping-china-card-body{padding:22px;display:flex;flex-direction:column;flex:1}
+    .mapping-china-card-date{font-size:11px;color:#aaa;letter-spacing:.08em;text-transform:uppercase}
+    .mapping-china-card h3{font-size:21px;line-height:1.3;color:#fff;margin:12px 0}
+    .mapping-china-card p{font-size:14px;line-height:1.7;color:#c2c2c8;margin:0 0 18px}
+    .mapping-china-card-link{margin-top:auto;color:#ff5559;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;text-decoration:none}
+    .mapping-china-empty{color:#bdbdc4;text-align:center;padding:30px 0}
+    @media(max-width:767px){.mapping-china-hero{padding:62px 0 58px}.mapping-china-hero p{font-size:16px}.mapping-china-map-section{padding:48px 0}.mapping-china-articles{padding:50px 0 60px}.mapping-china-card-image{height:205px}}
+</style>
+
+<main class="mapping-china-page">
+    <section class="mapping-china-hero">
+        <div class="container">
+            <div class="mapping-china-kicker">ORCA · Digital Research</div>
+            <h1>Mapping China</h1>
+            <p>Explore China’s provincial landscape through an interactive map. Select a province, municipality or autonomous region to discover its profile and key facts.</p>
+        </div>
+    </section>
+
+    <section class="mapping-china-map-section">
+        <div class="container">
+            <div class="mapping-china-intro">
+                <h2><span class="accent">China’s Provinces</span> at a glance</h2>
+                <p>Made with the intention of furthering our audience’s knowledge, our interactive map highlights the distinct characteristics of China’s provincial-level regions. Select any region on the map to explore more.</p>
+            </div>
+            <div class="mapping-china-map">
+                @include('frontend.map')
+            </div>
+        </div>
+    </section>
+
+    @include('frontend.mapmodals')
+
+    <section class="mapping-china-articles">
+        <div class="container">
+            <div class="mapping-china-articles-heading">
+                <div class="eyebrow">Research & Analysis</div>
+                <h2>Latest Mapping China Articles</h2>
+            </div>
+
+            @if($articles->isNotEmpty())
+                <div class="row g-4">
+                    @foreach($articles as $article)
+                        <article class="col-12 col-md-6 col-lg-4">
+                            <div class="mapping-china-card">
+                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}" class="mapping-china-card-image">
+                                    <x-webp-image src="images/article/{!! $article->title_image !!}" class="image" alt="{{ $article->title }}" loading="lazy" />
+                                </a>
+                                <div class="mapping-china-card-body">
+                                    <span class="mapping-china-card-date">{{ date('F j, Y', strtotime($article->created_at)) }}</span>
+                                    <h3>{{ $article->title }}</h3>
+                                    @if($article->subtitle)
+                                        <p>{{ $article->subtitle }}</p>
+                                    @elseif($article->introduction)
+                                        <p>{{ $article->introduction }}</p>
+                                    @endif
+                                    <a class="mapping-china-card-link" href="{{ url('article/' . $article->id . '/' . $article->slug) }}">Read article →</a>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <p class="mapping-china-empty">Mapping China articles will appear here as they are published.</p>
+            @endif
+        </div>
+    </section>
+</main>
+@endsection
