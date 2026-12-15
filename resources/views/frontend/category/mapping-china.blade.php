@@ -32,14 +32,13 @@
     .mapping-china-map .zoomer:hover{fill:#393939!important;cursor:pointer}
     .mapping-china-map path{transition:fill .25s ease-in-out}
     .mapping-china-map .modal{text-align:center}
-    /* Keep the map legend readable when the SVG scales down. */
-    .mapping-china-map svg .cls-4{font-size:52px!important;font-weight:600;}
+    .mapping-china-map svg .cls-4{font-size:52px!important;font-weight:600}
     .mapping-china-articles{padding:68px 0 85px;background:#16161b;color:#fff}
     .mapping-china-articles-heading{text-align:center;margin-bottom:34px}
     .mapping-china-articles-heading .eyebrow{color:#e31f24;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
     .mapping-china-articles-heading h2{color:#fff;font-size:clamp(30px,4vw,46px);font-weight:700;margin:10px 0 0}
     .mapping-china-card{height:100%;background:#222229;position:relative;overflow:hidden;display:flex;flex-direction:column}
-    .mapping-china-card-image{height:230px;overflow:hidden;background:#303038}
+    .mapping-china-card-image{height:230px;overflow:hidden;background:#303038;display:block}
     .mapping-china-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
     .mapping-china-card:hover .mapping-china-card-image img{transform:scale(1.04)}
     .mapping-china-card-body{padding:22px;display:flex;flex-direction:column;flex:1}
@@ -83,9 +82,10 @@
             @if($articles->isNotEmpty())
                 <div class="row g-4">
                     @foreach($articles as $article)
+                        @php($articleUrl = url('article/' . $article->slug . '/' . $article->id))
                         <article class="col-12 col-md-6 col-lg-4">
                             <div class="mapping-china-card">
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}" class="mapping-china-card-image">
+                                <a href="{{ $articleUrl }}" class="mapping-china-card-image">
                                     <x-webp-image src="images/article/{!! $article->title_image !!}" class="image" alt="{{ $article->title }}" loading="lazy" />
                                 </a>
                                 <div class="mapping-china-card-body">
@@ -94,9 +94,9 @@
                                     @if($article->subtitle)
                                         <p>{{ $article->subtitle }}</p>
                                     @elseif($article->introduction)
-                                        <p>{{ $article->introduction }}</p>
+                                        <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->introduction), 150) }}</p>
                                     @endif
-                                    <a class="mapping-china-card-link" href="{{ url('article/' . $article->id . '/' . $article->slug) }}">Read article →</a>
+                                    <a class="mapping-china-card-link" href="{{ $articleUrl }}">Read article →</a>
                                 </div>
                             </div>
                         </article>
