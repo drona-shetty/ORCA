@@ -377,7 +377,12 @@ class ArticleController extends Controller
         $tags = $article->articleTags;
         $authors = $article->authors;
 
-        return view($view, compact('article', 'tags', 'authors', 'category'));
+        $eventSpeakers = collect();
+        if ($categorySlug === 'events') {
+            $eventSpeakers = $article->eventPageSpeakers;
+        }
+
+        return view($view, compact('article', 'tags', 'authors', 'category', 'eventSpeakers'));
     }
 
     public function search(Request $request)
