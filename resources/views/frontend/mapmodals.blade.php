@@ -1,12 +1,11 @@
 <!-- Modal anuhi-->
 <div id="modal-anhui" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/anhui.svg') }}" alt="Anhui"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/anhui.svg') }}" alt="Anhui" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -48,13 +47,12 @@
 
 <!-- Modal bejing-->
 <div id="modal-beijing" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/beijing.svg') }}" alt="Beijing"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/beijing.svg') }}" alt="Beijing" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -97,13 +95,12 @@
 
 <!-- Modal name-->
 <div id="modal-chongqing" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/chongqing.svg') }}" alt="Chongqing"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/chongqing.svg') }}" alt="Chongqing" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -145,13 +142,12 @@
 
 <!-- Modal name-->
 <div id="modal-fujian" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/fujian.svg') }}" alt="Fujian"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/fujian.svg') }}" alt="Fujian" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -194,13 +190,12 @@
 
 <!-- Modal name-->
 <div id="modal-gansu" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/gansu.svg') }}" alt="Gansu"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/gansu.svg') }}" alt="Gansu" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -244,13 +239,12 @@
 
 <!-- Modal name-->
 <div id="modal-guangdong" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/guangdong.svg') }}" alt="Guangdong"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/guangdong.svg') }}" alt="Guangdong" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -292,13 +286,12 @@
 
 <!-- Modal name-->
 <div id="modal-guangxi" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/guangxi.svg') }}" alt="Guangxi"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/guangxi.svg') }}" alt="Guangxi" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -341,13 +334,12 @@
 
 <!-- Modal name-->
 <div id="modal-guizhou" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/guizhou.svg') }}" alt="Guizhou"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/guizhou.svg') }}" alt="Guizhou" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -389,13 +381,12 @@
 
 <!-- Modal name-->
 <div id="modal-hainan" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/hainan.svg') }}" alt="Hainan"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/hainan.svg') }}" alt="Hainan" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -437,13 +428,12 @@
 
 <!-- Modal name-->
 <div id="modal-henan" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/henan.svg') }}" alt="Henan"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/henan.svg') }}" alt="Henan" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -486,13 +476,12 @@
 
 <!-- Modal name-->
 <div id="modal-hebei" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/hebei.svg') }}" alt="Hebei"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/hebei.svg') }}" alt="Hebei" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -535,13 +524,12 @@
 
 <!-- Modal name-->
 <div id="modal-heilongjiang" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/heilongjiang.svg') }}" alt="Heilongjiang"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/heilongjiang.svg') }}" alt="Heilongjiang" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -584,13 +572,12 @@
 
 <!-- Modal name-->
 <div id="modal-hubei" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/hubei.svg') }}" alt="Hubei"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/hubei.svg') }}" alt="Hubei" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -633,13 +620,12 @@
 
 <!-- Modal name-->
 <div id="modal-hunan" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/hunan.svg') }}" alt="Hunan"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/hunan.svg') }}" alt="Hunan" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -681,13 +667,12 @@
 
 <!-- Modal name-->
 <div id="modal-jiangsu" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/jiangsu.svg') }}" alt="Jiangsu"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/jiangsu.svg') }}" alt="Jiangsu" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -730,13 +715,12 @@
 
 <!-- Modal name-->
 <div id="modal-innermongolia" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/innermongolia.svg') }}" alt="Inner Mongolia"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/innermongolia.svg') }}" alt="Inner Mongolia" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -779,13 +763,12 @@
 
 <!-- Modal name-->
 <div id="modal-jiangxi" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/jiangxi.svg') }}" alt="Jiangxi"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/jiangxi.svg') }}" alt="Jiangxi" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -829,13 +812,12 @@
 
 <!-- Modal name-->
 <div id="modal-jilin" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/jilin.svg') }}" alt="Jilin"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/jilin.svg') }}" alt="Jilin" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -878,13 +860,12 @@
 
 <!-- Modal name-->
 <div id="modal-liaoning" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/liaoning.svg') }}" alt="Liaoning"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/liaoning.svg') }}" alt="Liaoning" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -927,13 +908,12 @@
 
 <!-- Modal name-->
 <div id="modal-ningxia" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/ningxia.svg') }}" alt="Ningxia"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/ningxia.svg') }}" alt="Ningxia" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -975,13 +955,12 @@
 
 <!-- Modal name-->
 <div id="modal-qinghai" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/quinghai.svg') }}" alt="Qinghai"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/quinghai.svg') }}" alt="Qinghai" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1023,13 +1002,12 @@
 
 <!-- Modal name-->
 <div id="modal-shaanxi" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/shaanxi.svg') }}" alt="Shaanxi"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/shaanxi.svg') }}" alt="Shaanxi" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1071,13 +1049,12 @@
 
 <!-- Modal name-->
 <div id="modal-shandong" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/shandong.svg') }}" alt="Shandong"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/shandong.svg') }}" alt="Shandong" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1120,13 +1097,12 @@
 
 <!-- Modal name-->
 <div id="modal-shanghai" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/shanghai.svg') }}" alt="Shanghai"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/shanghai.svg') }}" alt="Shanghai" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1169,13 +1145,12 @@
 
 <!-- Modal name-->
 <div id="modal-shanxi" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/shanxi.svg') }}" alt="Shanxi"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/shanxi.svg') }}" alt="Shanxi" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1218,13 +1193,12 @@
 
 <!-- Modal name-->
 <div id="modal-sichuan" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/sichuan.svg') }}" alt="Sichuan"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/sichuan.svg') }}" alt="Sichuan" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1267,13 +1241,12 @@
 
 <!-- Modal name-->
 <div id="modal-tianjin" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/tianjin.svg') }}" alt="Tianjin"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/tianjin.svg') }}" alt="Tianjin" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1316,13 +1289,12 @@
 
 <!-- Modal name-->
 <div id="modal-tibet" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/tibet.svg') }}" alt="Tibet"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/tibet.svg') }}" alt="Tibet" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1365,13 +1337,12 @@
 
 <!-- Modal 1 -->
 <div id="modal-xinjiang" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/xinjiang.svg') }}" alt="Image name"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/xinjiang.svg') }}" alt="Image name" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1415,13 +1386,12 @@
 
 <!-- Modal name-->
 <div id="modal-yunnan" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/yunan.svg') }}" alt="Yunnan"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/yunan.svg') }}" alt="Yunnan" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
@@ -1464,13 +1434,12 @@
 
 <!-- Modal name-->
 <div id="modal-zhejiang" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog max-w-50">
+    <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">
                 <!-- Image -->
                 <div class="image-wrapper">
-                    <x-webp-image src="{{ asset('/images/chinamap/zhejiang.svg') }}" alt="Zhejiang"
-                        class="image min-vh-50 fit-cover" />
+                    <img src="{{ asset('/images/chinamap/zhejiang.svg') }}" alt="Zhejiang" loading="lazy" />
                 </div>
                 <!-- Box -->
                 <div class="px-5 py-3 card-body box shadow rounded" data-bg-color="#000">
