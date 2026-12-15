@@ -115,16 +115,24 @@ class CategoryController extends Controller
         } else if ($slug == 'expert-speak') {
             return view('frontend.category.expert-speak', compact('category', 'articles'));
         } else if ($slug == 'special-report') {
+            $specialReports = $articles;
+
             $specialIssueCategoryIds = Category::whereIn('slug', ['special-issues', 'special-issue'])->pluck('id');
+            $specialIssues = collect();
+
             if ($specialIssueCategoryIds->isNotEmpty()) {
-                $specialIssueArticles = Article::with(['authors.meta', 'articleTags'])
+                $specialIssues = Article::with(['authors.meta', 'articleTags'])
                     ->select('id', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image')
                     ->whereIn('category', $specialIssueCategoryIds)
                     ->orderBy('created_at', 'desc')
                     ->get();
-                $articles = $articles->concat($specialIssueArticles)->sortByDesc('created_at')->values();
             }
-            return view('frontend.category.special-report', compact('category', 'articles'));
+
+            return view('frontend.category.special-report', compact(
+                'category',
+                'specialReports',
+                'specialIssues'
+            ));
         } else if ($slug == 'opinion-pieces') {
             $opinionTagIds = [42, 43, 44, 46, 48, 50, 51, 52, 54, 59];
 
