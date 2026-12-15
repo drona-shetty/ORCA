@@ -32,6 +32,8 @@
     .mapping-china-map .zoomer:hover{fill:#393939!important;cursor:pointer}
     .mapping-china-map path{transition:fill .25s ease-in-out}
     .mapping-china-map .modal{text-align:center}
+    /* Keep the map legend readable when the SVG scales down. */
+    .mapping-china-map svg .cls-4{font-size:52px!important;font-weight:600;}
     .mapping-china-articles{padding:68px 0 85px;background:#16161b;color:#fff}
     .mapping-china-articles-heading{text-align:center;margin-bottom:34px}
     .mapping-china-articles-heading .eyebrow{color:#e31f24;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
@@ -53,7 +55,7 @@
     <section class="mapping-china-hero">
         <div class="container">
             <div class="mapping-china-kicker">ORCA · Digital Research</div>
-            <h1>Mapping China</h1>
+            <h1>Latest Maps</h1>
             <p>Explore China’s provincial landscape through an interactive map. Select a province, municipality or autonomous region to discover its profile and key facts.</p>
         </div>
     </section>
@@ -65,12 +67,10 @@
                 <p>Made with the intention of furthering our audience’s knowledge, our interactive map highlights the distinct characteristics of China’s provincial-level regions. Select any region on the map to explore more.</p>
             </div>
             <div class="mapping-china-map">
-                @include('frontend.map')
+                @include('frontend.map.map')
             </div>
         </div>
     </section>
-
-    @include('frontend.mapmodals')
 
     <section class="mapping-china-articles">
         <div class="container">
