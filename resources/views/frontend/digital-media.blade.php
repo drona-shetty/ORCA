@@ -25,7 +25,13 @@
         </div>
         <div class="dm-grid">
             <a class="dm-card" href="{{ url('pages/india-china-trade-dashboard') }}">
-                <div><span class="dm-number">01 / DATA</span><h2>Dashboards</h2><p>Explore interactive datasets and research dashboards on China's economy, society and external engagement.</p></div>
+                <div><span class="dm-number">01 / DATA</span><h2>Dashboards</h2><p>Explore interactive datasets and research dashboards on China's economy, society and external engagement.</p>
+                    <ul style="margin:18px 0 0;padding-left:18px;line-height:2;color:#555;">
+                        <li><a href="{{ url('pages/india-china-trade-dashboard') }}">India–China Trade</a></li>
+                        <li><a href="{{ url('pages/china-census-dashboard') }}">China Census</a></li>
+                        <li><a href="{{ url('pages/china-provinces-dashboard') }}">China's Provinces</a></li>
+                        <li><a href="{{ url('pages/china-public-diplomacy-dashboard') }}">China Public Diplomacy</a></li>
+                    </ul></div>
                 <span class="dm-link">Explore dashboards →</span>
             </a>
             <a class="dm-card" href="{{ url('pages/mapping-china') }}">
