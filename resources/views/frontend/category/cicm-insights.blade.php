@@ -5,6 +5,7 @@
 
 @section('content')
     <style>
+        .basic-intro h2.title .text-1 { font-family: "Montserrat", sans-serif; }
         .shock-header .navbar .navbar-nav .nav-link {
             color: black !important;
         }
