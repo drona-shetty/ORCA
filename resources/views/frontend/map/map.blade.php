@@ -1,5 +1,5 @@
 <div class="china-map-wrapper">
-<svg width="auto" version="1.2" height="auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3507 2480"
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3507 2480"
     xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="tiny" xmlns:cc="http://creativecommons.org/ns#">
     <defs />
     <g fill="none" stroke-linejoin="bevel" fill-rule="evenodd" stroke-linecap="square" stroke="black"
@@ -2502,10 +2502,20 @@
     .china-map-wrapper .province-link.active path { fill: #c58b32 !important; }
 
     /* Province popups: keep the complete card centred and within the viewport. */
+    .mapping-china-map .modal {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px !important;
+    }
+    .mapping-china-map .modal.show {
+        display: flex !important;
+    }
     .mapping-china-map .modal-dialog {
-        width: calc(100% - 32px);
+        width: min(680px, 100%);
         max-width: 680px !important;
-        margin: 16px auto;
+        margin: auto !important;
+        transform: none !important;
     }
     .mapping-china-map .modal-dialog > .basic-intro {
         width: 100%;
@@ -2517,21 +2527,31 @@
         overflow-y: auto;
     }
     .mapping-china-map .modal-dialog .image-wrapper {
-        max-height: 230px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: min(38vh, 300px);
+        min-height: 180px;
+        padding: 12px 18px;
         overflow: hidden;
+        background: #f5f5f1;
     }
     .mapping-china-map .modal-dialog .image-wrapper img {
+        display: block;
         width: 100%;
-        max-height: 230px;
-        object-fit: cover;
+        height: 100%;
+        max-height: 100%;
+        object-fit: contain !important;
+        object-position: center;
     }
     .mapping-china-map .modal-dialog .card-body {
         padding: 20px 24px !important;
     }
     @media (max-width: 575px) {
         .mapping-china-map .modal-dialog { width: calc(100% - 24px); margin: 12px auto; }
-        .mapping-china-map .modal-dialog .image-wrapper,
-        .mapping-china-map .modal-dialog .image-wrapper img { max-height: 170px; }
+        .mapping-china-map .modal { padding: 12px !important; }
+        .mapping-china-map .modal-dialog .image-wrapper { height: 30vh; min-height: 145px; }
+        .mapping-china-map .modal-dialog .image-wrapper img { max-height: 100%; }
         .mapping-china-map .modal-dialog .card-body { padding: 16px !important; }
     }
 </style>
