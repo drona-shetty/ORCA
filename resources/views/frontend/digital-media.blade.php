@@ -24,7 +24,7 @@
             <p class="dm-intro">Explore data-led research and visual storytelling on China and Asia through ORCA's interactive dashboards, mapping projects and infographics.</p>
         </div>
         <div class="dm-grid">
-            <a class="dm-card" href="{{ url('pages/india-china-trade-dashboard') }}">
+            <a id="dashboards" class="dm-card" href="{{ url('pages/india-china-trade-dashboard') }}">
                 <div><span class="dm-number">01 / DATA</span><h2>Dashboards</h2><p>Explore interactive datasets and research dashboards on China's economy, society and external engagement.</p>
                     <ul style="margin:18px 0 0;padding-left:18px;line-height:2;color:#555;">
                         <li><a href="{{ url('pages/india-china-trade-dashboard') }}">India–China Trade</a></li>
