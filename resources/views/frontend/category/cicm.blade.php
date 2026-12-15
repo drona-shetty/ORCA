@@ -22,9 +22,18 @@
         --cicm-muted: #777;
         color: var(--cicm-ink);
         background: #fff;
+        font-family: var(--primary-font, Lato, sans-serif);
         font-size: 15px;
     }
     .cicm-page * { box-sizing: border-box; }
+    .cicm-page h1,
+    .cicm-page h2,
+    .cicm-page h3,
+    .cicm-page h4,
+    .cicm-page h5,
+    .cicm-page h6 {
+        font-family: var(--secondary-font, "Proxima Nova", sans-serif);
+    }
     .cicm-page a { text-decoration: none; }
     .cicm-page .cicm-container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
     .cicm-kicker {
@@ -37,7 +46,7 @@
     .cicm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .65fr); gap: 70px; align-items: end; }
     .cicm-hero h1 {
         max-width: 850px; margin: 20px 0 18px; color: #111;
-        font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+        font-family: var(--secondary-font, "Proxima Nova", sans-serif);
         font-size: clamp(54px, 8vw, 100px); line-height: .88;
         letter-spacing: .025em; text-transform: uppercase;
     }
@@ -52,7 +61,7 @@
     .cicm-text-link i { color: var(--cicm-red); }
     .cicm-section { padding: 76px 0; }
     .cicm-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
-    .cicm-section-heading h2 { margin: 10px 0 0; font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+    .cicm-section-heading h2 { margin: 10px 0 0; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
     .cicm-section-heading p { max-width: 440px; margin: 0; color: var(--cicm-muted); line-height: 1.7; }
     .cicm-featured { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); min-height: 430px; background: #171717; color: #fff; }
     .cicm-featured-image { min-height: 430px; overflow: hidden; background: #292929; }
@@ -60,7 +69,7 @@
     .cicm-featured:hover .cicm-featured-image img { transform: scale(1.025); }
     .cicm-featured-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 58px); }
     .cicm-featured-content .cicm-kicker { color: #ff666a; }
-    .cicm-featured-content h3 { margin: 20px 0 14px; font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: clamp(34px, 4vw, 49px); line-height: 1.03; letter-spacing: .025em; }
+    .cicm-featured-content h3 { margin: 20px 0 14px; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(34px, 4vw, 49px); line-height: 1.03; letter-spacing: .025em; }
     .cicm-featured-content h3 a { color: #fff; }
     .cicm-featured-content h3 a:hover { color: #ff777b; }
     .cicm-featured-content > p { color: #c6c6c6; line-height: 1.8; }
@@ -92,15 +101,17 @@
     .cicm-pdf-section { background: #171717; color: #fff; }
     .cicm-pdf-section .cicm-section-heading h2 { color: #fff; }
     .cicm-pdf-section .cicm-section-heading p { color: #aaa; }
-    .cicm-pdf-list { border-top: 1px solid #444; }
-    .cicm-pdf-month { border-bottom: 1px solid #444; }
-    .cicm-pdf-month summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px 4px; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
+    .cicm-pdf-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cicm-pdf-month { min-width: 0; align-self: start; border: 1px solid #414141; background: #202020; transition: border-color .2s ease, background .2s ease; }
+    .cicm-pdf-month:hover,
+    .cicm-pdf-month[open] { border-color: #e31f24; background: #242424; }
+    .cicm-pdf-month summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 62px; padding: 15px 17px; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
     .cicm-pdf-month summary::-webkit-details-marker { display: none; }
-    .cicm-pdf-month summary:after { content: "+"; color: #ff666a; font-size: 23px; font-weight: 400; }
-    .cicm-pdf-month[open] summary:after { content: "−"; }
-    .cicm-pdf-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; padding: 0 0 20px; }
-    .cicm-pdf-days a { display: flex; justify-content: space-between; gap: 8px; padding: 12px; background: #242424; color: #ddd; font-size: 12px; }
-    .cicm-pdf-days a:hover { background: #303030; color: #fff; }
+    .cicm-pdf-month summary:after { content: "+"; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 25px; width: 25px; height: 25px; border: 1px solid #555; color: #ff666a; font-size: 18px; font-weight: 400; }
+    .cicm-pdf-month[open] summary:after { content: "−"; border-color: #e31f24; }
+    .cicm-pdf-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 0 10px 10px; }
+    .cicm-pdf-days a { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 10px 8px; background: #2b2b2b; color: #ddd; font-size: 11px; }
+    .cicm-pdf-days a:hover { background: #383838; color: #fff; }
     .cicm-pdf-days i { color: #ff666a; }
     .cicm-team-section { padding: 70px 0; border-top: 1px solid #eee; }
     .cicm-team-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
@@ -112,7 +123,7 @@
     .cicm-team-member span { display: block; margin-top: 5px; color: #888; font-size: 11px; }
     .cicm-newsletter { padding: 34px 0; background: var(--cicm-red); color: #fff; }
     .cicm-newsletter-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-    .cicm-newsletter h2 { margin: 0 0 5px; font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: 34px; letter-spacing: .04em; }
+    .cicm-newsletter h2 { margin: 0 0 5px; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: 34px; letter-spacing: .04em; }
     .cicm-newsletter p { margin: 0; color: rgba(255,255,255,.85); font-size: 13px; }
     .cicm-newsletter form { display: flex; width: min(440px, 100%); }
     .cicm-newsletter input { flex: 1; min-width: 0; height: 46px; padding: 0 13px; border: 0; border-radius: 0; font: inherit; }
@@ -122,7 +133,8 @@
         .cicm-hero-grid { grid-template-columns: 1fr; gap: 30px; }
         .cicm-hero-aside { max-width: 500px; }
         .cicm-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 30px; }
-        .cicm-pdf-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .cicm-pdf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cicm-pdf-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 767px) {
         .cicm-page .cicm-container { width: min(100% - 32px, 600px); }
@@ -142,6 +154,7 @@
         .cicm-article-arrow { display: none; }
         .cicm-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 15px; }
         .cicm-team-member img { width: 88px; height: 88px; }
+        .cicm-pdf-list { grid-template-columns: 1fr; gap: 9px; }
         .cicm-pdf-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cicm-newsletter-inner { display: block; }
         .cicm-newsletter form { margin-top: 18px; }
