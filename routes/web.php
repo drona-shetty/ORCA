@@ -498,11 +498,12 @@ Route::prefix('pages')->group(function () {
     Route::get('gcns2023/speaker/{id}', [App\Http\Controllers\GCNS23\SpeakerController::class, 'getSpeakerData']);
     Route::get('gcns2026/speaker/{id}', [App\Http\Controllers\GCNS26\SpeakerController::class, 'getSpeakerData']);
 
+    Route::get('mapping-china', [ProvinceController::class, 'mappingChina']);
+
     // Static view routes
     $staticViews = [
         'publication' => 'frontend.publications',
         'digital-media' => 'frontend.digital-media',
-        'mapping-china' => 'frontend.mapping-china',
         'onv' => 'onv',
         'share' => 'share',
         'submission' => 'submission',
