@@ -8,7 +8,7 @@ class CreateEventPageSpeakersTable extends Migration
 {
     public function up()
     {
-        Schema::create('event_page_speakers', function (Blueprint $table) {
+        if (!Schema::hasTable('event_page_speakers')) {\n            Schema::create('event_page_speakers', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('article_id');
             $table->string('name');
