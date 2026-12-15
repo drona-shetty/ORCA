@@ -338,6 +338,12 @@ if (Auth::check()) {
                                                                     </a>
                                                                 </li>
                                                                 <li class="nav-item">
+                                                                    <a href="{{ url('category/special-report') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Special Reports</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
                                                                     <a href="{{ url('category/backgrounders') }}"
                                                                         class="nav-link parent">
                                                                         <span class="text">Backgrounders</span>
