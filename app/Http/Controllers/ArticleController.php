@@ -380,9 +380,13 @@ class ArticleController extends Controller
         $eventSpeakers = collect();
         if ($categorySlug === 'events') {
             $eventSpeakers = $article->eventSpeakers()->with('meta')->get();
+
+            // Show both explicitly assigned event speakers and the article's authors.
+            // Keep event speakers first and avoid displaying the same person twice.
+            $speakers = $eventSpeakers->concat($authors)->unique('id')->values();
         }
 
-        return view($view, compact('article', 'tags', 'authors', 'category', 'eventSpeakers'));
+        return view($view, compact('article', 'tags', 'authors', 'category', 'eventSpeakers', 'speakers'));
     }
 
     public function search(Request $request)
