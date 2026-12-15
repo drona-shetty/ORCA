@@ -12,46 +12,15 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'role',
-    ];
-
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
+    protected $fillable = ['name', 'email', 'password', 'role'];
+    protected $hidden = ['password', 'remember_token'];
+    protected $casts = ['email_verified_at' => 'datetime'];
 
     public function setPasswordAttribute($password)
     {
         $this->attributes['password'] = bcrypt($password);
     }
 
-    /**
-     * @param string $role
-     * @return bool
-     */
     public function hasRole(string $role): bool
     {
         return $this->getAttribute('role') === $role;
@@ -67,7 +36,6 @@ class User extends Authenticatable implements MustVerifyEmail
         $this->two_factor_code = rand(100000, 999999);
         $this->two_factor_expires_at = Carbon::now()->addMinutes(10);
         $this->save();
-
         \Mail::to($this->email)->send(new \App\Mail\TwoFactorCodeMail($this));
     }
 
@@ -81,5 +49,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function articles()
     {
         return $this->belongsToMany(Article::class, 'article_user', 'user_id', 'article_id');
+    }
+
+    public function speakingEvents()
+    {
+        return $this->belongsToMany(Article::class, 'article_speakers', 'user_id', 'article_id')
+            ->withPivot('sequence_no');
     }
 }
