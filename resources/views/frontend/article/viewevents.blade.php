@@ -97,8 +97,8 @@
                     <div class="orca-speakers-grid">
                         @foreach($eventSpeakers as $speaker)
                             <article class="orca-speaker-card">
-                                @if($speaker->image)
-                                    <img class="orca-speaker-image" src="{{ asset('storage/' . $speaker->image) }}" alt="{{ $speaker->name }}" loading="lazy">
+                                @if($speaker->meta && $speaker->meta->avatar)
+                                    <img class="orca-speaker-image" src="{{ asset('images/author/' . $speaker->meta->avatar) }}" alt="{{ $speaker->name }}" loading="lazy">
                                 @else
                                     <div class="orca-speaker-placeholder" aria-hidden="true">
                                         <i class="fa-regular fa-user"></i>
@@ -106,15 +106,10 @@
                                 @endif
                                 <div class="orca-speaker-details">
                                     <h3 class="orca-speaker-name">{{ $speaker->name }}</h3>
-                                    @if($speaker->designation)
-                                        <p class="orca-speaker-designation">{{ $speaker->designation }}</p>
+                                    @if($speaker->meta && $speaker->meta->about)
+                                        <p class="orca-speaker-bio">{{ $speaker->meta->about }}</p>
                                     @endif
-                                    @if($speaker->organisation)
-                                        <p class="orca-speaker-organisation">{{ $speaker->organisation }}</p>
-                                    @endif
-                                    @if($speaker->biography)
-                                        <p class="orca-speaker-bio">{{ $speaker->biography }}</p>
-                                    @endif
+                                    <a href="{{ url('author/' . ($speaker->meta->slug ?? '')) }}" class="small" style="color:#e31f24;font-weight:700;">Author profile</a>
                                 </div>
                             </article>
                         @endforeach
