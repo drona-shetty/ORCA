@@ -612,44 +612,6 @@ if (Auth::check()) {
                                 <span class="text">GCNS</span>
                             </a>
                         </li>
-                        <li class="nav-item dropdown has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/digital-media') }}" data-bs-toggle="dropdown">
-                                <span class="text">Digital Media</span><x-webp-image class="image-icon dropdown-icon"
-                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Open Digital Media menu"
-                                    data-shock-icon="32" />
-                            </a>
-                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
-                                <div class="container">
-                                    <div class="section-inner-expanded">
-                                        <div class="row g-3">
-                                            <div class="col-12 col-md-4">
-                                                <div class="megamenu-item">
-                                                    <h6 class="title"><a href="{{ url('pages/digital-media#dashboards') }}" style="color:inherit;">Dashboards</a></h6>
-                                                    <ul class="nav-list list-unstyled">
-                                                        <li class="nav-item"><a href="{{ url('pages/india-china-trade-dashboard') }}" class="nav-link parent"><span class="text">India–China Trade</span></a></li>
-                                                        <li class="nav-item"><a href="{{ url('pages/china-census-dashboard') }}" class="nav-link parent"><span class="text">China Census</span></a></li>
-                                                        <li class="nav-item"><a href="{{ url('pages/china-provinces-dashboard') }}" class="nav-link parent"><span class="text">China's Provinces</span></a></li>
-                                                        <li class="nav-item"><a href="{{ url('pages/china-public-diplomacy-dashboard') }}" class="nav-link parent"><span class="text">China Public Diplomacy</span></a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 col-md-4">
-                                                <div class="megamenu-item">
-                                                    <h6 class="title"><a href="{{ url('pages/mapping-china') }}" style="color:inherit;">Mapping China</a></h6>
-                                                    <p class="graycolor">Explore China's provinces and geographic patterns through interactive maps and visual research.</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 col-md-4">
-                                                <div class="megamenu-item">
-                                                    <h6 class="title"><a href="{{ url('pages/infographics') }}" style="color:inherit;">Infographics</a></h6>
-                                                    <p class="graycolor">Browse visual explainers and research graphics from ORCA.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
                         <li class="nav-item has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/events') }}">
                                 <span class="text">Events</span>
