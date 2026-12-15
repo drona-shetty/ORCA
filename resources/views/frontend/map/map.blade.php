@@ -2477,142 +2477,87 @@
 </svg>
 </div>
 
-
-{{-- Province information appears below the map when a region is selected. --}}
 <style>
     .china-map-wrapper {
         width: 100%;
         max-width: 100%;
         overflow: hidden;
     }
-
     .china-map-wrapper > svg {
         display: block;
         width: 100% !important;
         height: auto !important;
         max-width: 100%;
     }
-
-    .china-map-wrapper .province-link {
-        cursor: pointer;
-        outline: none;
-    }
-
-    .china-map-wrapper .province-link g {
-        transition: opacity .18s ease, filter .18s ease;
-    }
-
-    .china-map-wrapper .province-link:hover g,
-    .china-map-wrapper .province-link:focus g {
-        filter: brightness(.88);
-    }
-
-    .china-map-wrapper .province-link.is-selected g {
-        filter: brightness(.78) saturate(1.35);
-    }
-
-    .china-map-details {
-        margin-top: 24px;
-        padding: 24px 28px;
-        background: #f7f7ea;
-        border-left: 4px solid #a51f2b;
-        border-radius: 3px;
-    }
-
-    .china-map-details .details-eyebrow {
-        display: block;
-        margin-bottom: 7px;
-        color: #a51f2b;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.3px;
-        text-transform: uppercase;
-    }
-
-    .china-map-details h3 {
-        margin: 0 0 8px;
-        color: #222;
-        font-size: 25px;
-        font-weight: 700;
-    }
-
-    .china-map-details p {
-        margin: 0;
-        color: #555;
-        line-height: 1.7;
-    }
-
-    @media (max-width: 767px) {
-        .china-map-details {
-            margin-top: 16px;
-            padding: 18px;
-        }
-        .china-map-details h3 { font-size: 21px; }
-    }
-    .china-map-wrapper > svg .province-link path {
+    .china-map-wrapper .province-link { cursor: pointer; outline: none; }
+    .china-map-wrapper .province-link path {
         fill: #85b66f !important;
         fill-opacity: 1 !important;
-        stroke: #ffffff;
+        stroke: #fff;
         stroke-width: 4;
         cursor: pointer;
         pointer-events: all;
     }
+    .china-map-wrapper .province-link:hover path { fill: #d69e42 !important; }
+    .china-map-wrapper .province-link.active path { fill: #c58b32 !important; }
 
-    .china-map-wrapper > svg .province-link:hover path {
-        fill: #d69e42 !important;
+    /* Province popups: keep the complete card centred and within the viewport. */
+    .mapping-china-map .modal-dialog {
+        width: calc(100% - 32px);
+        max-width: 680px !important;
+        margin: 16px auto;
     }
-
-    .china-map-wrapper > svg .province-link.active path {
-        fill: #c58b32 !important;
+    .mapping-china-map .modal-dialog > .basic-intro {
+        width: 100%;
+        max-width: 100% !important;
+        margin: 0;
+    }
+    .mapping-china-map .modal-dialog .card {
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+    }
+    .mapping-china-map .modal-dialog .image-wrapper {
+        max-height: 230px;
+        overflow: hidden;
+    }
+    .mapping-china-map .modal-dialog .image-wrapper img {
+        width: 100%;
+        max-height: 230px;
+        object-fit: cover;
+    }
+    .mapping-china-map .modal-dialog .card-body {
+        padding: 20px 24px !important;
+    }
+    @media (max-width: 575px) {
+        .mapping-china-map .modal-dialog { width: calc(100% - 24px); margin: 12px auto; }
+        .mapping-china-map .modal-dialog .image-wrapper,
+        .mapping-china-map .modal-dialog .image-wrapper img { max-height: 170px; }
+        .mapping-china-map .modal-dialog .card-body { padding: 16px !important; }
     }
 </style>
 
-<div class="china-map-details" id="china-map-details" aria-live="polite">
-    <span class="details-eyebrow">China · Administrative Region</span>
-    <h3 id="china-map-region-name">Select a province or region</h3>
-    <p id="china-map-region-type">Click any region on the map to view its name and administrative category here.</p>
-</div>
-
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const map = document.querySelector('.china-map-wrapper');
+        const map = document.querySelector('.mapping-china-map .china-map-wrapper');
         if (!map) return;
 
-        const regionLinks = map.querySelectorAll('a.province-link');
-        const regionName = document.getElementById('china-map-region-name');
-        const regionType = document.getElementById('china-map-region-type');
-
-        const administrativeTypes = {
-            zoomer: 'Province',
-            zoomermunicipal: 'Municipality',
-            zoomerautonomus: 'Autonomous Region'
-        };
-
-        regionLinks.forEach(function (link) {
+        map.querySelectorAll('a.province-link').forEach(function (link) {
             link.addEventListener('click', function (event) {
                 event.preventDefault();
+                const province = link.getAttribute('data-province');
+                const modal = province ? document.getElementById('modal-' + province) : null;
+                if (!modal) return;
 
-                regionLinks.forEach(function (item) {
-                    item.classList.remove('is-selected');
-                    item.removeAttribute('aria-current');
+                map.querySelectorAll('a.province-link').forEach(function (item) {
+                    item.classList.remove('active');
                 });
+                link.classList.add('active');
 
-                link.classList.add('is-selected');
-                link.setAttribute('aria-current', 'true');
-
-                const title = link.getAttribute('title') || 'Selected region';
-                const regionGroup = link.querySelector('g');
-                let type = 'Administrative Region';
-
-                if (regionGroup) {
-                    const regionClass = Array.from(regionGroup.classList).find(function (className) {
-                        return Object.prototype.hasOwnProperty.call(administrativeTypes, className);
-                    });
-                    if (regionClass) type = administrativeTypes[regionClass];
+                if (window.bootstrap && window.bootstrap.Modal) {
+                    window.bootstrap.Modal.getOrCreateInstance(modal).show();
+                } else if (window.jQuery && typeof window.jQuery(modal).modal === 'function') {
+                    window.jQuery(modal).modal('show');
                 }
-
-                regionName.textContent = title;
-                regionType.textContent = type + ' · Selected on the map.';
             });
         });
     });
