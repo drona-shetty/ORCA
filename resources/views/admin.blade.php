@@ -102,6 +102,7 @@
                 </a>
             </li><!-- End Dashboard Nav -->
 
+            <li class="nav-heading">EDITORIAL</li>
             <li class="nav-item">
                 @if (str_contains(url()->current(), '/yn-admin/articles'))
                     <a class="nav-link" data-bs-target="#articles-nav" data-bs-toggle="collapse" href="#"
@@ -162,6 +163,7 @@
                 </ul>
             </li><!-- End User Nav -->
 
+            <li class="nav-heading">SITE MANAGEMENT</li>
             <li class="nav-item">
                 @if (str_contains(url()->current(), '/yn-admin/consultancy'))
                     <a class="nav-link" href="{{ url('yn-admin/consultancy') }}">
@@ -250,6 +252,7 @@
                 </a>
             </li><!-- End GraphsPage Nav -->
 
+            <li class="nav-heading">CONFERENCES & EVENTS</li>
             <li class="nav-item">
                 @if (str_contains(url()->current(), '/yn-admin/gcns26/'))
                     <a class="nav-link" data-bs-target="#gcns26-nav" data-bs-toggle="collapse" href="#"
@@ -490,6 +493,7 @@
                 </ul>
             </li><!-- End GCNS 23 Nav -->
 
+            <li class="nav-heading">ORCA RESOURCES</li>
             <li class="nav-item">
                 @if (str_contains(url()->current(), '/yn-admin/event-page-speakers'))
                     <a class="nav-link" href="{{ url('yn-admin/event-page-speakers') }}">
