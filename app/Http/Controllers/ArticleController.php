@@ -115,7 +115,7 @@ class ArticleController extends Controller
         return redirect('yn-admin/articles')->with('success', 'Article created successfully.');
     }
     
-    public function show($id)
+    public function show($slug, $id)
     {
         // ==========================================
         // 1. FETCH ARTICLE
