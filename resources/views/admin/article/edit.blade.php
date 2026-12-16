@@ -35,20 +35,22 @@
                         @csrf
                         @method('PUT')
                         <div class="col-12 col-md-6">
-                            <label for="#title" class="form-label">Title</label>
+                            <label for="title" class="form-label">Title</label>
                             <input type="text" class="form-control" id="title" name="title"
                                 value="{{ $article->title }}">
                         </div>
                         <div class="col-12 col-md-6">
-                            <label for="#subtitle" class="form-label">Subtitle</label>
+                            <label for="subtitle" class="form-label">Subtitle</label>
                             <input type="text" class="form-control" id="subtitle" name="subtitle"
                                 value="{{ $article->subtitle }}">
                         </div>
                         <div class="col-12 col-md-6 th_input">
-                            <label for="#formFile" class="form-label">Thumbnail Image</label>
-                            <input class="form-control" type="file" id="formFile" name="title_image" accept="image/*"
-                                value="{{ $article->title_image }}">
-                            <img class="w-100" src="{{ url('images/article/' . $article->title_image) }}" alt="">
+                            <label for="formFile" class="form-label">Thumbnail Image</label>
+                            <input class="form-control" type="file" id="formFile" name="title_image" accept="image/jpeg,image/png,image/gif,image/webp">
+                            <small class="form-text text-muted">Choose a new image only if you want to replace the current thumbnail. Maximum 5 MB.</small>
+                            @if ($article->title_image)
+                                <img class="w-100 mt-2 rounded" src="{{ asset('images/article/' . $article->title_image) }}" alt="Current article thumbnail" style="max-height:220px;object-fit:contain;background:#f4f5f7;">
+                            @endif
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="#caption" class="form-label">Image Caption</label>
@@ -68,12 +70,12 @@
                         <div class="col-12 col-md-6 th_input_half">
                             <label for="#formFile1" class="form-label">Half Image</label>
                             <input accept="image/*" class="form-control" type="file" id="formFile1" name="half_image">
-                            <img class="w-100" src="{{ url('images/article/' . $article->half_image) }}" alt="">
+                            @if ($article->half_image)<img class="w-100 mt-2 rounded" src="{{ asset('images/article/' . $article->half_image) }}" alt="Current half image" style="max-height:180px;object-fit:contain;">@endif
                         </div>
                         <div class="col-12 col-md-6 th_input_content">
                             <label for="#formFile2" class="form-label">Content Image</label>
                             <input accept="image/*" class="form-control" type="file" id="formFile2" name="content_image">
-                            <img class="w-100" src="{{ url('images/article/' . $article->content_image) }}" alt="">
+                            @if ($article->content_image)<img class="w-100 mt-2 rounded" src="{{ asset('images/article/' . $article->content_image) }}" alt="Current content image" style="max-height:180px;object-fit:contain;">@endif
                         </div>
                         <div class="col-12">
                             <label for="#author_multiSelect" class="form-label">Author(s)</label>
@@ -153,7 +155,7 @@
                         </div>
                         <input type="hidden" name="wordcount" value="0">
                         <div class="text-center">
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i> Save changes</button>
                             <button type="reset" class="btn btn-secondary">Reset</button>
                         </div>
                     </form>
