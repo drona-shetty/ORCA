@@ -8,7 +8,7 @@
 @php
     $cicmArticles = collect($articles ?? []);
     $featured = $cicmArticles->first();
-    $archiveArticles = $cicmArticles->skip(1)->values();
+    $archiveArticles = $cicmArticles->values();
     $editorialTeam = $users ?? collect();
     $years = $archiveArticles->map(function ($article) {
         return \Carbon\Carbon::parse($article->created_at)->format('Y');
@@ -60,7 +60,7 @@
     .cicm-text-link { display: inline-flex; align-items: center; gap: 9px; color: #111; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .cicm-text-link:hover { color: var(--cicm-red); }
     .cicm-text-link i { color: var(--cicm-red); }
-    .cicm-section { padding: 76px 0; }
+    .cicm-section { padding: 35px 0; }
     .cicm-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
     .cicm-section-heading h2 { margin: 10px 0 0; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(36px, 5vw, 35px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
     .cicm-section-heading p { max-width: 440px; margin: 0; color: var(--cicm-muted); line-height: 1.7; }

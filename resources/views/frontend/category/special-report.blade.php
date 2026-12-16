@@ -5,8 +5,6 @@
 
 @section('content')
 <style>
-    .shock-header .navbar .navbar-nav .nav-link { color: #171717 !important; }
-
     .orca-special-page { background: #f7f7f4; color: #171717; }
     .orca-special-hero {
         position: relative;
@@ -71,14 +69,11 @@
     }
     .orca-special-hero-bottom strong { color: #fff; font-weight: 700; }
 
-    .orca-special-section { padding: 72px 0 78px; }
+    .orca-special-section { padding: 35px 0 }
     .orca-special-section + .orca-special-section { border-top: 1px solid #deded9; }
     .orca-special-section-head {
-        display: grid;
-        grid-template-columns: 90px minmax(0, 1fr) auto;
-        gap: 24px;
         align-items: start;
-        margin-bottom: 32px;
+        margin-bottom: 12px;
     }
     .orca-special-section-number {
         color: #e31f24;
@@ -218,7 +213,6 @@
     .orca-special-load-more .button { border-radius: 0 !important; }
 
     @media (max-width: 991px) {
-        .orca-special-section-head { grid-template-columns: 58px minmax(0,1fr); }
         .orca-special-count { grid-column: 2; justify-self: start; margin-top: -12px; }
         .orca-special-card { grid-template-columns: 36% minmax(0,1fr); }
         .orca-special-card-body { padding: 20px; }
@@ -227,8 +221,8 @@
     @media (max-width: 767px) {
         .orca-special-hero { padding: 68px 0 55px; }
         .orca-special-hero-copy { font-size: 15px; }
-        .orca-special-section { padding: 48px 0 54px; }
-        .orca-special-section-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+        .orca-special-section { padding: 24px 0; }
+        .orca-special-section-head { margin-bottom: 8px; }
         .orca-special-section-number { padding: 0; }
         .orca-special-count { grid-column: 1; margin-top: 0; }
         .orca-special-grid { row-gap: 18px; }
@@ -242,16 +236,11 @@
 <main class="orca-special-page">
     <section class="orca-special-hero">
         <div class="container">
-            <div class="orca-special-kicker">Research &amp; Publications</div>
+            <div class="orca-special-kicker"></div>
             <h1>Special Reports<br>&amp; Issues</h1>
             <p class="orca-special-hero-copy">
-                {{ $category->title ?: "Explore ORCA's in-depth research, policy analysis and thematic publications on China and Asia." }}
+                Explore ORCA's in-depth research, policy analysis and thematic publications on China and Asia.
             </p>
-            <div class="orca-special-hero-bottom">
-                <span><strong>{{ $specialReports->count() }}</strong> Special Reports</span>
-                <span><strong>{{ $specialIssues->count() }}</strong> Special Issues</span>
-                <span>Organisation for Research on China and Asia</span>
-            </div>
         </div>
     </section>
 
@@ -259,12 +248,9 @@
     <section class="orca-special-section">
         <div class="container">
             <div class="orca-special-section-head">
-                <div class="orca-special-section-number">01 /</div>
                 <div>
                     <h2 class="orca-special-section-title">Special Reports</h2>
-                    <p class="orca-special-section-description">In-depth research, original analysis and policy perspectives from ORCA.</p>
                 </div>
-                <div class="orca-special-count">{{ $specialReports->count() }} publications</div>
             </div>
 
             @if ($specialReports->isNotEmpty())
@@ -330,12 +316,9 @@
     <section class="orca-special-section">
         <div class="container">
             <div class="orca-special-section-head">
-                <div class="orca-special-section-number">02 /</div>
                 <div>
                     <h2 class="orca-special-section-title">Special Issues</h2>
-                    <p class="orca-special-section-description">Thematic editions and curated collections bringing together research on key issues.</p>
                 </div>
-                <div class="orca-special-count">{{ $specialIssues->count() }} editions</div>
             </div>
 
             @if ($specialIssues->isNotEmpty())

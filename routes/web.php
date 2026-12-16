@@ -567,7 +567,7 @@ Route::prefix('pages')->group(function () {
     // Static view routes
     $staticViews = [
         'publication' => 'frontend.publications',
-        'digital-media' => 'frontend.digital-media',
+        'dashboards' => 'frontend.dashboard',
         'onv' => 'onv',
         'share' => 'share',
         'submission' => 'submission',
