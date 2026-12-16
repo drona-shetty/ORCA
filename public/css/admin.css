@@ -1475,3 +1475,6 @@ textarea.form-control { min-height: 100px; }
 
 #sidebar .sidebar-nav .nav-heading { margin:19px 10px 7px; padding:0; color:#a1aab6; font-size:9px; font-weight:800; letter-spacing:1.2px; }
 #sidebar .sidebar-nav .nav-heading:first-child { margin-top:5px; }
+
+.orca-global-flash { position:fixed; top:86px; right:22px; z-index:10020; width:min(420px,calc(100vw - 30px)); padding:13px 42px 13px 15px; box-shadow:0 12px 30px rgba(25,40,60,.14); font-size:12px; }
+@media(max-width:767px) { .orca-global-flash { top:78px; right:12px; } }
