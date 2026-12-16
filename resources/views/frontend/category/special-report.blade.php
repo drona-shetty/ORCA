@@ -103,34 +103,31 @@
         text-transform: uppercase;
         white-space: nowrap;
     }
-    .orca-special-grid { row-gap: 26px; }
+    .orca-special-grid { row-gap: 30px; }
     .orca-special-item { display: flex; }
     .orca-special-card {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(150px, 40%) minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
         width: 100%;
-        min-height: 220px;
+        height: 100%;
         background: #fff;
         border: 1px solid #e6e6e1;
-        box-shadow: 0 8px 24px rgba(0,0,0,.035);
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
         overflow: hidden;
+        transition: transform .25s ease, box-shadow .25s ease;
     }
     .orca-special-card:hover {
-        transform: translateY(-4px);
-        border-color: #d2d2cc;
+        transform: translateY(-5px);
         box-shadow: 0 14px 32px rgba(0,0,0,.09);
     }
     .orca-special-image {
         position: relative;
-        min-height: 100%;
+        display: block;
+        width: 100%;
+        height: 240px;
         overflow: hidden;
         background: #e8e8e4;
     }
     .orca-special-image img {
-        position: absolute;
-        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -141,7 +138,8 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 25px 25px 22px;
+        flex: 1;
+        padding: 25px;
         min-width: 0;
     }
     .orca-special-meta {
@@ -154,51 +152,39 @@
     }
     .orca-special-card-title {
         color: #171717;
-        font-size: 20px;
-        line-height: 1.35;
+        font-size: 21px;
+        line-height: 1.4;
         font-weight: 700;
-        margin: 0 0 11px;
+        margin: 0 0 13px;
+    }
+    .orca-special-card-title a {
+        color: inherit;
+        text-decoration: none;
         transition: color .2s ease;
     }
-    .orca-special-card:hover .orca-special-card-title { color: #c91d22; }
+    .orca-special-card-title a:hover { color: #e31f24; }
     .orca-special-card-description {
         color: #707070;
         font-size: 13px;
         line-height: 1.7;
-        margin: 0 0 20px;
+        margin: 0 0 22px;
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
     .orca-special-card-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
         width: 100%;
         margin-top: auto;
-        padding-top: 13px;
+        padding-top: 15px;
         border-top: 1px solid #ededeb;
     }
     .orca-special-author {
         color: #777;
         font-size: 11px;
-        line-height: 1.5;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        line-height: 1.6;
     }
     .orca-special-author i { color: #e31f24; margin-right: 5px; }
-    .orca-special-read {
-        color: #171717;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .1em;
-        white-space: nowrap;
-    }
-    .orca-special-read i { color: #e31f24; margin-left: 7px; transition: transform .2s ease; }
-    .orca-special-card:hover .orca-special-read i { transform: translateX(4px); }
     .orca-special-empty {
         padding: 28px 0;
         color: #777;
@@ -210,9 +196,8 @@
     .orca-special-load-more .button { border-radius: 0 !important; }
     @media (max-width: 991px) {
         .orca-special-count { grid-column: 2; justify-self: start; margin-top: -12px; }
-        .orca-special-card { grid-template-columns: 36% minmax(0,1fr); }
         .orca-special-card-body { padding: 20px; }
-        .orca-special-card-title { font-size: 18px; }
+        .orca-special-card-title { font-size: 19px; }
     }
     @media (max-width: 767px) {
         .orca-special-hero { padding: 68px 0 55px; }
@@ -222,8 +207,7 @@
         .orca-special-section-number { padding: 0; }
         .orca-special-count { grid-column: 1; margin-top: 0; }
         .orca-special-grid { row-gap: 18px; }
-        .orca-special-card { grid-template-columns: 1fr; }
-        .orca-special-image { min-height: 210px; }
+        .orca-special-image { height: 220px; }
         .orca-special-card-body { padding: 21px; }
         .orca-special-card-title { font-size: 19px; }
     }
@@ -369,14 +353,20 @@
                         @endphp
                         <div class="col-12 col-xl-6 load-more-item-1 orca-special-item">
                             <article class="orca-special-card">
-                                <div class="orca-special-image">
+                                <a href="{{ url('specialreport/' . $article->slug) }}"
+                                   class="orca-special-image"
+                                   aria-label="Read {{ $article->title }}">
                                     <x-webp-image
                                         src="{{ asset('images/article/' . $article->title_image) }}"
                                         alt="{{ $article->title }}"
                                         class="image" />
-                                </div>
+                                </a>
                                 <div class="orca-special-card-body">
-                                    <h3 class="orca-special-card-title">{{ $article->title }}</h3>
+                                    <h3 class="orca-special-card-title">
+                                        <a href="{{ url('specialreport/' . $article->slug) }}">
+                                            {{ $article->title }}
+                                        </a>
+                                    </h3>
                                     @if ($article->subtitle)
                                         <p class="orca-special-card-description">{{ $article->subtitle }}</p>
                                     @endif
@@ -405,10 +395,8 @@
                                                 ORCA Research Team
                                             @endif
                                         </span>
-                                        <span class="orca-special-read">READ REPORT <i class="fa-solid fa-arrow-right"></i></span>
                                     </div>
                                 </div>
-                                <a href="{{ url('specialreport/' . $article->slug) }}" class="full-link" aria-label="Read {{ $article->title }}"></a>
                             </article>
                         </div>
                     @endforeach
@@ -504,14 +492,20 @@
                         @endphp
                         <div class="col-12 col-xl-6 load-more-item-2 orca-special-item">
                             <article class="orca-special-card">
-                                <div class="orca-special-image">
+                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                   class="orca-special-image"
+                                   aria-label="Read {{ $article->title }}">
                                     <x-webp-image
                                         src="{{ asset('images/article/' . $article->title_image) }}"
                                         alt="{{ $article->title }}"
                                         class="image" />
-                                </div>
+                                </a>
                                 <div class="orca-special-card-body">
-                                    <h3 class="orca-special-card-title">{{ $article->title }}</h3>
+                                    <h3 class="orca-special-card-title">
+                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                            {{ $article->title }}
+                                        </a>
+                                    </h3>
                                     @if ($article->subtitle)
                                         <p class="orca-special-card-description">{{ $article->subtitle }}</p>
                                     @endif
@@ -540,10 +534,8 @@
                                                 ORCA Research Team
                                             @endif
                                         </span>
-                                        <span class="orca-special-read">EXPLORE ISSUE <i class="fa-solid fa-arrow-right"></i></span>
                                     </div>
                                 </div>
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}" class="full-link" aria-label="Explore {{ $article->title }}"></a>
                             </article>
                         </div>
                     @endforeach
