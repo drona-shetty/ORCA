@@ -503,7 +503,8 @@
      * Article wordcount
      */
     $('form#article').on('submit', function(){
-        $('input[name="wordcount"]').val(parseInt($('#content-word-count').text()));
+        var wordCount = parseInt($('#content-word-count').text(), 10);
+        $('input[name="wordcount"]').val(Number.isFinite(wordCount) && wordCount >= 0 ? wordCount : 0);
     })
 
     $('#article_delete_modal').on('show.bs.modal', function(e) {
