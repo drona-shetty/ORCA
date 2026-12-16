@@ -54,7 +54,7 @@
     <section class="mapping-china-hero">
         <div class="container">
             <div class="mapping-china-kicker">ORCA · Digital Research</div>
-            <h1>Latest Maps</h1>
+            <h1>Mapping China</h1>
             <p>Explore China’s provincial landscape through an interactive map. Select a province, municipality or autonomous region to discover its profile and key facts.</p>
         </div>
     </section>
