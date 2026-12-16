@@ -5,6 +5,105 @@
     <!-- Start #main -->
     <?php $articles = App\Models\Article::select('id', 'title', 'views')->where('status', 'approved')->get(); ?>
     <main id="main" class="main">
+        <section class="orca-dashboard">
+            <div class="orca-dashboard-heading">
+                <div>
+                    <span class="orca-eyebrow">ORCA CONTENT MANAGEMENT</span>
+                    <h1>Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 17 ? 'afternoon' : 'evening') }}, {{ $user->name }}</h1>
+                    <p>Your editorial workspace at a glance. Manage content, contributors and the ORCA website from here.</p>
+                </div>
+                <div class="orca-dashboard-date"><i class="bi bi-calendar3"></i> {{ now()->format('l, d F Y') }}</div>
+            </div>
+
+            <div class="orca-dashboard-actions">
+                <a href="{{ url('yn-admin/articles/create') }}" class="orca-primary-action"><i class="bi bi-plus-lg"></i> Create article</a>
+                <a href="{{ url('yn-admin/articles') }}" class="orca-secondary-action"><i class="bi bi-journal-text"></i> Manage articles</a>
+                <a href="{{ url('yn-admin/users/create') }}" class="orca-secondary-action"><i class="bi bi-person-plus"></i> Add author</a>
+            </div>
+
+            <div class="orca-stat-grid">
+                <a href="{{ url('yn-admin/articles') }}" class="orca-stat-card">
+                    <span class="orca-stat-icon orca-icon-red"><i class="bi bi-journal-richtext"></i></span>
+                    <span class="orca-stat-label">Total articles</span>
+                    <strong>{{ number_format($totalArticles) }}</strong>
+                    <small>{{ number_format($approvedArticles) }} published</small>
+                </a>
+                <a href="{{ url('yn-admin/articles') }}" class="orca-stat-card">
+                    <span class="orca-stat-icon orca-icon-amber"><i class="bi bi-hourglass-split"></i></span>
+                    <span class="orca-stat-label">Awaiting review</span>
+                    <strong>{{ number_format($pendingArticles) }}</strong>
+                    <small>Articles in processing</small>
+                </a>
+                <a href="{{ url('yn-admin/users') }}" class="orca-stat-card">
+                    <span class="orca-stat-icon orca-icon-blue"><i class="bi bi-people"></i></span>
+                    <span class="orca-stat-label">Authors</span>
+                    <strong>{{ number_format($totalAuthors) }}</strong>
+                    <small>{{ number_format($totalUsers) }} total accounts</small>
+                </a>
+                <div class="orca-stat-card">
+                    <span class="orca-stat-icon orca-icon-green"><i class="bi bi-eye"></i></span>
+                    <span class="orca-stat-label">Article views</span>
+                    <strong>{{ number_format($totalViews) }}</strong>
+                    <small>Across published articles</small>
+                </div>
+            </div>
+
+            <div class="orca-dashboard-grid">
+                <section class="orca-panel orca-recent-panel">
+                    <div class="orca-panel-heading">
+                        <div><span class="orca-eyebrow">EDITORIAL</span><h2>Recently added articles</h2></div>
+                        <a href="{{ url('yn-admin/articles') }}">View all <i class="bi bi-arrow-up-right"></i></a>
+                    </div>
+                    <div class="orca-recent-list">
+                        @forelse ($recentArticles as $article)
+                            <div class="orca-recent-item">
+                                <div class="orca-recent-thumb">
+                                    @if ($article->title_image)
+                                        <img src="{{ asset('images/article/' . $article->title_image) }}" alt="">
+                                    @else
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    @endif
+                                </div>
+                                <div class="orca-recent-copy">
+                                    <a href="{{ url('yn-admin/articles/' . $article->id . '/edit') }}">{{ $article->title }}</a>
+                                    <small>{{ optional($article->articleCategory)->name ?? 'Uncategorised' }} · {{ optional($article->created_at)->format('d M Y') }}</small>
+                                </div>
+                                <span class="orca-status orca-status-{{ $article->status === 'approved' ? 'published' : ($article->status === 'processing' ? 'pending' : 'other') }}">{{ ucfirst($article->status) }}</span>
+                            </div>
+                        @empty
+                            <div class="orca-empty-state"><i class="bi bi-inbox"></i><span>No articles have been added yet.</span></div>
+                        @endforelse
+                    </div>
+                </section>
+
+                <section class="orca-panel orca-quick-panel">
+                    <div class="orca-panel-heading"><div><span class="orca-eyebrow">WORKSPACE</span><h2>Quick access</h2></div></div>
+                    <div class="orca-quick-links">
+                        <a href="{{ url('yn-admin/articles') }}"><i class="bi bi-journal-text"></i><span><strong>Articles</strong><small>Create, edit and review content</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/users') }}"><i class="bi bi-person-lines-fill"></i><span><strong>Authors</strong><small>Manage contributors and profiles</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/category') }}"><i class="bi bi-collection"></i><span><strong>Categories</strong><small>{{ number_format($totalCategories) }} categories</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/tags') }}"><i class="bi bi-tags"></i><span><strong>Tags</strong><small>{{ number_format($totalTags) }} tags</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/subscribers') }}"><i class="bi bi-envelope-paper"></i><span><strong>Subscribers</strong><small>{{ number_format($totalSubscribers) }} newsletter subscribers</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/fileUpload') }}"><i class="bi bi-folder2-open"></i><span><strong>File library</strong><small>Manage uploaded documents and media</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/graphsPage') }}"><i class="bi bi-diagram-3"></i><span><strong>Team page</strong><small>Manage ORCA team information</small></span><i class="bi bi-chevron-right"></i></a>
+                        <a href="{{ url('yn-admin/consultancy') }}"><i class="bi bi-briefcase"></i><span><strong>Consultancy</strong><small>Manage projects and enquiries</small></span><i class="bi bi-chevron-right"></i></a>
+                    </div>
+                </section>
+            </div>
+
+            <section class="orca-panel orca-management-panel">
+                <div class="orca-panel-heading">
+                    <div><span class="orca-eyebrow">SITE MANAGEMENT</span><h2>More tools</h2></div>
+                    <span class="orca-panel-note">Existing admin modules</span>
+                </div>
+                <div class="orca-tool-grid">
+                    <a href="{{ url('yn-admin/province') }}"><i class="bi bi-map"></i><span><strong>Province data</strong><small>China province metadata</small></span></a>
+                    <a href="{{ url('yn-admin/orcafiles') }}"><i class="bi bi-file-earmark-pdf"></i><span><strong>ORCA files</strong><small>Documents and resources</small></span></a>
+                    <a href="{{ url('yn-admin/event-page-speakers') }}"><i class="bi bi-mic"></i><span><strong>Event speakers</strong><small>Manage event page speakers</small></span></a>
+                    <a href="{{ url('yn-admin/gcns26/schedule') }}"><i class="bi bi-calendar-event"></i><span><strong>GCNS 2026</strong><small>Schedule and event content</small></span></a>
+                </div>
+            </section>
+        </section>
         <section class="section profile">
             <div class="row">
                 <div class="col-xl-4">
