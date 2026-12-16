@@ -53,6 +53,14 @@
                     @endif
                     <a href="{{ url('yn-admin/articles') }}/{{ $article->id }}/edit"
                         class="btn btn-primary rounded-pill btn-sm">Edit</a>
+                    @if ($article->status !== 'approved')
+                        <form method="POST" action="{{ url('yn-admin/approved') }}" class="d-inline">
+                            @csrf
+                            @method('PUT')
+                            <input type="hidden" name="id" value="{{ $article->id }}">
+                            <button type="submit" class="btn btn-success rounded-pill btn-sm">Approve</button>
+                        </form>
+                    @endif
                     <button data-bs-toggle="modal" data-url="{{ url('yn-admin/articles/' . $article['id']) }}"
                         data-bs-target="#article_delete_modal"
                         class="btn btn-danger rounded-pill btn-sm">Delete</button>
