@@ -45,7 +45,7 @@
                 </td>
                 <td>
                     @if ($article->status == 'approved')
-                        <a href="{{ url('/article') }}/{{ $article->id }}/{{ $article->slug }}"
+                        <a href="{{ $article->frontend_url }}"
                             class="btn btn-primary rounded-pill btn-sm" target="_blank">View</a>
                     @else
                         <a href="{{ url('/article') }}/{{ $article->id }}/{{ $article->slug }}"
