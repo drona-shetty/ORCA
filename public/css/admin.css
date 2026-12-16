@@ -1472,3 +1472,6 @@ textarea.form-control { min-height: 100px; }
 .orca-top-item a:hover { color:#e31f24; }
 .orca-top-item strong { color:#273244; font-size:10px; white-space:nowrap; }
 @media(max-width:767px) { .orca-analytics-grid { grid-template-columns:1fr; } }
+
+#sidebar .sidebar-nav .nav-heading { margin:19px 10px 7px; padding:0; color:#a1aab6; font-size:9px; font-weight:800; letter-spacing:1.2px; }
+#sidebar .sidebar-nav .nav-heading:first-child { margin-top:5px; }
