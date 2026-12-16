@@ -117,8 +117,12 @@
                             $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first();
                         @endphp
                         <p>
-                            by <a style="color:#000;"
-                                href="{{ url('author/' . $author_meta->slug) }}">{{ $author->name }}</a>
+                            by
+                            @if ($author_meta && $author_meta->slug)
+                                <a style="color:#000;" href="{{ url('author/' . $author_meta->slug) }}">{{ $author->name }}</a>
+                            @else
+                                <span>{{ $author->name }}</span>
+                            @endif
                         </p>
                     @endforeach
 
