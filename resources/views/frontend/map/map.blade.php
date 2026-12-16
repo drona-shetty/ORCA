@@ -2524,25 +2524,14 @@
     }
     .mapping-china-map .modal-dialog .card {
         max-height: calc(100vh - 32px);
-        overflow-y: auto;
     }
-    .mapping-china-map .modal-dialog .image-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: min(38vh, 300px);
-        min-height: 180px;
-        padding: 12px 18px;
-        overflow: hidden;
-        background: #f5f5f1;
+    .card.boxed .image-wrapper {
+        width: 60%;
     }
-    .mapping-china-map .modal-dialog .image-wrapper img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        max-height: 100%;
-        object-fit: contain !important;
-        object-position: center;
+    .label-vertical.outline {
+        bottom: 100%;
+        right: 0%;
+        font-size: 1.5rem;
     }
     .mapping-china-map .modal-dialog .card-body {
         padding: 20px 24px !important;

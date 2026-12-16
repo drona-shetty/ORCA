@@ -32,74 +32,7 @@
     .mapping-china-map .zoomer:hover{fill:#393939!important;cursor:pointer}
     .mapping-china-map path{transition:fill .25s ease-in-out}
 
-    /* Keep province popups at the same usable card width as the homepage map. */
-    .mapping-china-page .mapping-china-map .modalbg.modal{
-        position:fixed;
-        inset:0;
-        z-index:1055;
-        width:100%;
-        height:100%;
-        padding:24px 16px;
-        overflow-x:hidden;
-        overflow-y:auto;
-        background:rgba(0,0,0,.72);
-    }
-    .mapping-china-page .mapping-china-map .modalbg .modal-dialog{
-        width:100%;
-        max-width:800px !important;
-        min-height:calc(100% - 48px);
-        margin:24px auto;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .basic-intro{
-        width:100%;
-        max-width:100% !important;
-        margin:0 auto;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .card.boxed{
-        width:100%;
-        margin:0;
-        overflow:hidden;
-        background:#030303;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .image-wrapper{
-        width:100%;
-        max-height:340px;
-        overflow:hidden;
-        background:#030303;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .image-wrapper img{
-        display:block;
-        width:100%;
-        max-height:340px;
-        object-fit:contain;
-        margin:0 auto;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .card-body{
-        padding:22px 30px !important;
-        background:#030303 !important;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .description{
-        color:#c7c7c7 !important;
-        font-size:15px;
-        line-height:1.75;
-        text-align:left;
-    }
-    .mapping-china-page .mapping-china-map .modalbg .label-text{
-        color:#e6e6e6 !important;
-    }
-    @media(max-width:767px){
-        .mapping-china-page .mapping-china-map .modalbg.modal{padding:12px}
-        .mapping-china-page .mapping-china-map .modalbg .modal-dialog{
-            min-height:calc(100% - 24px);
-            margin:12px auto;
-        }
-        .mapping-china-page .mapping-china-map .modalbg .image-wrapper,
-        .mapping-china-page .mapping-china-map .modalbg .image-wrapper img{max-height:220px}
-        .mapping-china-page .mapping-china-map .modalbg .card-body{padding:18px !important}
-    }
+    
     .mapping-china-map svg .cls-4{font-size:52px!important;font-weight:600}
     .mapping-china-articles{padding:68px 0 85px;background:#16161b;color:#fff}
     .mapping-china-articles-heading{text-align:center;margin-bottom:34px}
