@@ -71,7 +71,7 @@
     .mc-feature-action:hover{background:#e31f24;color:#fff!important}
     .mc-caption{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:12px 2px 0;color:#777;font-size:11px;line-height:1.6}
     .mc-caption strong{color:#444;font-weight:700}
-    .mc-content-layout{max-width:1280px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:42px minmax(0,760px) 230px;gap:42px;align-items:start}
+    .mc-content-layout{max-width:1280px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:42px minmax(0,820px);gap:42px;align-items:start}
     .mc-content{min-width:0;color:#282828;font-size:16px;line-height:1.9}
     .mc-introduction{font-size:18px;line-height:1.8;color:#424242;margin:0 0 34px;padding-left:20px;border-left:3px solid #e31f24}
     .mc-content p{margin:0 0 22px;color:#333;line-height:1.9}
@@ -94,14 +94,6 @@
     .mc-share-sidebar .mc-share a{width:28px;height:28px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#333;font-size:16px}
     .mc-share-sidebar .mc-share a:hover{color:#e31f24}
     .mc-share-sidebar .mc-share-line{display:block;width:1px;height:38px;background:#333;margin-top:2px}
-    .mc-sidebar{position:sticky;top:110px;grid-column:3;grid-row:1}
-    .mc-sidebar-block{padding:18px 0;border-top:2px solid #e31f24;margin-bottom:26px}
-    .mc-sidebar-title{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#777;margin:0 0 14px}
-    .mc-author{display:flex;gap:12px;align-items:center;margin-bottom:15px}
-    .mc-author img{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#eee}
-    .mc-author-name{font-size:13px;font-weight:700;margin:0 0 3px}
-    .mc-author-name a{text-decoration:none}
-    .mc-author-role{font-size:11px;color:#888;margin:0;line-height:1.5}
     .mc-related{background:#f5f5f1;padding:58px 0}
     .mc-related-inner{max-width:1180px;margin:0 auto;padding:0 24px}
     .mc-related-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
@@ -118,8 +110,8 @@
     .mc-related-card h3{font-size:16px;line-height:1.4;margin:9px 0 0;color:#222}
     .mc-related-card h3 a{text-decoration:none}
     .mc-related-card h3 a:hover{color:#e31f24}
-    @media(max-width:900px){.mc-content-layout{grid-template-columns:minmax(0,1fr);gap:28px}.mc-share-sidebar{position:static;grid-column:1;grid-row:auto}.mc-share-sidebar .mc-share{flex-direction:row;justify-content:flex-start;gap:16px}.mc-share-sidebar .mc-share-line{width:38px;height:1px;margin:0 0 0 2px}.mc-sidebar{position:static;grid-column:1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.mc-sidebar-block{margin:0}}
-    @media(max-width:640px){.mc-article-hero{padding:28px 0 35px}.mc-title-rule{margin-bottom:18px}.mc-article-hero-inner,.mc-feature,.mc-content-layout,.mc-related-inner{padding-left:18px;padding-right:18px}.mc-feature{padding-top:22px}.mc-feature-actions{top:9px;right:9px}.mc-feature-action{padding:8px 10px;font-size:10px}.mc-feature-action span{display:none}.mc-content-layout{padding-top:34px;padding-bottom:48px}.mc-content{font-size:15px}.mc-sidebar{grid-template-columns:1fr}.mc-related{padding:42px 0}.mc-related-grid{grid-template-columns:1fr}.mc-related-card-image{height:205px}.mc-related-heading{align-items:start;flex-direction:column}}
+    @media(max-width:900px){.mc-content-layout{grid-template-columns:minmax(0,1fr);gap:28px}.mc-share-sidebar{position:static;grid-column:1;grid-row:auto}.mc-share-sidebar .mc-share{flex-direction:row;justify-content:flex-start;gap:16px}.mc-share-sidebar .mc-share-line{width:38px;height:1px;margin:0 0 0 2px}}
+    @media(max-width:640px){.mc-article-hero{padding:28px 0 35px}.mc-title-rule{margin-bottom:18px}.mc-article-hero-inner,.mc-feature,.mc-content-layout,.mc-related-inner{padding-left:18px;padding-right:18px}.mc-feature{padding-top:22px}.mc-feature-actions{top:9px;right:9px}.mc-feature-action{padding:8px 10px;font-size:10px}.mc-feature-action span{display:none}.mc-content-layout{padding-top:34px;padding-bottom:48px}.mc-content{font-size:15px}.mc-related{padding:42px 0}.mc-related-grid{grid-template-columns:1fr}.mc-related-card-image{height:205px}.mc-related-heading{align-items:start;flex-direction:column}}
     @media print{.mc-back,.mc-feature-actions,.mc-sidebar,.mc-related{display:none!important}.mc-article-hero{background:#fff;padding:20px 0}.mc-content-layout{display:block;padding:20px 0}.mc-feature{padding:15px 0}}
 </style>
 
@@ -132,25 +124,9 @@
                 <p class="mc-article-subtitle">{{ $article->subtitle }}</p>
             @endif
             <div class="mc-meta">
-                @foreach($authors as $author)
-                    <span class="mc-meta-item"><i class="fas fa-user"></i>
-                        @if($author->meta && $author->meta->slug)
-                            <a href="{{ url('author/' . $author->meta->slug) }}">{{ $author->name }}</a>
-                        @else
-                            {{ $author->name }}
-                        @endif
-                    </span>
-                @endforeach
                 <span class="mc-meta-item"><i class="far fa-calendar"></i>{{ optional($article->created_at)->format('j F Y') }}</span>
                 <span class="mc-meta-item"><i class="far fa-folder"></i><a href="{{ url('category/mapping-china') }}">Mapping China</a></span>
             </div>
-            @if($tags->isNotEmpty())
-                <div class="mc-tags">
-                    @foreach($tags as $tag)
-                        <a class="mc-tag" href="{{ url('tag/' . $tag->slug) }}">{{ $tag->tag }}</a>
-                    @endforeach
-                </div>
-            @endif
         </div>
     </header>
 
@@ -188,30 +164,15 @@
             @endif
             <div class="mc-article-body">{!! $article->content !!}</div>
             <p style="font-size:12px;color:#888;margin-top:42px;padding-top:18px;border-top:1px solid #e5e5e0">The views and analysis presented in this publication are those of the author(s).</p>
-        </article>
-
-        <aside class="mc-sidebar">
-            @if($authors->isNotEmpty())
-                <div class="mc-sidebar-block">
-                    <h2 class="mc-sidebar-title">Contributors</h2>
-                    @foreach($authors as $author)
-                        <div class="mc-author">
-                            <img src="{{ asset('images/author/' . optional($author->meta)->avatar) }}" alt="{{ $author->name }}" loading="lazy">
-                            <div>
-                                <p class="mc-author-name">
-                                    @if($author->meta && $author->meta->slug)
-                                        <a href="{{ url('author/' . $author->meta->slug) }}">{{ $author->name }}</a>
-                                    @else
-                                        {{ $author->name }}
-                                    @endif
-                                </p>
-                                <p class="mc-author-role">ORCA contributor</p>
-                            </div>
-                        </div>
+            @if($tags->isNotEmpty())
+                <div class="mc-tags" aria-label="Article tags">
+                    @foreach($tags as $tag)
+                        <a class="mc-tag" href="{{ url('tag/' . $tag->slug) }}">{{ $tag->tag }}</a>
                     @endforeach
                 </div>
             @endif
-        </aside>
+        </article>
+
     </section>
 
     @if(isset($relatedArticles) && $relatedArticles->isNotEmpty())
