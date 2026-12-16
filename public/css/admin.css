@@ -1455,3 +1455,20 @@ textarea.form-control { min-height: 100px; }
     .orca-article-toolbar .form-select { width:100%; }
     .orca-command-footer { gap:8px; justify-content:space-between; }
 }
+
+/* Editorial analytics widgets */
+.orca-analytics-grid { grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr); }
+.orca-trend-chart { display:flex; align-items:flex-end; justify-content:space-around; gap:14px; min-height:190px; padding:12px 5px 0; border-top:1px solid #f0f2f5; }
+.orca-trend-column { display:flex; flex:1; height:170px; align-items:center; justify-content:flex-end; flex-direction:column; gap:7px; min-width:0; }
+.orca-trend-column>strong { color:#7c8797; font-size:10px; font-weight:700; }
+.orca-trend-track { display:flex; align-items:flex-end; width:min(36px,70%); height:125px; overflow:hidden; border-radius:6px 6px 2px 2px; background:#f4f5f7; }
+.orca-trend-track span { display:block; width:100%; min-height:4px; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg,#f06b6f,#e31f24); }
+.orca-trend-column small { color:#9aa3af; font-size:9px; }
+.orca-top-list { border-top:1px solid #f0f2f5; }
+.orca-top-item { display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #f0f2f5; }
+.orca-top-item:last-child { border-bottom:0; }
+.orca-top-rank { color:#c0c6cf; font-size:10px; font-weight:800; }
+.orca-top-item a { flex:1; min-width:0; overflow:hidden; color:#4b5667; font-size:10px; font-weight:650; text-overflow:ellipsis; white-space:nowrap; }
+.orca-top-item a:hover { color:#e31f24; }
+.orca-top-item strong { color:#273244; font-size:10px; white-space:nowrap; }
+@media(max-width:767px) { .orca-analytics-grid { grid-template-columns:1fr; } }
