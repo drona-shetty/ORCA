@@ -71,7 +71,7 @@
     .mc-feature-action:hover{background:#e31f24;color:#fff!important}
     .mc-caption{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:12px 2px 0;color:#777;font-size:11px;line-height:1.6}
     .mc-caption strong{color:#444;font-weight:700}
-    .mc-content-layout{max-width:1280px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:42px minmax(0,820px);gap:42px;align-items:start}
+    .mc-content-layout{max-width:1440px;margin:0 auto;padding:48px 24px 76px;display:grid;grid-template-columns:42px minmax(0,1fr) 285px;gap:34px;align-items:start}
     .mc-content{min-width:0;color:#282828;font-size:16px;line-height:1.9}
     .mc-introduction{font-size:18px;line-height:1.8;color:#424242;margin:0 0 34px;padding-left:20px;border-left:3px solid #e31f24}
     .mc-content p{margin:0 0 22px;color:#333;line-height:1.9}
@@ -94,23 +94,27 @@
     .mc-share-sidebar .mc-share a{width:28px;height:28px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#333;font-size:16px}
     .mc-share-sidebar .mc-share a:hover{color:#e31f24}
     .mc-share-sidebar .mc-share-line{display:block;width:1px;height:38px;background:#333;margin-top:2px}
-    .mc-related{background:#f5f5f1;padding:58px 0}
-    .mc-related-inner{max-width:1180px;margin:0 auto;padding:0 24px}
-    .mc-related-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+    .mc-share-sidebar{position:sticky;top:110px;grid-column:1;grid-row:1;align-self:start}
+    .mc-share-sidebar .mc-share{display:flex;flex-direction:column;align-items:center;gap:17px}
+    .mc-share-sidebar .mc-share a{width:28px;height:28px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#333;font-size:16px}
+    .mc-share-sidebar .mc-share a:hover{color:#e31f24}
+    .mc-share-sidebar .mc-share-line{display:block;width:1px;height:38px;background:#333;margin-top:2px}
+    .mc-explore-sidebar{position:sticky;top:110px;grid-column:3;grid-row:1;align-self:start;min-width:0;padding:22px;background:#f5f5f1}
     .mc-related-kicker{font-size:10px;color:#e31f24;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .mc-related-heading h2{font-family:var(--secondary-font,"Proxima Nova",sans-serif);font-size:30px;line-height:1.2;margin:8px 0 0;color:#171717}
-    .mc-related-heading>a{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e31f24;text-decoration:none}
-    .mc-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .mc-related-card{background:#fff;min-width:0}
-    .mc-related-card-image{display:block;height:175px;background:#e8e8e3;overflow:hidden}
+    .mc-related-heading h2{font-family:var(--secondary-font,"Proxima Nova",sans-serif);font-size:23px;line-height:1.2;margin:8px 0 14px;color:#171717}
+    .mc-related-heading>a{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e31f24;text-decoration:none;margin-bottom:18px}
+    .mc-related-grid{display:flex;flex-direction:column;gap:18px}
+    .mc-related-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start;min-width:0;padding-top:15px;border-top:1px solid #deded8}
+    .mc-related-card-image{display:block;width:88px;height:74px;background:#e8e8e3;overflow:hidden}
     .mc-related-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
     .mc-related-card:hover img{transform:scale(1.04)}
-    .mc-related-card-body{padding:17px}
-    .mc-related-date{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.08em}
-    .mc-related-card h3{font-size:16px;line-height:1.4;margin:9px 0 0;color:#222}
+    .mc-related-card-body{min-width:0;padding:0}
+    .mc-related-date{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.06em}
+    .mc-related-card h3{font-size:13px;line-height:1.4;margin:6px 0 0;color:#222}
     .mc-related-card h3 a{text-decoration:none}
     .mc-related-card h3 a:hover{color:#e31f24}
-    @media(max-width:900px){.mc-content-layout{grid-template-columns:minmax(0,1fr);gap:28px}.mc-share-sidebar{position:static;grid-column:1;grid-row:auto}.mc-share-sidebar .mc-share{flex-direction:row;justify-content:flex-start;gap:16px}.mc-share-sidebar .mc-share-line{width:38px;height:1px;margin:0 0 0 2px}}
+    @media(max-width:1100px){.mc-content-layout{grid-template-columns:34px minmax(0,1fr);gap:28px}.mc-explore-sidebar{position:static;grid-column:2;grid-row:2}.mc-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){.mc-content-layout{grid-template-columns:minmax(0,1fr);gap:28px}.mc-share-sidebar{position:static;grid-column:1;grid-row:auto}.mc-share-sidebar .mc-share{flex-direction:row;justify-content:flex-start;gap:16px}.mc-share-sidebar .mc-share-line{width:38px;height:1px;margin:0 0 0 2px}.mc-explore-sidebar{grid-column:1;grid-row:auto}.mc-related-grid{grid-template-columns:1fr}}
     @media(max-width:640px){.mc-article-hero{padding:28px 0 35px}.mc-title-rule{margin-bottom:18px}.mc-article-hero-inner,.mc-feature,.mc-content-layout,.mc-related-inner{padding-left:18px;padding-right:18px}.mc-feature{padding-top:22px}.mc-feature-actions{top:9px;right:9px}.mc-feature-action{padding:8px 10px;font-size:10px}.mc-feature-action span{display:none}.mc-content-layout{padding-top:34px;padding-bottom:48px}.mc-content{font-size:15px}.mc-related{padding:42px 0}.mc-related-grid{grid-template-columns:1fr}.mc-related-card-image{height:205px}.mc-related-heading{align-items:start;flex-direction:column}}
     @media print{.mc-back,.mc-feature-actions,.mc-sidebar,.mc-related{display:none!important}.mc-article-hero{background:#fff;padding:20px 0}.mc-content-layout{display:block;padding:20px 0}.mc-feature{padding:15px 0}}
 </style>
@@ -172,15 +176,12 @@
                 </div>
             @endif
         </article>
-
-    </section>
-
-    @if(isset($relatedArticles) && $relatedArticles->isNotEmpty())
-        <section class="mc-related">
-            <div class="mc-related-inner">
+        @if(isset($relatedArticles) && $relatedArticles->isNotEmpty())
+            <aside class="mc-explore-sidebar" aria-label="Continue exploring Mapping China">
                 <div class="mc-related-heading">
-                    <div><div class="mc-related-kicker">Continue exploring</div><h2>More from Mapping China</h2></div>
-                    <a href="{{ url('category/mapping-china') }}">View all maps →</a>
+                    <div class="mc-related-kicker">Continue exploring</div>
+                    <h2>More from Mapping China</h2>
+                    <a href="{{ url('category/mapping-china') }}">View all maps <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="mc-related-grid">
                     @foreach($relatedArticles as $related)
@@ -195,8 +196,10 @@
                         </article>
                     @endforeach
                 </div>
-            </div>
-        </section>
-    @endif
+            </aside>
+        @endif
+
+    </section>
+
 </main>
 @endsection
