@@ -84,48 +84,65 @@ class DashboardController extends Controller
 
     public function update_profile(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required',
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $user->id,
+            'avatar' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:3072',
+            'gender' => 'nullable|in:male,female,other',
+            'about' => 'nullable|string|max:2000',
+            'facebook' => 'nullable|string|max:255',
+            'linkedin' => 'nullable|string|max:255',
+            'instagram' => 'nullable|string|max:255',
+            'twitter' => 'nullable|string|max:255',
         ]);
-        $id = Auth::user()->id;
 
-        $user = User::where('id', $id);
-        $user_meta = UserMeta::where('user_id', $id)->first();
+        $userMeta = UserMeta::firstOrNew(['user_id' => $user->id]);
+        $avatar = $userMeta->avatar ?: 'default.png';
+        $newAvatarPath = null;
 
-        $request = request()->all();
+        try {
+            if ($request->hasFile('avatar')) {
+                $directory = public_path('images/author');
 
-        if ($_FILES['avatar']['name'] != '') {
-            $tmpFile = $_FILES['avatar']['tmp_name'];
-            $newFile = 'images/author/' . $_FILES['avatar']['name'];
-            $result = move_uploaded_file($tmpFile, $newFile);
+                if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
+                    throw new \RuntimeException('Unable to create the author image directory.');
+                }
 
-            $avatar = $_FILES['avatar']['name'];
-        } else {
-            $avatar = $user_meta->avatar;
+                $extension = strtolower($request->file('avatar')->getClientOriginalExtension() ?: 'jpg');
+                $avatar = (string) \Illuminate\Support\Str::uuid() . '.' . $extension;
+                $request->file('avatar')->move($directory, $avatar);
+                $newAvatarPath = $directory . DIRECTORY_SEPARATOR . $avatar;
+            }
+
+            \Illuminate\Support\Facades\DB::transaction(function () use ($user, $userMeta, $validated, $avatar) {
+                $user->update([
+                    'name' => $validated['name'],
+                    'email' => $validated['email'],
+                ]);
+
+                $userMeta->fill([
+                    'user_id' => $user->id,
+                    'avatar' => $avatar,
+                    'gender' => $validated['gender'] ?? $userMeta->gender,
+                    'about' => $validated['about'] ?? $userMeta->about,
+                    'facebook' => $validated['facebook'] ?? $userMeta->facebook,
+                    'linkedin' => $validated['linkedin'] ?? $userMeta->linkedin,
+                    'instagram' => $validated['instagram'] ?? $userMeta->instagram,
+                    'twitter' => $validated['twitter'] ?? $userMeta->twitter,
+                ]);
+                $userMeta->save();
+            });
+        } catch (\Throwable $exception) {
+            if ($newAvatarPath && is_file($newAvatarPath)) {
+                @unlink($newAvatarPath);
+            }
+
+            throw $exception;
         }
 
-        $user->update([
-            'name' => $request['name'],
-            'email' => $request['email'],
-        ]);
-
-        $meta = [
-            'user_id' => $id,
-            'avatar' => $avatar,
-            'gender' => $request['gender'],
-            'about' => $request['about'],
-            'facebook' => $request['facebook'],
-            'linkedin' => $request['linkedin'],
-            'instagram' => $request['instagram'],
-            'twitter' => $request['twitter'],
-        ];
-
-        $user_meta = UserMeta::where('user_id', $id);
-        $user_meta->update($meta);
-
-        return redirect('yn-admin')
-            ->with('success', 'User created successfully.');
+        return redirect('yn-admin')->with('success', 'Profile updated successfully.');
     }
 
     public function s_first(Request $request)
