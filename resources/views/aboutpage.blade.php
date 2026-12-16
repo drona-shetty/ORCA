@@ -366,12 +366,14 @@
             margin: 0 auto;
             padding: 65px 30px 85px;
             display: grid;
-            grid-template-columns: 245px minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr) 245px;
             gap: 45px;
             align-items: start;
             overflow: visible;
         }
         .about-main {
+            grid-column: 1;
+            grid-row: 1;
             min-width: 0;
             overflow: visible;
         }
@@ -387,6 +389,8 @@
             top: 110px;
             align-self: start;
             z-index: 5;
+            grid-column: 2;
+            grid-row: 1;
             height: fit-content;
         }
         .about-sidebar-inner {
@@ -418,7 +422,7 @@
             color: #333;
             font-size: 14px;
             font-weight: 600;
-            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
             transition: all .25s ease;
         }
         .about-sidebar-nav a span {
@@ -434,7 +438,7 @@
         .about-sidebar-nav a.active {
             background: #f8eeee;
             color: var(--orca-red);
-            border-left-color: var(--orca-red);
+            border-right-color: var(--orca-red);
         }
         .about-sidebar-nav a:hover span {
             transform: translateX(3px);
@@ -793,7 +797,7 @@
         ===================================================== */
         @media (max-width: 1199px) {
             .about-page-layout {
-                grid-template-columns: 220px minmax(0, 1fr);
+                grid-template-columns: minmax(0, 1fr) 220px;
                 gap: 30px;
             }
             .orca-mission-section {
@@ -838,13 +842,13 @@
             .about-sidebar-nav a {
                 flex-shrink: 0;
                 padding: 12px 15px;
-                border-left: none;
+                border-right: none;
                 border-bottom: 2px solid transparent;
                 font-size: 13px;
             }
             .about-sidebar-nav a:hover,
             .about-sidebar-nav a.active {
-                border-left: none;
+                border-right: none;
                 border-bottom-color: var(--orca-red);
             }
             .about-sidebar-nav a i {
