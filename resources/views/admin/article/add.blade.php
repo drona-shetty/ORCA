@@ -24,23 +24,23 @@
                 <form class="row g-3" id="article" enctype="multipart/form-data" method="POST" action="{{url('yn-admin/articles')}}">
                     @csrf
                     <div class="col-12 col-md-6">
-                        <label for="#title" class="form-label">Title</label>
+                        <label for="title" class="form-label">Title</label>
                         <input type="text" class="form-control" id="title" name="title">
                     </div>
                     <div class="col-12 col-md-6">
-                        <label for="#subtitle" class="form-label">Subtitle</label>
+                        <label for="subtitle" class="form-label">Subtitle</label>
                         <input type="text" class="form-control" id="subtitle" name="subtitle">
                     </div>                    
                     <div class="col-12 col-md-6 th_input">
-                        <label for="#formFile" class="form-label">Thumbnail Image</label>
-                        <input accept="image/*" class="form-control" type="file" id="formFile" name="title_image">
+                        <label for="formFile" class="form-label">Thumbnail Image <span class="text-danger">*</span></label>
+                        <input accept="image/*" class="form-control" type="file" id="formFile" name="title_image" required>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label for="#caption" class="form-label">Image Caption</label>
+                        <label for="caption" class="form-label">Image Caption</label>
                         <input type="text" class="form-control" id="caption" name="image_caption">
                     </div>
                     <div class="col-12 col-md-6">
-                        <label for="#category" class="form-label">Category</label>
+                        <label for="category" class="form-label">Category</label>
                         <select class="form-select" id="category" name="category" required="">
                             @foreach($categories as $category)
                             <option value="{{$category->id}}">{{$category->category}}</option>
@@ -48,7 +48,7 @@
                         </select>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label for="#tag_multiSelect" class="form-label">Tags</label>
+                        <label for="tag_multiSelect" class="form-label">Tags</label>
                         <select class="form-select" id="tag_multiSelect" name="tags[]" required="" multiple>
                             @foreach($tags as $tag)
                             <option value="{{$tag->id}}">{{$tag->tag}}</option>
@@ -56,11 +56,11 @@
                         </select>
                     </div>
                     <div class="col-md-6 col-12">
-                        <label for="#date" class="form-label">Date Added</label>
+                        <label for="date" class="form-label">Date Added</label>
                         <input type="date" class="form-control" id="date" name="created_at">
                     </div>
                     <div class="col-md-6 col-12">
-                        <label for="#keywords" class="form-label">Keywords</label>
+                        <label for="keywords" class="form-label">Keywords</label>
                         <input type="text" class="form-control" id="keywords" name="keywords">
                     </div>
                     <div class="col-12 col-md-6 th_input_half">
@@ -88,7 +88,7 @@
 
 <div class="col-12 col-md-6">
     <label for="section_bg" class="form-label">Section & Overlay Start Color</label>
-    <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="{{ $article->section_bg ?? '#000000' }}">
+    <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="#000000">
 </div>
 
 
@@ -100,7 +100,7 @@
                     <input type="hidden" name="status" value="approved">
                     <input type="hidden" name="wordcount" value="0">
                     <div class="text-center">
-                        <button type="submit" class="btn btn-primary">Publish</button>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i> Publish article</button>
                     </div>
                 </form>
             </div>
