@@ -27,7 +27,7 @@
                     <strong>{{ number_format($totalArticles) }}</strong>
                     <small>{{ number_format($approvedArticles) }} published</small>
                 </a>
-                <a href="{{ url('yn-admin/articles') }}" class="orca-stat-card">
+                <a href="{{ url('yn-admin/articles') }}?status=processing" class="orca-stat-card">
                     <span class="orca-stat-icon orca-icon-amber"><i class="bi bi-hourglass-split"></i></span>
                     <span class="orca-stat-label">Awaiting review</span>
                     <strong>{{ number_format($pendingArticles) }}</strong>
