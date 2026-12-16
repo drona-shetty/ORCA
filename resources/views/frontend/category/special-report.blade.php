@@ -252,78 +252,75 @@
         white-space: nowrap;
         padding-bottom: 5px;
     }
-    .orca-gcns-list {
-        border-top: 1px solid #deded9;
-    }
-    .orca-gcns-report {
-        display: grid;
-        grid-template-columns: 75px minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 20px;
-        padding: 23px 15px;
-        border-bottom: 1px solid #deded9;
+    .orca-gcns-grid { row-gap: 22px; }
+    .orca-gcns-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 220px;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e6e6e1;
         color: inherit;
         text-decoration: none !important;
-        transition: background .25s ease, padding .25s ease;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
-    .orca-gcns-report:hover {
-        background: #fff;
-        padding-left: 22px;
-        padding-right: 22px;
+    .orca-gcns-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(227,31,36,.35);
+        box-shadow: 0 14px 32px rgba(0,0,0,.08);
     }
     .orca-gcns-year {
-        font-family: "Montserrat", sans-serif;
-        font-size: 27px;
-        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 48px;
+        margin-bottom: 25px;
+        background: #f9eeee;
         color: #e31f24;
+        font-family: "Montserrat", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
     }
     .orca-gcns-info {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 8px;
+        flex: 1;
     }
     .orca-gcns-info strong {
         color: #171717;
-        font-size: 16px;
+        font-size: 17px;
+        line-height: 1.45;
         font-weight: 700;
+        transition: color .2s ease;
     }
+    .orca-gcns-card:hover .orca-gcns-info strong { color: #e31f24; }
     .orca-gcns-info small {
         color: #777;
         font-size: 12px;
     }
     .orca-gcns-download {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        padding-top: 15px;
+        border-top: 1px solid #ededeb;
         color: #171717;
         font-size: 10px;
         font-weight: 700;
         letter-spacing: .08em;
-        white-space: nowrap;
     }
-    .orca-gcns-download i {
-        color: #e31f24;
-        margin-left: 8px;
-    }
-    .orca-gcns-report:hover .orca-gcns-download {
-        color: #e31f24;
-    }
+    .orca-gcns-download i { color: #e31f24; font-size: 14px; }
     @media (max-width: 767px) {
         .orca-gcns-heading {
             align-items: flex-start;
             flex-direction: column;
         }
-        .orca-gcns-report {
-            grid-template-columns: 55px minmax(0, 1fr);
-            gap: 12px;
-            padding: 19px 8px;
-        }
-        .orca-gcns-year {
-            font-size: 23px;
-        }
-        .orca-gcns-info strong {
-            font-size: 14px;
-        }
-        .orca-gcns-download {
-            grid-column: 2;
-        }
+        .orca-gcns-card { min-height: 200px; padding: 21px; }
+        .orca-gcns-info strong { font-size: 15px; }
     }
 </style>
 <main class="orca-special-page">
@@ -345,13 +342,13 @@
                 </div>
             </div>
             @if ($specialReports->isNotEmpty())
-                <div id="load-more-1" class="row g-4 orca-special-grid" data-display="6" data-columns="2">
+                <div id="load-more-1" class="row g-4 orca-special-grid" data-display="6" data-columns="3">
                     @foreach ($specialReports as $article)
                         @php
                             $author = $article->authors->first();
                             $authorMeta = $author ? $author->meta : null;
                         @endphp
-                        <div class="col-12 col-xl-6 load-more-item-1 orca-special-item">
+                        <div class="col-12 col-md-6 col-xl-4 load-more-item-1 orca-special-item">
                             <article class="orca-special-card">
                                 <a href="{{ url('specialreport/' . $article->slug) }}"
                                    class="orca-special-image"
@@ -422,55 +419,51 @@
                     </div>
                     <span class="orca-gcns-edition-count">2023 — 2026</span>
                 </div>
-                <div class="orca-gcns-list">
-                    <a href="{{ url('allfiles/GCNS_2023_Report.pdf') }}"
-                    target="_blank" rel="noopener noreferrer"
-                    class="orca-gcns-report">
-                        <span class="orca-gcns-year">2023</span>
-                        <span class="orca-gcns-info">
-                            <strong>China's Superpower Ambitions in the New Era</strong>
-                            <small>Inaugural GCNS Conference Report</small>
-                        </span>
-                        <span class="orca-gcns-download">
-                            DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i>
-                        </span>
-                    </a>
-                    <a href="{{ url("allfiles/ORCA's_GCNS_2024_Report.pdf") }}"
-                    target="_blank" rel="noopener noreferrer"
-                    class="orca-gcns-report">
-                        <span class="orca-gcns-year">2024</span>
-                        <span class="orca-gcns-info">
-                            <strong>The Art of Power in Zhongnanhai</strong>
-                            <small>Second GCNS Conference Report</small>
-                        </span>
-                        <span class="orca-gcns-download">
-                            DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i>
-                        </span>
-                    </a>
-                    <a href="{{ url("allfiles/ORCA's GCNS_2025 Conference Report.pdf") }}"
-                    target="_blank" rel="noopener noreferrer"
-                    class="orca-gcns-report">
-                        <span class="orca-gcns-year">2025</span>
-                        <span class="orca-gcns-info">
-                            <strong>China's Dream for a New Mandate of Power</strong>
-                            <small>Third GCNS Conference Report</small>
-                        </span>
-                        <span class="orca-gcns-download">
-                            DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i>
-                        </span>
-                    </a>
-                    <a href="{{ url('pdf/ORCA GCNS 2026 Conference Report.pdf') }}"
-                    target="_blank" rel="noopener noreferrer"
-                    class="orca-gcns-report">
-                        <span class="orca-gcns-year">2026</span>
-                        <span class="orca-gcns-info">
-                            <strong>Interconnected Equilibrium</strong>
-                            <small>Fourth GCNS Conference Report</small>
-                        </span>
-                        <span class="orca-gcns-download">
-                            DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i>
-                        </span>
-                    </a>
+                <div class="row g-4 orca-gcns-grid">
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <a href="{{ url('allfiles/GCNS_2023_Report.pdf') }}"
+                           target="_blank" rel="noopener noreferrer" class="orca-gcns-card">
+                            <span class="orca-gcns-year">2023</span>
+                            <span class="orca-gcns-info">
+                                <strong>China's Superpower Ambitions in the New Era</strong>
+                                <small>Inaugural GCNS Conference Report</small>
+                            </span>
+                            <span class="orca-gcns-download">DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i></span>
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <a href="{{ url("allfiles/ORCA's_GCNS_2024_Report.pdf") }}"
+                           target="_blank" rel="noopener noreferrer" class="orca-gcns-card">
+                            <span class="orca-gcns-year">2024</span>
+                            <span class="orca-gcns-info">
+                                <strong>The Art of Power in Zhongnanhai</strong>
+                                <small>Second GCNS Conference Report</small>
+                            </span>
+                            <span class="orca-gcns-download">DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i></span>
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <a href="{{ url("allfiles/ORCA's GCNS_2025 Conference Report.pdf") }}"
+                           target="_blank" rel="noopener noreferrer" class="orca-gcns-card">
+                            <span class="orca-gcns-year">2025</span>
+                            <span class="orca-gcns-info">
+                                <strong>China's Dream for a New Mandate of Power</strong>
+                                <small>Third GCNS Conference Report</small>
+                            </span>
+                            <span class="orca-gcns-download">DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i></span>
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <a href="{{ url('pdf/ORCA GCNS 2026 Conference Report.pdf') }}"
+                           target="_blank" rel="noopener noreferrer" class="orca-gcns-card">
+                            <span class="orca-gcns-year">2026</span>
+                            <span class="orca-gcns-info">
+                                <strong>Interconnected Equilibrium</strong>
+                                <small>Fourth GCNS Conference Report</small>
+                            </span>
+                            <span class="orca-gcns-download">DOWNLOAD PDF <i class="fa-solid fa-arrow-down"></i></span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -484,13 +477,13 @@
                 </div>
             </div>
             @if ($specialIssues->isNotEmpty())
-                <div id="load-more-2" class="row g-4 orca-special-grid" data-display="6" data-columns="2">
+                <div id="load-more-2" class="row g-4 orca-special-grid" data-display="6" data-columns="3">
                     @foreach ($specialIssues as $article)
                         @php
                             $author = $article->authors->first();
                             $authorMeta = $author ? $author->meta : null;
                         @endphp
-                        <div class="col-12 col-xl-6 load-more-item-2 orca-special-item">
+                        <div class="col-12 col-md-6 col-xl-4 load-more-item-2 orca-special-item">
                             <article class="orca-special-card">
                                 <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
                                    class="orca-special-image"
