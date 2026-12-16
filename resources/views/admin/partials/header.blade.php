@@ -7,7 +7,7 @@
             <i class="bi bi-list toggle-sidebar-btn"></i>
         </div><!-- End Logo -->
         <button type="button" class="orca-admin-top-search" id="orca-command-open" aria-label="Search admin tools">
-            <i class="bi bi-search"></i><span>Search pages, content and tools...</span><kbd>Ctrl K</kbd>
+            <i class="bi bi-search"></i><span>Search admin pages and tools...</span><kbd>Ctrl K</kbd>
         </button>
 
         <nav class="header-nav ms-auto">
