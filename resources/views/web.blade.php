@@ -387,23 +387,11 @@ if (Auth::check()) {
                                                 </div>
                                             </div>
 
-                                            <?php
-                                            $categories = [23, 18, 20];
-                                            $latest_articles = collect();
-                                            
-                                            foreach ($categories as $catId) {
-                                                $article = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'subtitle', 'title_image', 'created_at')->where('category', $catId)->where('status', 'approved')->orderBy('created_at', 'desc')->first(); // fetch only the latest one
-                                            
-                                                if ($article) {
-                                                    $latest_articles->push($article);
-                                                }
-                                            }
-                                            ?>
-                                            @foreach ($latest_articles as $article)
-                                                <?php $category = App\Models\Category::where('id', $article->category)->first();
-                                                $author_id = unserialize($article->author_id);
-                                                $author = App\Models\User::where('id', $author_id)->first();
-                                                ?>
+                                            @foreach ($layout_latest_articles as $article)
+                                                @php
+                                                    $category = $article->categoryData;
+                                                    $author = $article->authorData;
+                                                @endphp
                                                 <div class="col-12 col-md-6 col-lg-3">
                                                     <div class="megamenu-item">
                                                         <div
@@ -412,45 +400,43 @@ if (Auth::check()) {
                                                             <div class="image-wrapper hover-up-down">
                                                                 <x-webp-image
                                                                     src="{{ asset('images/article/' . $article->title_image) }}"
-                                                                    alt="Image name" class="image" />
+                                                                    alt="{{ $article->title }}" class="image" />
                                                             </div>
                                                             <!-- Body -->
                                                             <div class="card-body align-v-bottom">
                                                                 <div class="holder">
-                                                                    <a href="{{ url('category' . $category->slug) }}"
-                                                                        class="link">
-                                                                        <span
-                                                                            class="badge outline primary primary-hover">
+                                                                    @if ($category)
+                                                                        <a href="{{ url('category/' . $category->slug) }}"
+                                                                            class="link">
                                                                             <span
-                                                                                class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                        </span>
-                                                                    </a>
+                                                                                class="badge outline primary primary-hover">
+                                                                                <span
+                                                                                    class="badge-text white-75 white-hover">{{ $category->category }}</span>
+                                                                            </span>
+                                                                        </a>
+                                                                    @endif
                                                                     <h3 class="megamenuimg title text-style-9 white">
                                                                         {{ $article->title }}</h3>
-                                                                    <a href="#your-link" class="link">
+                                                                    @if ($author)
                                                                         <span
                                                                             class="mt-1 badge outline gray-50 secondary-hover">
                                                                             <span
                                                                                 class="badge-text gray white-hover">{{ $author->name }}</span>
                                                                         </span>
-                                                                    </a>
+                                                                    @endif
                                                                     <hr class="gray-25">
                                                                     <!-- Metadata -->
                                                                     <div class="card-metadata">
                                                                         <div class="item">
                                                                             <a href="{{ $article->frontend_url }}"
                                                                                 class="link gray primary-hover"><i
-                                                                                    class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
-
+                                                                                    class="fa-solid fa-calendar-days icon"></i>{{ optional($article->created_at)->format('F j, Y') }}</a>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <!-- Overlay -->
                                                             <div class="overlay black"></div>
-                                                            <!-- Link -->
-                                                            <a href="{{ $article->frontend_url }}"
-                                                                class="full-link"></a>
                                                         </div>
                                                     </div>
                                                 </div>
