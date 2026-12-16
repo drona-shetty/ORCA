@@ -3,7 +3,6 @@
 
 @section('content')
     <!-- Start #main -->
-    <?php $articles = App\Models\Article::select('id', 'title', 'views')->where('status', 'approved')->get(); ?>
     <main id="main" class="main">
         <section class="orca-dashboard">
             <div class="orca-dashboard-heading">
@@ -66,7 +65,7 @@
                                 </div>
                                 <div class="orca-recent-copy">
                                     <a href="{{ url('yn-admin/articles/' . $article->id . '/edit') }}">{{ $article->title }}</a>
-                                    <small>{{ optional($article->articleCategory)->name ?? 'Uncategorised' }} · {{ optional($article->created_at)->format('d M Y') }}</small>
+                                    <small>{{ optional($article->articleCategory)->title ?? 'Uncategorised' }} · {{ optional($article->created_at)->format('d M Y') }}</small>
                                 </div>
                                 <span class="orca-status orca-status-{{ $article->status === 'approved' ? 'published' : ($article->status === 'processing' ? 'pending' : 'other') }}">{{ ucfirst($article->status) }}</span>
                             </div>
@@ -140,13 +139,9 @@
                     <div class="card">
                         <div class="card-body profile-card pt-4 d-flex flex-column align-items-center">
                             <h2>
-                                {{ count($articles) }} Articles
+                                {{ number_format($totalArticles) }} Articles
                             </h2>
-                            <?php $views = 0; ?>
-                            <?php foreach ($articles as $article) {
-                                $views = $views + (int) $article->views;
-                            } ?>
-                            <p>{{ $views }} Views</p>
+                            <p>{{ number_format($totalViews) }} Views</p>
                         </div>
                     </div>
                 </div>
