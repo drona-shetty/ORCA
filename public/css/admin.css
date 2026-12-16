@@ -1261,3 +1261,59 @@ img {
     font-size: 13px;
     color: #012970;
 }
+
+/* ORCA Adminator-inspired dashboard */
+.orca-dashboard { --orca-red: #e31f24; color: #273142; }
+.orca-dashboard-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:8px 0 22px; }
+.orca-dashboard-heading h1 { margin:5px 0 7px; color:#172235; font-size:30px; font-weight:750; letter-spacing:-.8px; }
+.orca-dashboard-heading p { margin:0; color:#7c8798; font-size:14px; }
+.orca-eyebrow { color:#9aa4b2; font-size:10px; font-weight:800; letter-spacing:1.5px; }
+.orca-dashboard-date { color:#788394; font-size:12px; white-space:nowrap; padding:10px 13px; border:1px solid #e9edf2; border-radius:9px; background:#fff; }
+.orca-dashboard-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.orca-dashboard-actions a { display:inline-flex; align-items:center; gap:8px; padding:10px 15px; border-radius:8px; font-size:12px; font-weight:700; transition:.2s ease; }
+.orca-primary-action { color:#fff!important; background:#e31f24; box-shadow:0 5px 14px rgba(227,31,36,.16); }
+.orca-primary-action:hover { background:#c9181d; transform:translateY(-1px); }
+.orca-secondary-action { color:#455164!important; background:#fff; border:1px solid #e8ecf1; }
+.orca-secondary-action:hover { color:#e31f24!important; border-color:#e31f24; }
+.orca-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin-bottom:18px; }
+.orca-stat-card { min-height:145px; display:flex; flex-direction:column; align-items:flex-start; padding:18px 19px; background:#fff; border:1px solid #edf0f4; border-radius:11px; box-shadow:0 5px 20px rgba(30,45,70,.035); transition:.2s ease; }
+.orca-stat-card:hover { transform:translateY(-2px); border-color:#dfe4eb; box-shadow:0 10px 25px rgba(30,45,70,.07); }
+.orca-stat-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:9px; font-size:17px; margin-bottom:12px; }
+.orca-icon-red { background:#fff0f0; color:#e31f24; } .orca-icon-amber { background:#fff6e7; color:#d28a19; } .orca-icon-blue { background:#edf4ff; color:#3977ca; } .orca-icon-green { background:#eaf8f0; color:#299765; }
+.orca-stat-label { color:#7d8796; font-size:12px; font-weight:600; }
+.orca-stat-card strong { margin:3px 0 1px; color:#1c2738; font-size:27px; line-height:1.25; font-weight:750; letter-spacing:-.7px; }
+.orca-stat-card small { color:#9aa3af; font-size:10px; }
+.orca-dashboard-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(310px,.85fr); gap:17px; margin-bottom:18px; align-items:stretch; }
+.orca-panel { padding:20px; background:#fff; border:1px solid #edf0f4; border-radius:11px; box-shadow:0 5px 20px rgba(30,45,70,.035); margin-bottom:18px; }
+.orca-panel-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:15px; }
+.orca-panel-heading h2 { margin:3px 0 0; color:#202c3d; font-size:17px; font-weight:750; }
+.orca-panel-heading>a { color:#e31f24; font-size:11px; font-weight:700; white-space:nowrap; }
+.orca-panel-note { color:#a0a8b4; font-size:10px; }
+.orca-recent-list { border-top:1px solid #f0f2f5; }
+.orca-recent-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #f0f2f5; }
+.orca-recent-item:last-child { border-bottom:0; padding-bottom:2px; }
+.orca-recent-thumb { width:46px; height:42px; flex:0 0 46px; display:grid; place-items:center; overflow:hidden; border-radius:7px; background:#f2f4f7; color:#9aa4b2; }
+.orca-recent-thumb img { width:100%; height:100%; object-fit:cover; }
+.orca-recent-copy { min-width:0; flex:1; }
+.orca-recent-copy a { display:block; overflow:hidden; color:#354154; font-size:12px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
+.orca-recent-copy a:hover { color:#e31f24; }
+.orca-recent-copy small { display:block; margin-top:4px; color:#9aa3af; font-size:10px; }
+.orca-status { padding:4px 7px; border-radius:20px; font-size:9px; font-weight:700; white-space:nowrap; }
+.orca-status-published { color:#25865b; background:#eaf7f0; } .orca-status-pending { color:#b47b19; background:#fff5df; } .orca-status-other { color:#687386; background:#f0f2f5; }
+.orca-quick-links { border-top:1px solid #f0f2f5; }
+.orca-quick-links>a { display:flex; align-items:center; gap:11px; padding:10px 0; border-bottom:1px solid #f0f2f5; color:#687386; }
+.orca-quick-links>a:last-child { border-bottom:0; padding-bottom:0; }
+.orca-quick-links>a>i:first-child { width:32px; height:32px; display:grid; place-items:center; border-radius:8px; background:#f7f8fa; color:#e31f24; font-size:15px; }
+.orca-quick-links>a>span { min-width:0; flex:1; }
+.orca-quick-links strong,.orca-tool-grid strong { display:block; color:#354154; font-size:11px; font-weight:750; }
+.orca-quick-links small,.orca-tool-grid small { display:block; margin-top:2px; color:#9aa3af; font-size:9px; }
+.orca-quick-links>a>i:last-child { color:#b6bdc7; font-size:11px; }
+.orca-quick-links>a:hover strong { color:#e31f24; }
+.orca-tool-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.orca-tool-grid>a { display:flex; align-items:center; gap:10px; min-height:66px; padding:12px; border:1px solid #edf0f4; border-radius:8px; color:#e31f24; transition:.2s ease; }
+.orca-tool-grid>a>i { font-size:18px; }
+.orca-tool-grid>a:hover { border-color:#e31f24; background:#fffafa; }
+.orca-empty-state { display:flex; align-items:center; gap:10px; padding:25px 0; color:#9aa3af; font-size:12px; }
+.orca-empty-state i { font-size:20px; }
+@media(max-width:1199px) { .orca-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .orca-tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px) { .orca-dashboard-heading { align-items:flex-start; flex-direction:column; gap:10px; } .orca-dashboard-heading h1 { font-size:25px; } .orca-dashboard-grid { grid-template-columns:1fr; } .orca-stat-grid { gap:10px; } .orca-stat-card { min-height:130px; padding:14px; } .orca-stat-card strong { font-size:23px; } .orca-panel { padding:15px; } .orca-recent-item { gap:8px; } .orca-recent-thumb { width:38px; height:38px; flex-basis:38px; } .orca-status { font-size:8px; } .orca-tool-grid { grid-template-columns:1fr 1fr; } }
