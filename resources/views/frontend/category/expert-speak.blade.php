@@ -52,11 +52,15 @@
                                     $author = $article->authors->first();
                                     
                                     $author_meta = $author ? $author->meta : null; ?>
-                                    <a href="{{ url('category/' . $category->slug) }}" class="link">
+                                    @if ($author)
                                         <span class="badge outline gray-50 tertiary-hover">
                                             <span class="badge-text gray white-hover">{{ $author->name }}</span>
                                         </span>
-                                    </a>
+                                    @else
+                                        <span class="badge outline gray-50 tertiary-hover">
+                                            <span class="badge-text gray white-hover">ORCA Research Team</span>
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                             <!-- Link -->
