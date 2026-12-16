@@ -36,6 +36,34 @@ class DashboardController extends Controller
             ->take(6)
             ->get();
 
+        $monthlyArticleCounts = collect();
+        for ($offset = 5; $offset >= 0; $offset--) {
+            $month = now()->copy()->subMonths($offset);
+            $monthlyArticleCounts->put($month->format('Y-m'), [
+                'label' => $month->format('M'),
+                'total' => 0,
+            ]);
+        }
+
+        $monthlyResults = \App\Models\Article::selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month_key, COUNT(*) as total")
+            ->where('created_at', '>=', now()->copy()->subMonths(5)->startOfMonth())
+            ->groupBy('month_key')
+            ->orderBy('month_key')
+            ->get();
+
+        foreach ($monthlyResults as $result) {
+            if ($monthlyArticleCounts->has($result->month_key)) {
+                $monthData = $monthlyArticleCounts->get($result->month_key);
+                $monthData['total'] = (int) $result->total;
+                $monthlyArticleCounts->put($result->month_key, $monthData);
+            }
+        }
+
+        $topArticles = \App\Models\Article::where('status', 'approved')
+            ->orderByDesc('views')
+            ->take(5)
+            ->get(['id', 'title', 'slug', 'views', 'category']);
+
         return view('admin.dashboard', compact(
             'user',
             'user_meta',
@@ -48,7 +76,9 @@ class DashboardController extends Controller
             'totalCategories',
             'totalTags',
             'totalSubscribers',
-            'recentArticles'
+            'recentArticles',
+            'monthlyArticleCounts',
+            'topArticles'
         ));
     }
 
