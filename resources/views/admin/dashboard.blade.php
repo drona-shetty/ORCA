@@ -149,22 +149,22 @@
                             <h2>{{ $user->name }}</h2>
                             <h3>Administrator</h3>
                             <div class="social-links mt-2">
-                                @if (optional($user_meta)->twitter != '#' && optional($user_meta)->twitter != '')
+                                @if (!empty(optional($user_meta)->twitter) && optional($user_meta)->twitter !== '#')
                                     <a href="{{ optional($user_meta)->twitter }}" class="twitter">
                                         <i class="bi bi-twitter"></i>
                                     </a>
                                 @endif
-                                @if (optional($user_meta)->facebook != '#' && optional($user_meta)->facebook != '')
+                                @if (!empty(optional($user_meta)->facebook) && optional($user_meta)->facebook !== '#')
                                     <a href="{{ optional($user_meta)->facebook }}" class="facebook">
                                         <i class="bi bi-facebook"></i>
                                     </a>
                                 @endif
-                                @if (optional($user_meta)->instagram != '#' && optional($user_meta)->instagram != '')
+                                @if (!empty(optional($user_meta)->instagram) && optional($user_meta)->instagram !== '#')
                                     <a href="{{ optional($user_meta)->instagram }}" class="instagram">
                                         <i class="bi bi-instagram"></i>
                                     </a>
                                 @endif
-                                @if (optional($user_meta)->linkedin != '#' && optional($user_meta)->linkedin != '')
+                                @if (!empty(optional($user_meta)->linkedin) && optional($user_meta)->linkedin !== '#')
                                     <a href="{{ optional($user_meta)->linkedin }}" class="linkedin">
                                         <i class="bi bi-linkedin"></i>
                                     </a>
@@ -279,10 +279,10 @@
                                             <label for="gender" class="col-md-4 col-lg-3 col-form-label">Gender</label>
                                             <div class="col-md-8 col-lg-9">
                                                 <select name="gender" class="form-control" id="gender">
-                                                    <option value="male" <?php optional($user_meta)->gender == 'male' ? 'selected' : ''; ?>>
+                                                    <option value="male" <?php echo optional($user_meta)->gender == 'male' ? 'selected' : ''; ?>>
                                                         Male
                                                     </option>
-                                                    <option value="female" <?php optional($user_meta)->gender == 'female' ? 'selected' : ''; ?>>
+                                                    <option value="female" <?php echo optional($user_meta)->gender == 'female' ? 'selected' : ''; ?>>
                                                         Female
                                                     </option>
                                                 </select>
