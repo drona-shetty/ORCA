@@ -96,15 +96,6 @@
         });
     }
 
-    var sidebarToggle = document.querySelector('.toggle-sidebar-btn');
-    if (sidebarToggle) {
-        sidebarToggle.addEventListener('click', function () {
-            if (window.innerWidth < 1200) {
-                document.body.classList.toggle('toggle-sidebar');
-            }
-        });
-    }
-
     window.addEventListener('resize', function () {
         if (window.innerWidth >= 1200) document.body.classList.remove('toggle-sidebar');
     });
