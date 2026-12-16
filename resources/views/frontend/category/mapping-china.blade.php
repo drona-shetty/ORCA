@@ -69,6 +69,44 @@
                 @include('frontend.map.map')
                 @include('frontend.mapmodals')
             </div>
+            <style>
+                /* Mapping China palette sampled from the supplied reference image. */
+                .mapping-china-page .mapping-china-map,
+                .mapping-china-page .china-map-wrapper,
+                .mapping-china-page .china-map-wrapper svg {
+                    background: #f7f7ea !important;
+                }
+                .mapping-china-page .china-map-wrapper .province-link path {
+                    fill: #e54645 !important;
+                    fill-opacity: 1 !important;
+                    stroke: #f7f7ea !important;
+                    stroke-width: 4;
+                }
+                .mapping-china-page .china-map-wrapper .province-link[data-province="xinjiang"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="xizang"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="neimenggu"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="ningxia"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="guangxi"] path {
+                    fill: #e96e6c !important;
+                }
+                .mapping-china-page .china-map-wrapper .province-link[data-province="beijing"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="tianjin"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="shanghai"] path,
+                .mapping-china-page .china-map-wrapper .province-link[data-province="chongqing"] path {
+                    fill: #762b2b !important;
+                }
+                .mapping-china-page .china-map-wrapper .province-link:hover path,
+                .mapping-china-page .china-map-wrapper .province-link.active path {
+                    filter: brightness(.88);
+                }
+                .mapping-china-page .china-map-wrapper .cls-1 { fill: #e96e6c !important; }
+                .mapping-china-page .china-map-wrapper .cls-2 { fill: #e54645 !important; }
+                .mapping-china-page .china-map-wrapper .cls-3 { fill: #762b2b !important; }
+                .mapping-china-page .china-map-wrapper .cls-4 {
+                    fill: #171717 !important;
+                    font-size: 52px !important;
+                }
+            </style>
         </div>
     </section>
 
