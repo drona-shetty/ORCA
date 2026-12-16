@@ -96,7 +96,7 @@
                                                 class="badge-text white-75 white-hover">{{ $opinionCategory->category }}</span>
                                         </span>
                                     </a>
-                                    <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                    <a href="{{ $article->frontend_url }}">
                                         <h3 class="title text-style-9 white">{{ $article->title }}</h3>
                                     </a>
                                     <hr class="gray-25">
@@ -178,7 +178,7 @@
                             </div>
                             <!-- Body -->
                             <div class="card-body rounded-bottom bg-color white">
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                <a href="{{ $article->frontend_url }}">
                                     <h3 class="title text-style-11 black">{{ $article->title }}</h3>
                                 </a>
                                 <p class="description line-clamp-3">
@@ -199,7 +199,7 @@
                                 </div>
                             </div>
                             <!-- Link -->
-                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}" class="full-link"></a>
+                            <a href="{{ $article->frontend_url }}" class="full-link"></a>
                         </div>
                     </div>
                 @endforeach
@@ -355,7 +355,7 @@
                                                                 class="badge-text white-75 white-hover">{{ $cicmCategory->category }}</span>
                                                         </span>
                                                     </a>
-                                                    <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                                    <a href="{{ $article->frontend_url }}">
                                                         <h3 class="title text-style-9 white">{{ $article->title }}</h3>
                                                     </a>
                                                     <hr class="gray-25">
@@ -413,7 +413,7 @@
                                                                 class="badge-text white-75 white-hover">{{ $cicmInsightCategory->category }}</span>
                                                         </span>
                                                     </a>
-                                                    <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                                    <a href="{{ $article->frontend_url }}">
                                                         <h3 class="title text-style-9 white">{{ $article->title }}</h3>
                                                     </a>
                                                     <hr class="gray-25">
@@ -487,7 +487,7 @@
                                         <span class="badge-text white white-hover">{{ $issueCategory->category }}</span>
                                     </span>
                                 </a>
-                                <a href="{{ url('article/' . $issueArticles[0]->id . '/' . $issueArticles[0]->slug) }}">
+                                <a href="{{ $issueArticles[0]->frontend_url }}">
                                     <h3 class="title text-style-9 white">{{ $issueArticles[0]->title }}</h3>
                                 </a>
                                 <hr class="gray-25">
@@ -530,7 +530,7 @@
                                         <span class="badge-text white white-hover">{{ $issueCategory->category }}</span>
                                     </span>
                                 </a>
-                                <a href="{{ url('article/' . $issueArticles[1]->id . '/' . $issueArticles[1]->slug) }}">
+                                <a href="{{ $issueArticles[1]->frontend_url }}">
                                     <h3 class="title text-style-9 white">{{ $issueArticles[1]->title }}</h3>
                                 </a>
                                 <hr class="gray-25">
@@ -570,7 +570,7 @@
                                         <span class="badge-text white white-hover">{{ $issueCategory->category }}</span>
                                     </span>
                                 </a>
-                                <a href="{{ url('article/' . $issueArticles[2]->id . '/' . $issueArticles[2]->slug) }}">
+                                <a href="{{ $issueArticles[2]->frontend_url }}">
                                     <h3 class="title text-style-9 white">{{ $issueArticles[2]->title }}</h3>
                                 </a>
                                 <hr class="gray-25">

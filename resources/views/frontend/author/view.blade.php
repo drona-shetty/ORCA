@@ -179,7 +179,7 @@
                             </div>
 
                             @if ($category)
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                <a href="{{ $article->frontend_url }}"
                                     class="full-link"></a>
                             @else
                                 <a href="{{ url('episodesofexchanges/' . $article->id . '/' . $article->slug) }}"

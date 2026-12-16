@@ -380,64 +380,21 @@ Route::get('/sitemap.xml', function () {
         }
     }
 
-    // Add dynamic routes (e.g., posts)
+    // Add dynamic author and article URLs using each article's canonical category route.
     foreach (App\Models\User::where('role', 'author')->with('meta')->get() as $author) {
-        $urls[] = [
-            'loc' => url("/author/{$author->meta->slug}"),
-            'priority' => '0.5',
-            'lastmod' => $author->updated_at->toAtomString(),
-            'changefreq' => 'monthly',
-        ];
+        if ($author->meta) {
+            $urls[] = [
+                'loc' => url("/author/{$author->meta->slug}"),
+                'priority' => '0.5',
+                'lastmod' => $author->updated_at->toAtomString(),
+                'changefreq' => 'monthly',
+            ];
+        }
     }
 
-    foreach (App\Models\Article::select('id', 'slug', 'updated_at')->where('category', 31)->get() as $article) {
+    foreach (App\Models\Article::with('articleCategory')->get() as $article) {
         $urls[] = [
-            'loc' => url("/events/{$article->slug}"),
-            'priority' => '0.8',
-            'lastmod' => $article->updated_at->toAtomString(),
-            'changefreq' => 'monthly',
-        ];
-    }
-
-    foreach (App\Models\Article::select('id', 'slug', 'updated_at')->where('category', 35)->get() as $article) {
-        $urls[] = [
-            'loc' => url("/infographics/{$article->slug}"),
-            'priority' => '0.8',
-            'lastmod' => $article->updated_at->toAtomString(),
-            'changefreq' => 'monthly',
-        ];
-    }
-
-    foreach (App\Models\Article::select('id', 'slug', 'updated_at')->where('category', 33)->get() as $article) {
-        $urls[] = [
-            'loc' => url("/centralcommittee/20cc/{$article->slug}"),
-            'priority' => '0.8',
-            'lastmod' => $article->updated_at->toAtomString(),
-            'changefreq' => 'monthly',
-        ];
-    }
-
-    foreach (App\Models\Article::select('id', 'slug', 'updated_at')->where('category', 20)->get() as $article) {
-        $urls[] = [
-            'loc' => url("/article/{$article->slug}"),
-            'priority' => '0.8',
-            'lastmod' => $article->updated_at->toAtomString(),
-            'changefreq' => 'monthly',
-        ];
-    }
-
-    foreach (App\Models\Article::select('id', 'slug', 'updated_at')->where('category', 22)->get() as $article) {
-        $urls[] = [
-            'loc' => url("/{$article->slug}"),
-            'priority' => '0.8',
-            'lastmod' => $article->updated_at->toAtomString(),
-            'changefreq' => 'monthly',
-        ];
-    }
-
-    foreach (App\Models\Article::select('id', 'slug', 'updated_at')->whereNotIn('category', [20, 33, 35, 31, 22])->get() as $article) {
-        $urls[] = [
-            'loc' => url("/article/{$article->id}/{$article->slug}"),
+            'loc' => $article->frontend_url,
             'priority' => '0.8',
             'lastmod' => $article->updated_at->toAtomString(),
             'changefreq' => 'monthly',
@@ -510,7 +467,8 @@ Route::controller(ArticleController::class)->group(function () {
     Route::get('/events/{slug}', 'viewevent');
     Route::get('/infographics/{slug}', 'graphics');
     Route::get('/centralcommittee/20cc/{slug}', 'twentycc');
-    Route::get('/article/{slug}/{id}', 'show');
+    Route::get('/article/{first}/{second}', 'show');
+    Route::get('/featured/{id}/{slug}', 'featured')->whereNumber('id');
     Route::get('/article/{slug}', 'cicmnews');
     Route::post('/search', 'search');
     Route::post('/search/ajax', 'ajax_search');
@@ -620,4 +578,4 @@ Route::view('/reports', 'report')->name('reports');
 Route::view('/china-map','frontend.map.index')->name('china-map');
 
 // Fallback route to display featured article by slug
-Route::get('/{slug}', [ArticleController::class, 'featured']);
+Route::get('/{slug}', [ArticleController::class, 'featuredLegacy']);

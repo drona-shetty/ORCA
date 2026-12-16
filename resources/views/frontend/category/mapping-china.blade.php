@@ -470,7 +470,7 @@
             @if($articles->isNotEmpty())
                 <div class="row g-4">
                     @foreach($articles as $article)
-                        @php($articleUrl = url('article/' . $article->slug . '/' . $article->id))
+                        @php($articleUrl = $article->frontend_url)
                         <article class="col-12 col-md-6 col-lg-4">
                             <div class="mapping-china-card">
                                 <a href="{{ $articleUrl }}" class="mapping-china-card-image">

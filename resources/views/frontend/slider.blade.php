@@ -466,7 +466,7 @@
 
                             {{-- Title --}}
                             <h2 class="swipeflow-title">
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                <a href="{{ $article->frontend_url }}">
                                     {{ $article->title }}
                                 </a>
                             </h2>
@@ -479,7 +479,7 @@
                             @endif
 
                             {{-- Read More --}}
-                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                            <a href="{{ $article->frontend_url }}"
                                 class="swipeflow-read-more">
                                 <span>READ ARTICLE</span>
                                 <span class="swipeflow-arrow">

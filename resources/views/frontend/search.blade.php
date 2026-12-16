@@ -49,7 +49,7 @@
             </div>
             <!-- Body -->
             <div class="card-body bg-color white">
-              <a href="{{url('article/'.$article->id.'/'.$article->slug)}}">
+              <a href="{{$article->frontend_url}}">
                  <h3 class="title text-style-11 black"> {{ $article->title }}</h3>
                </a>
               <p class="description line-clamp-3">{{ $article->subtitle }}</p>

@@ -528,7 +528,7 @@
 
                             {{-- TITLE --}}
                             <h2 class="article-title">
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                <a href="{{ $article->frontend_url }}">
                                     {{ $article->title }}
                                 </a>
                             </h2>
@@ -541,7 +541,7 @@
                             @endif
 
                             {{-- READ ARTICLE --}}
-                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                            <a href="{{ $article->frontend_url }}"
                                 class="article-read-more">
                                 READ ARTICLE
                                 <span>

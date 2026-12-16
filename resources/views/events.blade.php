@@ -563,7 +563,7 @@
                             </p>
                         @endif
                         <a
-                            href="{{ url('article/' . $featuredEvent->id . '/' . $featuredEvent->slug) }}"
+                            href="{{ $featuredEvent->frontend_url }}"
                             class="orca-event-link"
                         >
                             Explore Event
@@ -644,7 +644,7 @@
                                 <span class="orca-event-category">
                                     ORCA Event
                                 </span>
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                <a href="{{ $article->frontend_url }}">
                                     View Event →
                                 </a>
                             </div>

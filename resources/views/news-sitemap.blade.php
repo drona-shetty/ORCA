@@ -8,7 +8,7 @@
 
         <url>
 
-            <loc>{{ url('/article/' . $article->id . '/' . $article->slug) }}</loc>
+            <loc>{{ $article->frontend_url }}</loc>
 
             <news:news>
 

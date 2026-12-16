@@ -291,12 +291,12 @@
                 <div class="mc-related-grid">
                     @foreach($relatedArticles as $related)
                         <article class="mc-related-card">
-                            <a class="mc-related-card-image" href="{{ url('article/' . $related->slug . '/' . $related->id) }}">
+                            <a class="mc-related-card-image" href="{{ $related->frontend_url }}">
                                 <x-webp-image src="images/article/{!! $related->title_image !!}" alt="{{ $related->title }}" loading="lazy" />
                             </a>
                             <div class="mc-related-card-body">
                                 <span class="mc-related-date">{{ optional($related->created_at)->format('j F Y') }}</span>
-                                <h3><a href="{{ url('article/' . $related->slug . '/' . $related->id) }}">{{ $related->title }}</a></h3>
+                                <h3><a href="{{ $related->frontend_url }}">{{ $related->title }}</a></h3>
                             </div>
                         </article>
                     @endforeach

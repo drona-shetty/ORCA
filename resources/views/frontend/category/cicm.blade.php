@@ -228,12 +228,12 @@
                     </div>
                 </div>
                 <article class="cicm-featured">
-                    <a class="cicm-featured-image" href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}" aria-label="{{ $featured->title }}">
+                    <a class="cicm-featured-image" href="{{ $featured->frontend_url }}" aria-label="{{ $featured->title }}">
                         <x-webp-image src="{{ asset('images/article/' . $featured->title_image) }}" alt="{{ $featured->title }}" loading="lazy" />
                     </a>
                     <div class="cicm-featured-content">
                         <span class="cicm-kicker">{{ \Carbon\Carbon::parse($featured->created_at)->format('F j, Y') }}</span>
-                        <h3><a href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}">{{ $featured->title }}</a></h3>
+                        <h3><a href="{{ $featured->frontend_url }}">{{ $featured->title }}</a></h3>
                         @if ($featured->subtitle)
                             <p>{{ $featured->subtitle }}</p>
                         @endif
@@ -249,7 +249,7 @@
                                 <span>{{ $featuredAuthor->name }}</span>
                             @endif
                         </div>
-                        <a class="cicm-featured-cta" href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}">Read the edition <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="cicm-featured-cta" href="{{ $featured->frontend_url }}">Read the edition <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </article>
             </div>
@@ -280,12 +280,12 @@
                     <article class="cicm-article-row" data-title="{{ strtolower($article->title . ' ' . ($article->subtitle ?? '')) }}" data-year="{{ \Carbon\Carbon::parse($article->created_at)->format('Y') }}">
                         <div class="cicm-article-date">{{ \Carbon\Carbon::parse($article->created_at)->format('d M Y') }}</div>
                         <div>
-                            <h3><a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">{{ $article->title }}</a></h3>
+                            <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
                             @if ($article->subtitle)
                                 <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->subtitle), 155) }}</p>
                             @endif
                         </div>
-                        <a class="cicm-article-arrow" href="{{ url('article/' . $article->id . '/' . $article->slug) }}" aria-label="Read {{ $article->title }}"><i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="cicm-article-arrow" href="{{ $article->frontend_url }}" aria-label="Read {{ $article->title }}"><i class="fa-solid fa-arrow-right"></i></a>
                     </article>
                 @empty
                     <p class="cicm-empty">There are no previous editions to display yet.</p>

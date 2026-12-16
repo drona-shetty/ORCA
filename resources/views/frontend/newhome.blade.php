@@ -87,7 +87,7 @@ if(Auth::check()){
         <!-- Intro -->
         <div class="slide-content">
           <div class="slide-description">
-           <a href="{{url('article/'.$article->id)}}/{{$article->slug}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
+           <a href="{{$article->frontend_url}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
             <div class="description gray">
               <p class="subtitledesign">{{ $article->subtitle }}</p>
             </div>
@@ -115,7 +115,7 @@ if(Auth::check()){
        
         <!-- Info menu -->
         <div class="slide-info">
-          <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="slide-info-item">
+          <a href="{{$article->frontend_url}}" class="slide-info-item">
             <h3 class="slide-info-title">{{$article->title}} <i class="fas fa-chevron-right icon"></i></h3>
             <span class="slide-info-detail">{{ $article->subtitle }}</span>
           </a>
@@ -142,7 +142,7 @@ if(Auth::check()){
         <div class="slide-content">
           
           <div class="slide-description">
-           <a href="{{url('article/'.$article->id)}}/{{$article->slug}}"> <span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
+           <a href="{{$article->frontend_url}}"> <span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
             <div class="description gray">
               <p class="subtitledesign">{{$article->subtitle}}</p>
             </div>
@@ -200,7 +200,7 @@ if(Auth::check()){
         <div class="slide-content">
           
           <div class="slide-description">
-            <a href="{{url('article/'.$article->id)}}/{{$article->slug}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
+            <a href="{{$article->frontend_url}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
             <div class="description gray">
               <p class="subtitledesign">{{$article->subtitle}}</p>
             </div>
@@ -257,7 +257,7 @@ if(Auth::check()){
         <div class="slide-content">
           
           <div class="slide-description">
-            <a href="{{url('article/'.$article->id)}}/{{$article->slug}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
+            <a href="{{$article->frontend_url}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
             <div class="description gray">
               <p class="subtitledesign">{{$article->subtitle}}</p>
             </div>
@@ -314,7 +314,7 @@ if(Auth::check()){
         <div class="slide-content">
           
           <div class="slide-description">
-            <a href="{{url('article/'.$article->id)}}/{{$article->slug}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
+            <a href="{{$article->frontend_url}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
             <div class="description gray">
               <p class="subtitledesign">{{$article->subtitle}}</p>
             </div>
@@ -371,7 +371,7 @@ if(Auth::check()){
         <div class="slide-content">
           
           <div class="slide-description">
-            <a href="{{url('article/'.$article->id)}}/{{$article->slug}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
+            <a href="{{$article->frontend_url}}"><span class="text-2 text-style-7 text-italic black">{{$article->title}}</span></a>
             <div class="description gray">
               <p class="subtitledesign">{{$article->subtitle}}</p>
             </div>
@@ -2955,7 +2955,7 @@ html {
                 <!-- Overlay -->
                 <div class="overlay black"></div>
                 <!-- Link -->
-                <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="full-link"></a>
+                <a href="{{$article->frontend_url}}" class="full-link"></a>
               </div>
             </div>
             @endforeach
@@ -3001,7 +3001,7 @@ html {
                 <!-- Overlay -->
                 <div class="overlay black"></div>
                 <!-- Link -->
-                <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="full-link"></a>
+                <a href="{{$article->frontend_url}}" class="full-link"></a>
               </div>
             </div>
             @endforeach
@@ -3047,7 +3047,7 @@ html {
                 <!-- Overlay -->
                 <div class="overlay black"></div>
                 <!-- Link -->
-                <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="full-link"></a>
+                <a href="{{$article->frontend_url}}" class="full-link"></a>
               </div>
             </div>
             @endforeach
@@ -3091,7 +3091,7 @@ html {
                 <!-- Overlay -->
                 <div class="overlay black"></div>
                 <!-- Link -->
-                <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="full-link"></a>
+                <a href="{{$article->frontend_url}}" class="full-link"></a>
               </div>
             </div>
             @endforeach
@@ -3135,7 +3135,7 @@ html {
                 <!-- Overlay -->
                 <div class="overlay black"></div>
                 <!-- Link -->
-                <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="full-link"></a>
+                <a href="{{$article->frontend_url}}" class="full-link"></a>
               </div>
             </div>
             @endforeach
@@ -3179,7 +3179,7 @@ html {
                 <!-- Overlay -->
                 <div class="overlay black"></div>
                 <!-- Link -->
-                <a href="{{url('article/'.$article->id)}}/{{$article->slug}}" class="full-link"></a>
+                <a href="{{$article->frontend_url}}" class="full-link"></a>
               </div>
             </div>
             @endforeach

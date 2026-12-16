@@ -78,7 +78,7 @@
                                 </div>
                             </div>
                             <!-- Link -->
-                            <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}" class="full-link"></a>
+                            <a href="{{ $article->frontend_url }}" class="full-link"></a>
                         </div>
                     </div>
                     <?php $i++; ?>

@@ -3,7 +3,7 @@
     <article class="yn__infinite-item">
         <div class="item-outer row">
             <div class="item__image col-12 col-md-4 mb-3 mb-md-0">
-                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                <a href="{{ $article->frontend_url }}">
                     <img height="200" class="w-100"
                         loading="lazy"src="{{ asset('images/article/' . $article->title_image) }}" alt="">
                 </a>
@@ -14,7 +14,7 @@
                 </div>
                 <div class="meta-title">
                     <h4>
-                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                        <a href="{{ $article->frontend_url }}">
                             {{ $article->title }}
                         </a>
                     </h4>

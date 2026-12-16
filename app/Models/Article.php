@@ -46,4 +46,33 @@ class Article extends Model
             ->orderBy('sequence_no')
             ->orderBy('id');
     }
+    /**
+     * Canonical public URL for this article, based on its category.
+     * Category-specific article types retain their dedicated endpoints.
+     */
+    public function getFrontendUrlAttribute()
+    {
+        $categorySlug = $this->relationLoaded('articleCategory')
+            ? optional($this->articleCategory)->slug
+            : $this->articleCategory()->value('slug');
+
+        $slug = $this->slug;
+
+        switch ($categorySlug) {
+            case 'backgrounders':
+                return url('/featured/' . $this->id . '/' . $slug);
+            case 'cicm':
+                return url('/article/' . $slug);
+            case 'events':
+                return url('/events/' . $slug);
+            case 'infographics':
+                return url('/infographics/' . $slug);
+            case 'central-committee':
+                return url('/centralcommittee/20cc/' . $slug);
+            case 'special-report':
+                return url('/specialreport/' . $slug);
+            default:
+                return url('/article/' . $this->id . '/' . $slug);
+        }
+    }
 }

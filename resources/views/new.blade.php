@@ -72,7 +72,7 @@
                                     <h3>
                                         {{ $article->title }}
                                     </h3>
-                                    <a href="{{ url('/article/' . $article->slug) }}"
+                                    <a href="{{ $article->frontend_url }}"
                                     class="editorial-read-more">
                                         Read Article
                                         <i class="fas fa-arrow-right"></i>
@@ -107,7 +107,7 @@
                         <span class="section-heading-line"></span>
                     </div>
                     @if($cicmArticle)
-                        <a href="{{ url('/article/' . $cicmArticle->slug) }}"
+                        <a href="{{ $cicmArticle->frontend_url }}"
                         class="cicm-article-link">
                             <div class="cicm-article-image">
                                 <img
@@ -204,7 +204,7 @@
                 <div class="secondary-feature-grid">
                     {{-- LEFT: ARTICLE IMAGE --}}
                     <div class="secondary-feature-image">
-                        <a href="{{ url('/article/' . $secondaryFeaturedArticle->slug) }}">
+                        <a href="{{ $secondaryFeaturedArticle->frontend_url }}">
                             <img
                                 src="{{ asset('images/article/' . $secondaryFeaturedArticle->title_image) }}"
                                 alt="{{ $secondaryFeaturedArticle->title }}"
@@ -230,7 +230,7 @@
                                 </span>
                             </a>
                         @endif
-                        <h2><a style="color: black;" href="{{ url('/article/' . $secondaryFeaturedArticle->slug) }}">
+                        <h2><a style="color: black;" href="{{ $secondaryFeaturedArticle->frontend_url }}">
                             {{ $secondaryFeaturedArticle->title }}
                         </a></h2>
                         @if($secondaryFeaturedArticle->subtitle)
@@ -250,7 +250,7 @@
                                 </span>
                             @endif
                         </div>
-                        <a href="{{ url('/article/' . $secondaryFeaturedArticle->slug) }}"
+                        <a href="{{ $secondaryFeaturedArticle->frontend_url }}"
                         class="secondary-feature-button">
                             Read Full Article
                             <i class="fas fa-arrow-right"></i>
@@ -278,7 +278,7 @@
                         @forelse ($latestPublications as $article)
                             <div class="swiper-slide">
                                 <article class="orca-publication-card">
-                                    <a href="{{ url('/article/' . $article->id . '/' . $article->slug) }}"
+                                    <a href="{{ $article->frontend_url }}"
                                     class="orca-publication-image">
                                         <img
                                             src="{{ asset('images/article/' . $article->title_image) }}"
@@ -297,7 +297,7 @@
                                         @endif
 
                                         <h3>
-                                            <a href="{{ url('/article/' . $article->id . '/' . $article->slug) }}">
+                                            <a href="{{ $article->frontend_url }}">
                                                 {{ $article->title }}
                                             </a>
                                         </h3>
@@ -362,7 +362,7 @@
                         @forelse ($latestIssueBriefs as $article)
                             <div class="swiper-slide">
                                 <article class="orca-publication-card">
-                                    <a href="{{ url('/article/' . $article->id . '/' . $article->slug) }}"
+                                    <a href="{{ $article->frontend_url }}"
                                     class="orca-publication-image">
                                         <img
                                             src="{{ asset('images/article/' . $article->title_image) }}"
@@ -381,7 +381,7 @@
                                         @endif
 
                                         <h3>
-                                            <a href="{{ url('/article/' . $article->id . '/' . $article->slug) }}">
+                                            <a href="{{ $article->frontend_url }}">
                                                 {{ $article->title }}
                                             </a>
                                         </h3>

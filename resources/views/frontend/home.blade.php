@@ -431,7 +431,7 @@
                                 <!-- Overlay -->
                                 <div class="overlay black"></div>
                                 <!-- Link -->
-                                <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}"
+                                <a href="{{ $article->frontend_url }}"
                                     class="full-link"></a>
                             </div>
                         </div>

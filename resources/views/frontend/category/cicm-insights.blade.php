@@ -62,7 +62,7 @@
                                 </div>
                              
                                 <div class="card-body rounded-bottom bg-color white">
-                                    <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}">
+                                    <a href="{{ $article->frontend_url }}">
                                         <h3 class="title text-style-11 black">{{ $article->title }}</h3>
                                     </a>
                                     <p class="description line-clamp-3">
@@ -97,7 +97,7 @@
                                     </div>
                                 </div>
                                
-                                <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}" class="full-link"></a>
+                                <a href="{{ $article->frontend_url }}" class="full-link"></a>
                             </div>
                         </div>
                         <?php $i++; ?>

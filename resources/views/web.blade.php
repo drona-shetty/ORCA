@@ -438,7 +438,7 @@ if (Auth::check()) {
                                                                     <!-- Metadata -->
                                                                     <div class="card-metadata">
                                                                         <div class="item">
-                                                                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                                                            <a href="{{ $article->frontend_url }}"
                                                                                 class="link gray primary-hover"><i
                                                                                     class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
 
@@ -449,7 +449,7 @@ if (Auth::check()) {
                                                             <!-- Overlay -->
                                                             <div class="overlay black"></div>
                                                             <!-- Link -->
-                                                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                                            <a href="{{ $article->frontend_url }}"
                                                                 class="full-link"></a>
                                                         </div>
                                                     </div>

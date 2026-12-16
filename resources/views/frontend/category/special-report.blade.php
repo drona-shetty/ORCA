@@ -485,7 +485,7 @@
                         @endphp
                         <div class="col-12 col-md-6 col-xl-4 load-more-item-2 orca-special-item">
                             <article class="orca-special-card">
-                                <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                <a href="{{ $article->frontend_url }}"
                                    class="orca-special-image"
                                    aria-label="Read {{ $article->title }}">
                                     <x-webp-image
@@ -495,7 +495,7 @@
                                 </a>
                                 <div class="orca-special-card-body">
                                     <h3 class="orca-special-card-title">
-                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                        <a href="{{ $article->frontend_url }}">
                                             {{ $article->title }}
                                         </a>
                                     </h3>

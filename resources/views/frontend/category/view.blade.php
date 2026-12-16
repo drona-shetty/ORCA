@@ -118,7 +118,7 @@
                                 <div class="overlay black"></div>
 
                                 <!-- Link -->
-                                <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}" class="full-link"
+                                <a href="{{ $article->frontend_url }}" class="full-link"
                                     itemprop="url"></a>
 
                             </div>
@@ -128,7 +128,7 @@
                         <!-- Hidden SEO Meta -->
                         <meta itemprop="image" content="{{ asset('images/article/' . $article->title_image) }}">
                         <meta itemprop="mainEntityOfPage"
-                            content="{{ url('article/' . $article->id) }}/{{ $article->slug }}">
+                            content="{{ $article->frontend_url }}">
 
                     </article>
                 @endforeach

@@ -441,7 +441,7 @@
                             <article class="orca-event-card">
                                 <!-- Event Image -->
                                 <div class="orca-event-image">
-                                    <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                    <a href="{{ $article->frontend_url }}"
                                         aria-label="Read {{ $article->title }}">
                                         <x-webp-image
                                             src="{{ asset('images/article/' . $article->title_image) }}"
@@ -460,7 +460,7 @@
 
                                     <!-- Title -->
                                     <h3 class="orca-event-title">
-                                        <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}">
+                                        <a href="{{ $article->frontend_url }}">
                                             {{ $article->title }}
                                         </a>
                                     </h3>

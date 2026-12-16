@@ -115,141 +115,79 @@ class ArticleController extends Controller
         return redirect('yn-admin/articles')->with('success', 'Article created successfully.');
     }
     
-    public function show($slug, $id)
+    public function show($first, $second)
     {
-        // ==========================================
-        // 1. FETCH ARTICLE
-        // ==========================================
-        $article = Article::with(['authors.meta', 'articleTags', 'articleCategory'])->find($id);
-
-        if (!$article) {
-            return abort(404);
+        // Accept the historical slug/id order, but redirect it to id/slug.
+        if (ctype_digit((string) $first)) {
+            $id = (int) $first;
+            $requestedSlug = $second;
+        } else {
+            $id = (int) $second;
+            $requestedSlug = $first;
         }
 
-        // ==========================================
-        // 2. FETCH TAGS, AUTHORS AND CATEGORY
-        // ==========================================
-        $authors = $article->authors;
-        $tags = $article->articleTags;
+        $article = Article::with(['authors.meta', 'articleTags', 'articleCategory'])->findOrFail($id);
         $category = $article->articleCategory;
-        $tag_ids = $tags->pluck('id')->map(function ($id) { return (int) $id; })->all();
 
         if (!$category) {
-            return abort(404);
+            abort(404);
         }
 
-        // ==========================================
-        // 3. CATEGORY DISPLAY FLAGS
-        // ==========================================
+        // Category-specific article types are served by their own actions/routes.
+        $canonicalUrl = $article->frontend_url;
+        $canonicalPath = parse_url($canonicalUrl, PHP_URL_PATH);
+        if ($requestedSlug !== $article->slug || request()->getPathInfo() !== $canonicalPath) {
+            return redirect($canonicalUrl, 301);
+        }
+
+        $authors = $article->authors;
+        $tags = $article->articleTags;
+        $tag_ids = $tags->pluck('id')->map(function ($tagId) {
+            return (int) $tagId;
+        })->all();
 
         $categoryName = strtolower(trim($category->category));
-
-        $isIssueBrief = in_array($categoryName, [
-            'issue brief',
-            'issue briefs'
-        ]);
-
+        $isIssueBrief = in_array($categoryName, ['issue brief', 'issue briefs']);
         $isOpinionPiece = ($categoryName === 'opinion pieces');
 
-        // ==========================================
-        // 4. RELATED ARTICLES - OPINION PIECES
-        // ==========================================
-
-        $relatedArticles = collect();
-
-        // --------------------------------------
-        // PRIORITY 1: SAME CATEGORY
-        // Newest articles first
-        // --------------------------------------
-
-        $relatedArticles = Article::where('status', 'approved')
+        $relatedArticles = Article::with(['articleCategory'])
+            ->where('status', 'approved')
             ->where('category', $article->category)
             ->where('id', '!=', $article->id)
             ->orderBy('created_at', 'desc')
             ->take(4)
             ->get();
 
-        // --------------------------------------
-        // PRIORITY 2: SIMILAR TAGS
-        // Fill remaining slots
-        // --------------------------------------
+        if ($relatedArticles->count() < 4 && !empty($tag_ids)) {
+            $existingIds = $relatedArticles->pluck('id')->push($article->id)->all();
 
-        if ($relatedArticles->count() < 4) {
+            $similarArticles = Article::with(['articleCategory'])
+                ->where('status', 'approved')
+                ->whereNotIn('id', $existingIds)
+                ->whereHas('articleTags', function ($query) use ($tag_ids) {
+                    $query->whereIn('tags.id', $tag_ids);
+                })
+                ->withCount(['articleTags as similarity_score' => function ($query) use ($tag_ids) {
+                    $query->whereIn('tags.id', $tag_ids);
+                }])
+                ->orderByDesc('similarity_score')
+                ->orderByDesc('created_at')
+                ->take(4 - $relatedArticles->count())
+                ->get();
 
-            $currentTagIds = is_array($tag_ids)
-                ? array_map('intval', $tag_ids)
-                : [];
-
-            $existingIds = $relatedArticles
-                ->pluck('id')
-                ->push($article->id)
-                ->all();
-
-            if (!empty($currentTagIds)) {
-
-                $similarArticles = Article::where('status', 'approved')
-                    ->whereNotIn('id', $existingIds)
-                    ->whereHas('articleTags', function ($query) use ($currentTagIds) {
-                        $query->whereIn('tags.id', $currentTagIds);
-                    })
-                    ->withCount(['articleTags as similarity_score' => function ($query) use ($currentTagIds) {
-                        $query->whereIn('tags.id', $currentTagIds);
-                    }])
-                    ->orderByDesc('similarity_score')
-                    ->orderByDesc('created_at')
-                    ->take(4 - $relatedArticles->count())
-                    ->get();
-
-                $relatedArticles = $relatedArticles
-                    ->concat($similarArticles)
-                    ->values();
-            }
+            $relatedArticles = $relatedArticles->concat($similarArticles)->values();
         }
 
-        // ==========================================
-        // 5. ARTICLE URL REDIRECTION
-        // ==========================================
-
-        $slug = $category->slug;
-
-        $viewMap = [
-            'backgrounders' => "/{$article->slug}",
-            'cicm' => "/article/{$article->slug}",
-            'events' => "/events/{$article->slug}",
-            'central-committee' => "/centralcommittee/20cc/{$article->slug}",
-            'infographics' => "/infographics/{$article->slug}",
-            'special-report' => "/specialreport/{$article->slug}",
-        ];
-
-        // ==========================================
-        // 6. RETURN ARTICLE VIEW
-        // ==========================================
-
-        if (isset($viewMap[$slug])) {
-            return redirect($viewMap[$slug]);
-        }
-
-        // Mapping China gets its own editorial article template.
-        if ($slug === 'mapping-china') {
+        if ($category->slug === 'mapping-china') {
             return view('frontend.article.mapping-china', compact(
-                'article',
-                'tags',
-                'authors',
-                'category',
-                'isIssueBrief',
-                'isOpinionPiece',
-                'relatedArticles'
+                'article', 'tags', 'authors', 'category',
+                'isIssueBrief', 'isOpinionPiece', 'relatedArticles'
             ));
         }
 
         return view('frontend.article.view', compact(
-            'article',
-            'tags',
-            'authors',
-            'category',
-            'isIssueBrief',
-            'isOpinionPiece',
-            'relatedArticles'
+            'article', 'tags', 'authors', 'category',
+            'isIssueBrief', 'isOpinionPiece', 'relatedArticles'
         ));
     }
 
@@ -337,9 +275,20 @@ class ArticleController extends Controller
         return redirect('yn-admin/articles');
     }
 
-    public function featured($slug)
+    public function featured($id, $slug)
     {
-        return $this->renderBySlugAndView($slug, 'frontend.article.featured', 'backgrounders');
+        return $this->renderByIdAndView($id, $slug, 'frontend.article.featured', 'backgrounders');
+    }
+
+    // Retain legacy /{slug} links and permanently redirect them to the new featured URL.
+    public function featuredLegacy($slug)
+    {
+        $article = Article::where('slug', $slug)->firstOrFail();
+        if (!$article->articleCategory || $article->articleCategory->slug !== 'backgrounders') {
+            abort(404);
+        }
+
+        return redirect($article->frontend_url, 301);
     }
 
     public function cicmnews($slug)
@@ -365,13 +314,36 @@ class ArticleController extends Controller
     public function specialreport($slug)
     {
         $article = Article::where('slug', $slug)->firstOrFail();
-
         $article->load(['authors.meta', 'articleTags', 'articleCategory']);
+
+        if (!$article->articleCategory || $article->articleCategory->slug !== 'special-report') {
+            abort(404);
+        }
+
         $authors = $article->authors;
         $category = $article->articleCategory;
         $tags = $article->articleTags;
 
         return view('frontend.article.special-report', compact('article', 'tags', 'authors', 'category'));
+    }
+
+    private function renderByIdAndView($id, $slug, $view, $categorySlug)
+    {
+        $article = Article::with(['authors.meta', 'articleTags', 'articleCategory'])->findOrFail($id);
+        $category = $article->articleCategory;
+
+        if (!$category || $category->slug !== $categorySlug) {
+            abort(404);
+        }
+
+        if ($article->slug !== $slug) {
+            return redirect($article->frontend_url, 301);
+        }
+
+        $tags = $article->articleTags;
+        $authors = $article->authors;
+
+        return view($view, compact('article', 'tags', 'authors', 'category'));
     }
 
     private function renderBySlugAndView($slug, $view, $categorySlug)
@@ -391,6 +363,7 @@ class ArticleController extends Controller
         $authors = $article->authors;
 
         $eventSpeakers = collect();
+        $speakers = collect();
         if ($categorySlug === 'events') {
             $eventSpeakers = $article->eventSpeakers()->with('meta')->get();
 
@@ -433,7 +406,7 @@ class ArticleController extends Controller
 
     public function ajax_loadmore(Request $request)
     {
-        $articles = Article::select('id', 'title', 'subtitle', 'title_image', 'slug', 'read_time', 'created_at', 'category')
+        $articles = Article::with('articleCategory')->select('id', 'title', 'subtitle', 'title_image', 'slug', 'read_time', 'created_at', 'category')
             ->where('status', 'approved')
             ->orderBy('created_at', 'desc')
             ->paginate(5);

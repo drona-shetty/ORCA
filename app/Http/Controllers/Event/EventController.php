@@ -14,13 +14,13 @@ class EventController extends Controller
         $today = Carbon::today();
 
         // Upcoming events: today and future dates
-        $upcomingEvents = Article::where('category', 31)
+        $upcomingEvents = Article::with('articleCategory')->where('category', 31)
             ->where('status', 'approved')
             ->whereDate('created_at', '>=', $today)
             ->orderBy('created_at', 'asc')
             ->get();
 
-        $articles = Article::where('category', '31')
+        $articles = Article::with('articleCategory')->where('category', '31')
             ->where('status', 'approved')
             ->orderBy('created_at', 'desc')
             ->paginate(6);

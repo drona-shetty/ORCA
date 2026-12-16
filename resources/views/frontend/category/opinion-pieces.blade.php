@@ -509,7 +509,7 @@
                         ================================== -->
                         <div class="opinion-card-content">
                             <!-- Article Title -->
-                             <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}"
+                             <a href="{{ $article->frontend_url }}"
                                 class="opinion-card-read-more"
                                 aria-label="Read {{ $article->title }}">
                                 <h2 class="opinion-card-title"
@@ -565,7 +565,7 @@
                         <!-- =================================
                             FULL CARD LINK
                         ================================== -->
-                        <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}"
+                        <a href="{{ $article->frontend_url }}"
                             class="opinion-card-full-link"
                             aria-label="Read {{ $article->title }}">
                         </a>
@@ -575,7 +575,7 @@
                         <meta itemprop="image"
                             content="{{ asset('images/article/' . $article->title_image) }}">
                         <meta itemprop="mainEntityOfPage"
-                            content="{{ url('article/' . $article->id) }}/{{ $article->slug }}">
+                            content="{{ $article->frontend_url }}">
                     </article>
                 @endforeach
             </div>
