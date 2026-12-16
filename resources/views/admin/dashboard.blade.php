@@ -144,28 +144,28 @@
                 <div class="col-xl-4">
                     <div class="card">
                         <div class="card-body profile-card pt-4 d-flex flex-column align-items-center">
-                            <img src="{{ asset('images/author/' . $user_meta->avatar) }}" alt="Profile"
+                            <img src="{{ asset('images/author/' . (optional($user_meta)->avatar ?: 'default.png')) }}" alt="Profile"
                                 class="rounded-circle">
                             <h2>{{ $user->name }}</h2>
                             <h3>Administrator</h3>
                             <div class="social-links mt-2">
-                                @if ($user_meta->twitter != '#' && $user_meta->twitter != '')
-                                    <a href="{{ $user_meta->twitter }}" class="twitter">
+                                @if (optional($user_meta)->twitter != '#' && optional($user_meta)->twitter != '')
+                                    <a href="{{ optional($user_meta)->twitter }}" class="twitter">
                                         <i class="bi bi-twitter"></i>
                                     </a>
                                 @endif
-                                @if ($user_meta->facebook != '#' && $user_meta->facebook != '')
-                                    <a href="{{ $user_meta->facebook }}" class="facebook">
+                                @if (optional($user_meta)->facebook != '#' && optional($user_meta)->facebook != '')
+                                    <a href="{{ optional($user_meta)->facebook }}" class="facebook">
                                         <i class="bi bi-facebook"></i>
                                     </a>
                                 @endif
-                                @if ($user_meta->instagram != '#' && $user_meta->instagram != '')
-                                    <a href="{{ $user_meta->instagram }}" class="instagram">
+                                @if (optional($user_meta)->instagram != '#' && optional($user_meta)->instagram != '')
+                                    <a href="{{ optional($user_meta)->instagram }}" class="instagram">
                                         <i class="bi bi-instagram"></i>
                                     </a>
                                 @endif
-                                @if ($user_meta->linkedin != '#' && $user_meta->linkedin != '')
-                                    <a href="{{ $user_meta->linkedin }}" class="linkedin">
+                                @if (optional($user_meta)->linkedin != '#' && optional($user_meta)->linkedin != '')
+                                    <a href="{{ optional($user_meta)->linkedin }}" class="linkedin">
                                         <i class="bi bi-linkedin"></i>
                                     </a>
                                 @endif
@@ -207,7 +207,7 @@
                             <div class="tab-content pt-2">
                                 <div class="tab-pane fade show active profile-overview" id="profile-overview">
                                     <h5 class="card-title">About</h5>
-                                    <p class="small fst-italic">{{ $user_meta->about }}</p>
+                                    <p class="small fst-italic">{{ optional($user_meta)->about }}</p>
 
                                     <h5 class="card-title">Profile Details</h5>
 
@@ -228,7 +228,7 @@
 
                                     <div class="row">
                                         <div class="col-lg-3 col-md-4 label">Gender</div>
-                                        <div class="col-lg-9 col-md-8 text-capitalize">{{ $user_meta->gender }}</div>
+                                        <div class="col-lg-9 col-md-8 text-capitalize">{{ optional($user_meta)->gender }}</div>
                                     </div>
 
                                 </div>
@@ -251,7 +251,7 @@
                                             <label for="formFile" class="col-md-4 col-lg-3 col-form-label">Profile
                                                 Image</label>
                                             <div class="col-md-8 col-lg-9">
-                                                <img src="{{ asset('images/author/' . $user_meta->avatar) }}"
+                                                <img src="{{ asset('images/author/' . (optional($user_meta)->avatar ?: 'default.png')) }}"
                                                     alt="Profile">
                                                 <div class="pt-2">
                                                     <input class="form-control" type="file" id="formFile" name="avatar"
@@ -271,7 +271,7 @@
                                         <div class="row mb-3">
                                             <label for="about" class="col-md-4 col-lg-3 col-form-label">About</label>
                                             <div class="col-md-8 col-lg-9">
-                                                <textarea name="about" class="form-control" id="about" style="height: 100px">{{ $user_meta->about }}</textarea>
+                                                <textarea name="about" class="form-control" id="about" style="height: 100px">{{ optional($user_meta)->about }}</textarea>
                                             </div>
                                         </div>
 
@@ -279,10 +279,10 @@
                                             <label for="gender" class="col-md-4 col-lg-3 col-form-label">Gender</label>
                                             <div class="col-md-8 col-lg-9">
                                                 <select name="gender" class="form-control" id="gender">
-                                                    <option value="male" <?php $user_meta->gender == 'male' ? 'selected' : ''; ?>>
+                                                    <option value="male" <?php optional($user_meta)->gender == 'male' ? 'selected' : ''; ?>>
                                                         Male
                                                     </option>
-                                                    <option value="female" <?php $user_meta->gender == 'female' ? 'selected' : ''; ?>>
+                                                    <option value="female" <?php optional($user_meta)->gender == 'female' ? 'selected' : ''; ?>>
                                                         Female
                                                     </option>
                                                 </select>
@@ -302,7 +302,7 @@
                                                 Profile</label>
                                             <div class="col-md-8 col-lg-9">
                                                 <input name="twitter" type="text" class="form-control" id="Twitter"
-                                                    value="{{ $user_meta->twitter }}">
+                                                    value="{{ optional($user_meta)->twitter }}">
                                             </div>
                                         </div>
 
@@ -311,7 +311,7 @@
                                                 Profile</label>
                                             <div class="col-md-8 col-lg-9">
                                                 <input name="facebook" type="text" class="form-control"
-                                                    id="Facebook" value="{{ $user_meta->facebook }}">
+                                                    id="Facebook" value="{{ optional($user_meta)->facebook }}">
                                             </div>
                                         </div>
 
@@ -320,7 +320,7 @@
                                                 Profile</label>
                                             <div class="col-md-8 col-lg-9">
                                                 <input name="instagram" type="text" class="form-control"
-                                                    id="Instagram" value="{{ $user_meta->instagram }}">
+                                                    id="Instagram" value="{{ optional($user_meta)->instagram }}">
                                             </div>
                                         </div>
 
@@ -329,7 +329,7 @@
                                                 Profile</label>
                                             <div class="col-md-8 col-lg-9">
                                                 <input name="linkedin" type="text" class="form-control"
-                                                    id="Linkedin" value="{{ $user_meta->linkedin }}">
+                                                    id="Linkedin" value="{{ optional($user_meta)->linkedin }}">
                                             </div>
                                         </div>
 
