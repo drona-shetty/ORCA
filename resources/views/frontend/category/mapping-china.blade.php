@@ -75,8 +75,7 @@
     <section class="mapping-china-articles">
         <div class="container">
             <div class="mapping-china-articles-heading">
-                <div class="eyebrow">Research & Analysis</div>
-                <h2>Latest Mapping China Articles</h2>
+                <h2>Latest Maps</h2>
             </div>
 
             @if($articles->isNotEmpty())
