@@ -565,30 +565,17 @@ if (Auth::check()) {
             <div class="row g-4">
                 <div class="col-12 col-md-4">
                     <div class="megamenu-item">
-                        <h6 class="title"><a href="{{ url('pages/digital-media#dashboards') }}" style="color:inherit;">Dashboards</a></h6>
-                        <ul class="nav-list list-unstyled">
-                            <li class="nav-item"><a href="{{ url('pages/india-china-trade-dashboard') }}" class="nav-link parent"><span class="text">India–China Trade</span></a></li>
-                            <li class="nav-item"><a href="{{ url('pages/china-census-dashboard') }}" class="nav-link parent"><span class="text">China Census</span></a></li>
-                            <li class="nav-item"><a href="{{ url('pages/china-provinces-dashboard') }}" class="nav-link parent"><span class="text">China's Provinces</span></a></li>
-                            <li class="nav-item"><a href="{{ url('pages/china-public-diplomacy-dashboard') }}" class="nav-link parent"><span class="text">China Public Diplomacy</span></a></li>
-                        </ul>
+                        <h6 class="title"><a href="{{ url('pages/dashboards') }}" style="color:inherit;">Dashboards</a></h6>
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="megamenu-item">
                         <h6 class="title"><a href="{{ url('category/mapping-china') }}" style="color:inherit;">Mapping China</a></h6>
-                        <ul class="nav-list list-unstyled">
-                            <li class="nav-item"><a href="{{ url('category/mapping-china') }}" class="nav-link parent"><span class="text">Explore Mapping China</span></a></li>
-                            <li class="nav-item"><a href="{{ url('pages/mapping-china') }}" class="nav-link parent"><span class="text">Mapping China Overview</span></a></li>
-                        </ul>
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="megamenu-item">
                         <h6 class="title"><a href="{{ url('pages/infographics') }}" style="color:inherit;">Infographics</a></h6>
-                        <ul class="nav-list list-unstyled">
-                            <li class="nav-item"><a href="{{ url('pages/infographics') }}" class="nav-link parent"><span class="text">Explore all Infographics</span></a></li>
-                        </ul>
                     </div>
                 </div>
             </div>

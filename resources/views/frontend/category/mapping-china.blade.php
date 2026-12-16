@@ -21,12 +21,12 @@
     .mapping-china-kicker:before{content:"";width:34px;height:2px;background:#e31f24}
     .mapping-china-hero h1{font-family:"Montserrat",sans-serif;font-size:clamp(44px,6.5vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:750;margin:23px 0 20px;color:#fff}
     .mapping-china-hero p{max-width:760px;color:#c7c9ce;font-size:18px;line-height:1.8;margin:0}
-    .mapping-china-map-section{padding:68px 0 74px}
+    .mapping-china-map-section{padding:35px 0 35px}
     .mapping-china-intro{text-align:center;max-width:850px;margin:0 auto 34px}
     .mapping-china-intro h2{font-size:clamp(28px,3.6vw,44px);line-height:1.12;font-weight:700;margin:0 0 16px;color:#171717}
     .mapping-china-intro h2 .accent{color:#e31f24}
     .mapping-china-intro p{font-size:16px;line-height:1.8;color:#62666d;margin:0 auto}
-    .mapping-china-map{background:#fff;padding:clamp(12px,2vw,28px);border:1px solid #e3e3dd}
+    .mapping-china-map{background:#fff;border:1px solid #e3e3dd}
     .mapping-china-map svg{width:100%;max-width:100%;height:auto;display:block;margin:0 auto}
     .mapping-china-map .zoomer{fill:#e74646!important}
     .mapping-china-map .zoomer:hover{fill:#393939!important;cursor:pointer}
@@ -48,15 +48,14 @@
     .mapping-china-card p{font-size:14px;line-height:1.7;color:#c2c2c8;margin:0 0 18px}
     .mapping-china-card-link{margin-top:auto;color:#ff5559;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;text-decoration:none}
     .mapping-china-empty{color:#bdbdc4;text-align:center;padding:30px 0}
-    @media(max-width:767px){.mapping-china-hero{padding:62px 0 58px}.mapping-china-hero p{font-size:16px}.mapping-china-map-section{padding:48px 0}.mapping-china-articles{padding:50px 0 60px}.mapping-china-card-image{height:205px}}
+    @media(max-width:767px){.mapping-china-hero{padding:62px 0 58px}.mapping-china-hero p{font-size:16px}.mapping-china-map-section{padding:25px 0}.mapping-china-articles{padding:50px 0 60px}.mapping-china-card-image{height:205px}}
 </style>
 
 <main class="mapping-china-page">
     <section class="mapping-china-hero">
         <div class="container">
-            <div class="mapping-china-kicker">ORCA · Digital Research</div>
             <h1>Mapping China</h1>
-            <p>Explore China’s provincial landscape through an interactive map. Select a province, municipality or autonomous region to discover its profile and key facts.</p>
+            <p>A visual exploration of China's political, economic and strategic landscape through maps, spatial data and interactive cartography.</p>
         </div>
     </section>
     
@@ -128,13 +127,12 @@
                                 </a>
                                 <div class="mapping-china-card-body">
                                     <span class="mapping-china-card-date">{{ date('F j, Y', strtotime($article->created_at)) }}</span>
-                                    <h3>{{ $article->title }}</h3>
+                                    <a href="{{ $articleUrl }}"><h3>{{ $article->title }}</h3></a>
                                     @if($article->subtitle)
                                         <p>{{ $article->subtitle }}</p>
                                     @elseif($article->introduction)
                                         <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->introduction), 150) }}</p>
                                     @endif
-                                    <a class="mapping-china-card-link" href="{{ $articleUrl }}">Read article →</a>
                                 </div>
                             </div>
                         </article>

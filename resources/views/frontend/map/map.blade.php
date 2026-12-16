@@ -2485,7 +2485,7 @@
     }
     .china-map-wrapper > svg {
         display: block;
-        width: 100% !important;
+        width: 65% !important;
         height: auto !important;
         max-width: 100%;
     }

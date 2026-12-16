@@ -16,6 +16,7 @@
 @endphp
 
 <style>
+    .shock-header .nav-link { color: black !important; }
     .cicm-page {
         --cicm-red: #e31f24;
         --cicm-ink: #171717;
@@ -47,7 +48,7 @@
     .cicm-hero h1 {
         max-width: 850px; margin: 20px 0 18px; color: #111;
         font-family: "Montserrat", sans-serif;
-        font-size: clamp(54px, 8vw, 100px); line-height: .88;
+        font-size: clamp(54px, 8vw, 65px); line-height: .88;
         letter-spacing: .025em; text-transform: uppercase;
     }
     .cicm-hero h1 span { color: var(--cicm-red); }
@@ -61,7 +62,7 @@
     .cicm-text-link i { color: var(--cicm-red); }
     .cicm-section { padding: 76px 0; }
     .cicm-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
-    .cicm-section-heading h2 { margin: 10px 0 0; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+    .cicm-section-heading h2 { margin: 10px 0 0; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(36px, 5vw, 35px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
     .cicm-section-heading p { max-width: 440px; margin: 0; color: var(--cicm-muted); line-height: 1.7; }
     .cicm-featured { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); min-height: 430px; background: #171717; color: #fff; }
     .cicm-featured-image { min-height: 430px; overflow: hidden; background: #292929; }
@@ -69,7 +70,7 @@
     .cicm-featured:hover .cicm-featured-image img { transform: scale(1.025); }
     .cicm-featured-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 58px); }
     .cicm-featured-content .cicm-kicker { color: #ff666a; }
-    .cicm-featured-content h3 { margin: 20px 0 14px; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(34px, 4vw, 49px); line-height: 1.03; letter-spacing: .025em; }
+    .cicm-featured-content h3 { margin: 20px 0 14px; font-family: var(--secondary-font, "Proxima Nova", sans-serif); font-size: clamp(20px, 4vw, 25px); line-height: 1.03; letter-spacing: .025em; }
     .cicm-featured-content h3 a { color: #fff; }
     .cicm-featured-content h3 a:hover { color: #ff777b; }
     .cicm-featured-content > p { color: #c6c6c6; line-height: 1.8; }
@@ -165,7 +166,6 @@
     <header class="cicm-hero">
         <div class="cicm-container cicm-hero-grid">
             <div>
-                <span class="cicm-kicker">ORCA Research · Daily Media Monitor</span>
                 <h1>Conversations<br>in Chinese <span>Media</span></h1>
                 <p class="cicm-hero-copy">
                     {{ $category->title ?: 'A daily window into the conversations shaping China’s media landscape. CiCM tracks, translates and contextualises important stories and debates across Chinese-language media.' }}
@@ -175,10 +175,6 @@
                     <a class="cicm-text-link" href="#cicm-archive">Explore the archive <i class="fa-solid fa-arrow-down"></i></a>
                 </div>
             </div>
-            <aside class="cicm-hero-aside">
-                <strong>Conversations in Chinese Media (CiCM)</strong>
-                <p>An ORCA media-monitoring initiative bringing key Chinese media conversations into focus for readers, researchers and policymakers.</p>
-            </aside>
         </div>
     </header>
 
@@ -187,10 +183,9 @@
             <div class="cicm-container">
                 <div class="cicm-section-heading">
                     <div>
-                        <span class="cicm-kicker">The people behind CiCM</span>
+                        <span class="cicm-kicker"></span>
                         <h2>Editorial team</h2>
                     </div>
-                    <p>Meet the team contributing to Conversations in Chinese Media.</p>
                 </div>
                 <div class="cicm-team-grid">
                     @foreach ($editorialTeam as $member)
@@ -228,10 +223,9 @@
             <div class="cicm-container">
                 <div class="cicm-section-heading">
                     <div>
-                        <span class="cicm-kicker">The latest edition</span>
+                        <span class="cicm-kicker"></span>
                         <h2>In focus</h2>
                     </div>
-                    <p>Our most recent selection from the Chinese media landscape.</p>
                 </div>
                 <article class="cicm-featured">
                     <a class="cicm-featured-image" href="{{ url('article/' . $featured->id . '/' . $featured->slug) }}" aria-label="{{ $featured->title }}">
@@ -266,10 +260,9 @@
         <div class="cicm-container">
             <div class="cicm-section-heading">
                 <div>
-                    <span class="cicm-kicker">Browse previous editions</span>
+                    <span class="cicm-kicker"></span>
                     <h2>From the archive</h2>
                 </div>
-                <p>Search previous CiCM editions by keyword or narrow the list by year.</p>
             </div>
 
             <div class="cicm-archive-tools">
@@ -312,10 +305,9 @@
         <div class="cicm-container">
             <div class="cicm-section-heading">
                 <div>
-                    <span class="cicm-kicker">Daily editions · PDF</span>
+                    <span class="cicm-kicker"></span>
                     <h2>CiCM PDF archive</h2>
                 </div>
-                <p>Access the daily PDF editions organised by month. Select a month to view available downloads.</p>
             </div>
 
             <div class="cicm-pdf-list">

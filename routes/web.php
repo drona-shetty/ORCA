@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProvinceController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\{
     AboutPageController,
     ArticleController,
@@ -68,6 +69,69 @@ Route::domain('gcns.orcasia.org')->group(function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::prefix('yn-admin')->group(function () {
+        Route::post('maintenance/clean-article-pivots', function () {
+
+            $tables = [
+                'article_tag' => [
+                    'columns' => ['article_id', 'tag_id'],
+                    'index' => 'article_tag_unique',
+                ],
+                'article_user' => [
+                    'columns' => ['article_id', 'user_id'],
+                    'index' => 'article_user_unique',
+                ],
+            ];
+
+            foreach ($tables as $table => $config) {
+
+                $columns = $config['columns'];
+                $index = $config['index'];
+
+                // Create a temporary table containing unique associations.
+                $tempTable = $table . '_clean_temp';
+
+                DB::statement("DROP TEMPORARY TABLE IF EXISTS {$tempTable}");
+
+                DB::statement("
+                    CREATE TEMPORARY TABLE {$tempTable} AS
+                    SELECT DISTINCT {$columns[0]}, {$columns[1]}
+                    FROM {$table}
+                ");
+
+                // Replace existing records with unique associations.
+                DB::statement("DELETE FROM {$table}");
+
+                DB::statement("
+                    INSERT INTO {$table} ({$columns[0]}, {$columns[1]})
+                    SELECT {$columns[0]}, {$columns[1]}
+                    FROM {$tempTable}
+                ");
+
+                DB::statement("DROP TEMPORARY TABLE {$tempTable}");
+
+                // Check whether the unique index already exists.
+                $indexes = DB::select("SHOW INDEX FROM {$table}");
+
+                $exists = collect($indexes)->contains(function ($item) use ($index) {
+                    return $item->Key_name === $index;
+                });
+
+                // Add the composite unique constraint.
+                if (!$exists) {
+                    DB::statement("
+                        ALTER TABLE {$table}
+                        ADD UNIQUE KEY {$index} ({$columns[0]}, {$columns[1]})
+                    ");
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Article tag and author pivot tables cleaned. Unique constraints verified.'
+            ]);
+
+        })->name('maintenance.clean-article-pivots');
+
         // DashboardController group
         Route::controller(DashboardController::class)->group(function () {
             Route::get('/', 'index');
