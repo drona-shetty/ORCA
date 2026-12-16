@@ -214,3 +214,8 @@ textarea.form-control { min-height: 100px; }
 
 .orca-global-flash { position:fixed; top:86px; right:22px; z-index:10020; width:min(420px,calc(100vw - 30px)); padding:13px 42px 13px 15px; box-shadow:0 12px 30px rgba(25,40,60,.14); font-size:12px; }
 @media(max-width:767px) { .orca-global-flash { top:78px; right:12px; } }
+
+a { color:var(--orca-admin-accent); }
+a:hover { color:var(--orca-admin-accent-dark); }
+.orca-dashboard .orca-stat-card { color:inherit; text-decoration:none; }
+.orca-dashboard .orca-stat-card:hover { color:inherit; }
