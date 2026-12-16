@@ -270,7 +270,7 @@
     </style>
 
     <?php
-        $latest_articles = App\\Models\\Article::select(
+        $latest_articles = App\Models\\Article::select(
             'id',
             'category',
             'title',
