@@ -1,24 +1,27 @@
 <?php
 
-namespace App\View\Composers;
+namespace App\\View\\Composers;
 
-use Illuminate\View\View;
-use App\Models\Article;
-use App\Models\Category;
-use App\Models\User;
+use Illuminate\\View\\View;
+use App\\Models\\Article;
 
 class WebLayoutComposer
 {
     public function compose(View $view)
     {
         $categoryIds = [23, 20, 18];
-        
-        $articles = Article::whereIn('category', $categoryIds)
+
+        // Load the latest approved article from each mega-menu category,
+        // together with its category and author records in three queries.
+        $articles = Article::with([
+                'articleCategory:id,category,slug',
+                'authors:id,name'
+            ])
+            ->whereIn('category', $categoryIds)
             ->where('status', 'approved')
             ->orderBy('created_at', 'desc')
             ->get([
                 'id',
-                'author_id',
                 'category',
                 'read_time',
                 'title',
@@ -29,45 +32,13 @@ class WebLayoutComposer
             ])
             ->groupBy('category')
             ->map(function ($group) {
-                return $group->first(); // latest per category
+                return $group->first();
             })
             ->values();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Load related categories (single query)
-        |--------------------------------------------------------------------------
-        */
-        $categoryIdsUsed = $articles->pluck('category')->unique();
-
-        $categories = Category::whereIn('id', $categoryIdsUsed)
-            ->get()
-            ->keyBy('id');
-
-        /*
-        |--------------------------------------------------------------------------
-        | Load authors (single query)
-        |--------------------------------------------------------------------------
-        */
-        $authorIds = $articles->map(function ($article) {
-            return unserialize($article->author_id);
-        })->flatten()->unique();
-
-        $authors = User::whereIn('id', $authorIds)
-            ->get()
-            ->keyBy('id');
-
-        /*
-        |--------------------------------------------------------------------------
-        | Attach category + author to article (manual eager loading)
-        |--------------------------------------------------------------------------
-        */
-        $articles->transform(function ($article) use ($categories, $authors) {
-
-            $article->categoryData = $categories[$article->category] ?? null;
-
-            $authorId = unserialize($article->author_id)[0] ?? null;
-            $article->authorData = $authors[$authorId] ?? null;
+        $articles->transform(function ($article) {
+            $article->categoryData = $article->articleCategory;
+            $article->authorData = $article->authors->first();
 
             return $article;
         });
