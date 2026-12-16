@@ -50,10 +50,19 @@
                                     $author = $article->authors->first();
                                     
                                     $author_meta = $author ? $author->meta : null; ?>
-                                    <a href="{{ url('author/' . $author_meta->slug) }}">
-                                        <span class="label-text gray"><i class="icon fas fa-user-circle"></i>
-                                            {{ $author->name }}</span>
-                                    </a>
+                                    @if ($author)
+                                        @if ($author_meta && $author_meta->slug)
+                                            <a href="{{ url('author/' . $author_meta->slug) }}">
+                                                <span class="label-text gray"><i class="icon fas fa-user-circle"></i>
+                                                    {{ $author->name }}</span>
+                                            </a>
+                                        @else
+                                            <span class="label-text gray"><i class="icon fas fa-user-circle"></i>
+                                                {{ $author->name }}</span>
+                                        @endif
+                                    @else
+                                        <span class="label-text gray">ORCA Research Team</span>
+                                    @endif
                                 </span>
                                
                                 <div class="image-wrapper rounded-top hover-zoom">
