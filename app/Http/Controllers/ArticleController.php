@@ -12,25 +12,38 @@ use Illuminate\Support\Str;
 
 class ArticleController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with(['authors.meta', 'articleCategory'])
-            ->select('id', 'downloads', 'status', 'title_image', 'views', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg')
+        $status = $request->input('status', 'all');
+        $articlesQuery = Article::with(['authors.meta', 'articleCategory'])
+            ->select('id', 'downloads', 'status', 'title_image', 'views', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg');
 
-            ->orderBy('created_at', 'desc')
-            ->paginate(10); // or any number per page
+        if (in_array($status, ['approved', 'processing', 'draft'], true)) {
+            $articlesQuery->where('status', $status);
+        }
+
+        $articles = $articlesQuery->orderBy('created_at', 'desc')->paginate(10)->withQueryString();
 
         return view('admin.article.listing', compact('articles'));
     }
 
     public function search_article(Request $request)
     {
-        $query = $request->get('query');
-        $articles = Article::with(['authors.meta', 'articleCategory'])
-            ->select('id', 'status', 'title_image', 'views', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg')
-            ->where('title', 'LIKE', "%$query%")
-            ->orderBy('created_at', 'desc')
-            ->paginate(10); // Set desired per-page count
+        $query = trim((string) $request->input('query', ''));
+        $status = $request->input('status', 'all');
+
+        $articlesQuery = Article::with(['authors.meta', 'articleCategory'])
+            ->select('id', 'downloads', 'status', 'title_image', 'views', 'title', 'created_at', 'category', 'slug', 'p_color', 'a_color', 'section_bg');
+
+        if ($query !== '') {
+            $articlesQuery->where('title', 'LIKE', '%' . addcslashes($query, '%_') . '%');
+        }
+
+        if (in_array($status, ['approved', 'processing', 'draft'], true)) {
+            $articlesQuery->where('status', $status);
+        }
+
+        $articles = $articlesQuery->orderBy('created_at', 'desc')->paginate(10);
 
         if ($request->ajax()) {
             return view('admin.article.partial', compact('articles'))->render();
