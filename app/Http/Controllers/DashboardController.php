@@ -13,8 +13,43 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $user_meta = UserMeta::where('user_id', Auth::user()->id)->first();
-        return view('admin.dashboard', compact('user', 'user_meta'));
+        $user_meta = UserMeta::where('user_id', $user->id)->first();
+
+        // Keep dashboard figures aggregated in the controller instead of loading
+        // every article into the Blade view.
+        $articleStatusCounts = \App\Models\Article::selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $totalArticles = (int) $articleStatusCounts->sum();
+        $approvedArticles = (int) ($articleStatusCounts['approved'] ?? 0);
+        $pendingArticles = (int) ($articleStatusCounts['processing'] ?? 0);
+        $totalViews = (int) \App\Models\Article::where('status', 'approved')->sum('views');
+        $totalAuthors = User::where('role', 'author')->count();
+        $totalUsers = User::count();
+        $totalCategories = \App\Models\Category::count();
+        $totalTags = \App\Models\Tag::count();
+        $totalSubscribers = \App\Models\Subscriber::count();
+
+        $recentArticles = \App\Models\Article::with('articleCategory')
+            ->latest('created_at')
+            ->take(6)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'user',
+            'user_meta',
+            'totalArticles',
+            'approvedArticles',
+            'pendingArticles',
+            'totalViews',
+            'totalAuthors',
+            'totalUsers',
+            'totalCategories',
+            'totalTags',
+            'totalSubscribers',
+            'recentArticles'
+        ));
     }
 
     public function update_profile(Request $request)
