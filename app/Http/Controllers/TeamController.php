@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Graphs;
+use App\Models\User;
 
 class TeamController extends Controller
 {

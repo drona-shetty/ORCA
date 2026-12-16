@@ -2,21 +2,17 @@
 @section('title', 'ORCA | Infographics')
 @section('meta_keywords', 'ORCA, Infographics, China, Asia, Data Visualisation')
 @section('meta_description', 'Explore ORCA infographics and visualisations of quantitative data on China, India and Asia.')
-
 @section('content')
-
     <style>
         .shock-header .navbar .navbar-nav .nav-link {
             color: #000 !important;
         }
-
         .orca-infographics {
             --orca-red: #e31f24;
             --orca-ink: #171717;
             --orca-muted: #737373;
             color: var(--orca-ink);
         }
-
         /* Editorial hero */
         .orca-infographics-hero {
             position: relative;
@@ -25,7 +21,6 @@
             padding: clamp(4rem, 8vw, 7rem) 0;
             background: #f3f3f1;
         }
-
         .orca-infographics-hero::before {
             position: absolute;
             z-index: -1;
@@ -40,7 +35,6 @@
                         0 0 0 9rem rgba(227, 31, 36, .025);
             content: "";
         }
-
         .orca-infographics-hero::after {
             position: absolute;
             z-index: -1;
@@ -53,7 +47,6 @@
             content: "";
             opacity: .7;
         }
-
         .orca-infographics-kicker {
             display: inline-flex;
             align-items: center;
@@ -65,14 +58,12 @@
             letter-spacing: .2em;
             text-transform: uppercase;
         }
-
         .orca-infographics-kicker::before {
             width: 2rem;
             height: 2px;
             background: var(--orca-red);
             content: "";
         }
-
         .orca-infographics-heading {
             max-width: 850px;
             margin: 0 auto 1.5rem;
@@ -83,11 +74,9 @@
             line-height: .94;
             text-transform: uppercase;
         }
-
         .orca-infographics-heading span {
             color: var(--orca-red);
         }
-
         .orca-infographics-intro {
             max-width: 650px;
             margin: 0 auto;
@@ -95,7 +84,6 @@
             font-size: clamp(1rem, 1.5vw, 1.15rem);
             line-height: 1.8;
         }
-
         .orca-infographics-index {
             display: flex;
             align-items: center;
@@ -108,20 +96,17 @@
             letter-spacing: .15em;
             text-transform: uppercase;
         }
-
         .orca-infographics-index span {
             display: inline-block;
             width: 2.5rem;
             height: 1px;
             background: var(--orca-red);
         }
-
         /* Infographic archive */
         .orca-infographics-archive {
             padding: clamp(3.5rem, 6vw, 5.5rem) 0;
             background: #fff;
         }
-
         .orca-infographics-archive-head {
             display: flex;
             align-items: end;
@@ -131,7 +116,6 @@
             padding-bottom: 1.2rem;
             border-bottom: 1px solid #e8e8e8;
         }
-
         .orca-infographics-archive-title {
             margin: 0;
             color: var(--orca-ink);
@@ -139,13 +123,11 @@
             font-weight: 750;
             letter-spacing: -.04em;
         }
-
         .orca-infographics-archive-note {
             margin: 0;
             color: var(--orca-muted);
             font-size: .85rem;
         }
-
         .orca-infographics-card {
             position: relative;
             height: 100%;
@@ -154,20 +136,17 @@
             border: 1px solid #e9e9e9;
             transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
         }
-
         .orca-infographics-card:hover {
             transform: translateY(-6px);
             border-color: #dedede;
             box-shadow: 0 18px 40px rgba(0, 0, 0, .09);
         }
-
         .orca-infographics-card-image {
             position: relative;
             overflow: hidden;
             aspect-ratio: 4 / 3;
             background: #ececea;
         }
-
         .orca-infographics-card-image::after {
             position: absolute;
             inset: 0;
@@ -175,7 +154,6 @@
             content: "";
             pointer-events: none;
         }
-
         .orca-infographics-card-image img {
             display: block;
             width: 100%;
@@ -183,16 +161,13 @@
             object-fit: cover;
             transition: transform .55s cubic-bezier(.2, .7, .2, 1);
         }
-
         .orca-infographics-card:hover .orca-infographics-card-image img {
             transform: scale(1.045);
         }
-
         .orca-infographics-card-body {
             position: relative;
             padding: 1.35rem 1.4rem 1.5rem;
         }
-
         .orca-infographics-card-label {
             display: inline-block;
             margin-bottom: .75rem;
@@ -202,7 +177,6 @@
             letter-spacing: .16em;
             text-transform: uppercase;
         }
-
         .orca-infographics-card-title {
             margin: 0 0 .65rem;
             color: var(--orca-ink);
@@ -211,11 +185,9 @@
             line-height: 1.4;
             transition: color .25s ease;
         }
-
         .orca-infographics-card:hover .orca-infographics-card-title {
             color: var(--orca-red);
         }
-
         .orca-infographics-card-description {
             display: -webkit-box;
             overflow: hidden;
@@ -226,41 +198,34 @@
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 3;
         }
-
         .orca-infographics-card-link {
             position: absolute;
             z-index: 2;
             inset: 0;
         }
-
         .orca-infographics-empty {
             padding: 3rem 1rem;
             color: var(--orca-muted);
             text-align: center;
             border: 1px dashed #d8d8d8;
         }
-
         @media (max-width: 767.98px) {
             .orca-infographics-hero {
                 padding: 4rem 0;
             }
-
             .orca-infographics-hero::before {
                 top: -5rem;
                 right: -12rem;
                 width: 30rem;
             }
-
             .orca-infographics-archive-head {
                 align-items: start;
                 flex-direction: column;
             }
-
             .orca-infographics-card-body {
                 padding: 1.15rem;
             }
         }
-
         @media (prefers-reduced-motion: reduce) {
             .orca-infographics-card,
             .orca-infographics-card-image img {
@@ -268,7 +233,6 @@
             }
         }
     </style>
-
     <?php
         $latest_articles = App\Models\Article::select(
             'id',
@@ -285,7 +249,6 @@
             ->limit(100)
             ->get();
     ?>
-
     <div class="orca-infographics">
         <section class="orca-infographics-hero">
             <div class="container max-w-85 text-center">
@@ -304,7 +267,6 @@
                 </div>
             </div>
         </section>
-
         <section class="orca-infographics-archive">
             <div class="container max-w-85">
                 <div class="orca-infographics-archive-head">
@@ -316,7 +278,6 @@
                         Research and analysis through visual storytelling
                     </p>
                 </div>
-
                 @if ($latest_articles->isNotEmpty())
                     <div class="row g-4">
                         @foreach ($latest_articles as $article)
@@ -329,7 +290,6 @@
                                             loading="lazy"
                                         >
                                     </div>
-
                                     <div class="orca-infographics-card-body">
                                         <span class="orca-infographics-card-label">Infographic</span>
                                         <h3 class="orca-infographics-card-title">
@@ -341,7 +301,6 @@
                                             </p>
                                         @endif
                                     </div>
-
                                     <a
                                         href="{{ url('infographics/' . $article->slug) }}"
                                         class="orca-infographics-card-link"
@@ -359,5 +318,4 @@
             </div>
         </section>
     </div>
-
 @endsection

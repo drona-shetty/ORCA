@@ -103,7 +103,6 @@
         text-transform: uppercase;
         white-space: nowrap;
     }
-    .orca-special-grid { row-gap: 30px; }
     .orca-special-item { display: flex; }
     .orca-special-card {
         display: flex;
@@ -206,7 +205,7 @@
         .orca-special-section-head { margin-bottom: 8px; }
         .orca-special-section-number { padding: 0; }
         .orca-special-count { grid-column: 1; margin-top: 0; }
-        .orca-special-grid { row-gap: 18px; }
+        .orca-special-grid { row-gap: 8px; }
         .orca-special-image { height: 220px; }
         .orca-special-card-body { padding: 21px; }
         .orca-special-card-title { font-size: 19px; }
@@ -252,7 +251,6 @@
         white-space: nowrap;
         padding-bottom: 5px;
     }
-    .orca-gcns-grid { row-gap: 22px; }
     .orca-gcns-card {
         display: flex;
         flex-direction: column;
@@ -364,9 +362,6 @@
                                             {{ $article->title }}
                                         </a>
                                     </h3>
-                                    @if ($article->subtitle)
-                                        <p class="orca-special-card-description">{{ $article->subtitle }}</p>
-                                    @endif
                                     <div class="orca-special-card-footer">
                                         <span class="orca-special-author">
                                             @if ($article->authors && $article->authors->count())
