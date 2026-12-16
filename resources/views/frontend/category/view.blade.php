@@ -91,14 +91,27 @@
                                     <!-- Metadata -->
                                     <div class="card-metadata">
 
-                                        <div class="item" itemprop="author" itemscope
-                                            itemtype="https://schema.org/Person">
-                                            <a href="{{ url('author/' . $author_meta->slug) }}"
-                                                class="link gray primary-hover">
-                                                <i class="fa-solid fa-user icon"></i>
-                                                <span itemprop="name">{{ $author->name }}</span>
-                                            </a>
-                                        </div>
+                                        @if ($author)
+                                            <div class="item" itemprop="author" itemscope
+                                                itemtype="https://schema.org/Person">
+                                                @if ($author_meta && $author_meta->slug)
+                                                    <a href="{{ url('author/' . $author_meta->slug) }}"
+                                                        class="link gray primary-hover">
+                                                        <i class="fa-solid fa-user icon"></i>
+                                                        <span itemprop="name">{{ $author->name }}</span>
+                                                    </a>
+                                                @else
+                                                    <span class="link gray">
+                                                        <i class="fa-solid fa-user icon"></i>
+                                                        <span itemprop="name">{{ $author->name }}</span>
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        @else
+                                            <div class="item">
+                                                <span class="link gray">ORCA Research Team</span>
+                                            </div>
+                                        @endif
 
                                         <div class="item">
                                             <span class="link gray">
