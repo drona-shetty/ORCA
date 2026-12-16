@@ -47,6 +47,42 @@
                 </div>
             </div>
 
+            <div class="orca-dashboard-grid orca-analytics-grid">
+                <section class="orca-panel orca-trend-panel">
+                    <div class="orca-panel-heading">
+                        <div><span class="orca-eyebrow">CONTENT PERFORMANCE</span><h2>Publishing activity</h2></div>
+                        <span class="orca-panel-note">Last six months</span>
+                    </div>
+                    <div class="orca-trend-chart" role="img" aria-label="Article publishing activity for the last six months">
+                        @php $maxMonthlyArticles = max(1, (int) $monthlyArticleCounts->max('total')); @endphp
+                        @foreach ($monthlyArticleCounts as $month)
+                            <div class="orca-trend-column">
+                                <strong>{{ $month['total'] }}</strong>
+                                <div class="orca-trend-track"><span style="height: {{ max(4, ($month['total'] / $maxMonthlyArticles) * 100) }}%"></span></div>
+                                <small>{{ $month['label'] }}</small>
+                            </div>
+                        @endforeach
+                    </div>
+                </section>
+                <section class="orca-panel orca-top-articles">
+                    <div class="orca-panel-heading">
+                        <div><span class="orca-eyebrow">MOST READ</span><h2>Top articles</h2></div>
+                        <a href="{{ url('yn-admin/articles') }}">All articles <i class="bi bi-arrow-up-right"></i></a>
+                    </div>
+                    <div class="orca-top-list">
+                        @forelse ($topArticles as $index => $topArticle)
+                            <div class="orca-top-item">
+                                <span class="orca-top-rank">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <a href="{{ url('yn-admin/articles/' . $topArticle->id . '/edit') }}">{{ $topArticle->title }}</a>
+                                <strong>{{ number_format($topArticle->views) }}</strong>
+                            </div>
+                        @empty
+                            <div class="orca-empty-state">No article views recorded yet.</div>
+                        @endforelse
+                    </div>
+                </section>
+            </div>
+
             <div class="orca-dashboard-grid">
                 <section class="orca-panel orca-recent-panel">
                     <div class="orca-panel-heading">
