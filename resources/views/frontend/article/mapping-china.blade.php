@@ -101,8 +101,6 @@
     .mc-share-sidebar .mc-share-line{display:block;width:1px;height:38px;background:#333;margin-top:2px}
     .mc-explore-sidebar{position:sticky;top:110px;grid-column:3;grid-row:1;align-self:start;min-width:0;padding:22px;background:#f5f5f1}
     .mc-related-kicker{font-size:10px;color:#e31f24;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .mc-related-heading h2{font-family:var(--secondary-font,"Proxima Nova",sans-serif);font-size:23px;line-height:1.2;margin:8px 0 14px;color:#171717}
-    .mc-related-heading>a{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e31f24;text-decoration:none;margin-bottom:18px}
     .mc-related-grid{display:flex;flex-direction:column;gap:18px}
     .mc-related-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start;min-width:0;padding-top:15px;border-top:1px solid #deded8}
     .mc-related-card-image{display:block;width:88px;height:74px;background:#e8e8e3;overflow:hidden}
@@ -180,8 +178,6 @@
             <aside class="mc-explore-sidebar" aria-label="Continue exploring Mapping China">
                 <div class="mc-related-heading">
                     <div class="mc-related-kicker">Continue exploring</div>
-                    <h2>More from Mapping China</h2>
-                    <a href="{{ url('category/mapping-china') }}">View all maps <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="mc-related-grid">
                     @foreach($relatedArticles as $related)
