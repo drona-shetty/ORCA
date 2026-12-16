@@ -31,7 +31,6 @@
     .mapping-china-map .zoomer{fill:#e74646!important}
     .mapping-china-map .zoomer:hover{fill:#393939!important;cursor:pointer}
     .mapping-china-map path{transition:fill .25s ease-in-out}
-    .mapping-china-map .modal{text-align:center}
     .mapping-china-map svg .cls-4{font-size:52px!important;font-weight:600}
     .mapping-china-articles{padding:68px 0 85px;background:#16161b;color:#fff}
     .mapping-china-articles-heading{text-align:center;margin-bottom:34px}
