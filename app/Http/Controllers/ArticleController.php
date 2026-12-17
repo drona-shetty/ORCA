@@ -8,6 +8,7 @@ use App\Models\Tag;
 use App\Models\User;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
 class ArticleController extends Controller
@@ -84,15 +85,17 @@ class ArticleController extends Controller
     public function store(Request $request)
     {   
         $request->validate([
-            'title' => 'required',
-            'title_image' => 'required',
+            'title' => 'required|string|max:255',
+            'title_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'half_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'content_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'tags' => 'required|array',
             'tags.*' => 'integer|exists:tags,id',
             'author_id' => 'required|array',
             'author_id.*' => 'integer|exists:users,id',
-            'category' => 'required',
+            'category' => 'required|exists:categories,id',
             'content' => 'required',
-            'wordcount' => 'required',
+            'wordcount' => 'required|integer|min:0',
         ]);
 
         $tagIds = array_values(array_unique(array_map('intval', $request->input('tags', []))));
@@ -100,27 +103,9 @@ class ArticleController extends Controller
 
         $read_time = max(1, round((int) $request['wordcount'] / 200));
 
-        $tmpFile = $_FILES['title_image']['tmp_name'];
-        $newFile = 'images/article/' . $_FILES['title_image']['name'];
-        $result = move_uploaded_file($tmpFile, $newFile);
-
-        $halfImageName = '';
-        if (isset($_FILES['half_image']) && $_FILES['half_image']['error'] === UPLOAD_ERR_OK) {
-            $tmpFile1 = $_FILES['half_image']['tmp_name'];
-            $newFile1 = 'images/article/' . $_FILES['half_image']['name'];
-            $result1 = move_uploaded_file($tmpFile1, $newFile1);
-            if ($result1) {
-                $halfImageName = $_FILES['half_image']['name'];
-            }
-        }
-
-        $contentImageName = '';
-        if (isset($_FILES['content_image'])) {
-            $tmpFile2 = $_FILES['content_image']['tmp_name'];
-            $newFile2 = 'images/article/' . $_FILES['content_image']['name'];
-            $result2 = move_uploaded_file($tmpFile2, $newFile2);
-            $contentImageName = $_FILES['content_image']['name'];
-        }
+        $titleImageName = $this->storeArticleImage($request->file('title_image'));
+        $halfImageName = $request->hasFile('half_image') ? $this->storeArticleImage($request->file('half_image')) : '';
+        $contentImageName = $request->hasFile('content_image') ? $this->storeArticleImage($request->file('content_image')) : '';
 
         $createdDate = $request->filled('created_at') ? date("Y-m-d H:i:s", strtotime($request['created_at'])) : now();
 
@@ -133,7 +118,7 @@ class ArticleController extends Controller
             'tags' => serialize($tagIds),
             'category' => $request['category'],
             'slug' => $slug,
-            'title_image' => $_FILES['title_image']['name'],
+            'title_image' => $titleImageName,
             'half_image' => $halfImageName,
             'content_image' => $contentImageName,
             'image_caption' => $request['image_caption'],
@@ -145,6 +130,7 @@ class ArticleController extends Controller
             'p_color' => $request->p_color ?? '#ffffff',
             'a_color' => $request->a_color ?? '#e41e25',
             'section_bg' => $request['section_bg'] ?? '#000000',
+            'status' => $request->input('status', 'approved'),
 
         ]);
 
@@ -282,11 +268,11 @@ class ArticleController extends Controller
             'administrator'
         ])->get();
 
-        $tag_ids = $article->articleTags()
-            ->pluck('tags.id')
-            ->unique()
-            ->values()
-            ->all();
+        $tag_ids = $article->articleTags()->pluck('tags.id')->unique()->values()->all();
+        if (empty($tag_ids)) {
+            $legacyTagIds = @unserialize($article->tags ?? '');
+            $tag_ids = is_array($legacyTagIds) ? array_values(array_unique(array_map('intval', $legacyTagIds))) : [];
+        }
 
         $author_ids = $article->authors()
             ->pluck('users.id')
@@ -307,58 +293,65 @@ class ArticleController extends Controller
     public function update(Request $request, $id)
     {  
         $request->validate([
-            'title' => 'required',
+            'title' => 'required|string|max:255',
+            'title_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'half_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'content_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'tags' => 'required|array',
             'tags.*' => 'integer|exists:tags,id',
             'author_id' => 'required|array',
             'author_id.*' => 'integer|exists:users,id',
-            'category' => 'required',
+            'category' => 'required|exists:categories,id',
             'content' => 'required',
-            'wordcount' => 'required',
+            'wordcount' => 'required|integer|min:0',
+            'created_at' => 'nullable|date',
         ]);
-
-        $article = Article::find($id);
-        if (!$article) {
-            return abort(404);
-        }
-
+        $article = Article::findOrFail($id);
         $tagIds = array_values(array_unique(array_map('intval', $request->input('tags', []))));
         $authorIds = array_values(array_unique(array_map('intval', $request->input('author_id', []))));
+        $readTime = max(1, (int) round((int) $request->input('wordcount') / 200));
+        $titleImage = $request->hasFile('title_image') ? $this->storeArticleImage($request->file('title_image')) : $article->title_image;
+        $halfImage = $request->hasFile('half_image') ? $this->storeArticleImage($request->file('half_image')) : $article->half_image;
+        $contentImage = $request->hasFile('content_image') ? $this->storeArticleImage($request->file('content_image')) : $article->content_image;
 
-        $read_time = max(1, round((int) $request['wordcount'] / 200));
-
-        $article->title_image = $request->file('title_image') ? basename($request->file('title_image')->store('images/article', 'public')) : $article->title_image;
-        $article->half_image = $request->file('half_image') ? basename($request->file('half_image')->store('images/article', 'public')) : $article->half_image;
-        $article->content_image = $request->file('content_image') ? basename($request->file('content_image')->store('images/article', 'public')) : $article->content_image;
-
-        $article->update([
-            'title' => $request['title'],
-            'subtitle' => $request['subtitle'],
-            'content' => $request['content'],
-            'tags' => serialize($tagIds),
-            'author_id' => serialize($authorIds),
-            'category' => $request['category'],
-            'slug' => Str::slug($request['title']),
-            'title_image' => $article->title_image,
-            'half_image' => $article->half_image,
-            'content_image' => $article->content_image,
-            'image_caption' => $request['image_caption'],
-            'introduction' => $request['introduction'],
-            'read_time' => $read_time,
-            'keywords' => $request['keywords'],
-            'created_at' => $request['created_at'],
-            'p_color' => $request->input('p_color', $article->p_color),
-            'a_color' => $request->input('a_color', $article->a_color),
-            'section_bg' => $request->input('section_bg', $article->section_bg),
-        ]);
-
-        DB::transaction(function () use ($article, $request) {
+        DB::transaction(function () use ($article, $request, $tagIds, $authorIds, $titleImage, $halfImage, $contentImage, $readTime) {
+            $article->update([
+                'title' => $request->input('title'),
+                'subtitle' => $request->input('subtitle'),
+                'content' => $request->input('content'),
+                'tags' => serialize($tagIds),
+                'author_id' => serialize($authorIds),
+                'category' => $request->input('category'),
+                'slug' => Str::slug($request->input('title')),
+                'title_image' => $titleImage,
+                'half_image' => $halfImage,
+                'content_image' => $contentImage,
+                'image_caption' => $request->input('image_caption'),
+                'introduction' => $request->input('introduction'),
+                'read_time' => $readTime,
+                'keywords' => $request->input('keywords'),
+                'created_at' => $request->filled('created_at') ? $request->input('created_at') : $article->created_at,
+                'p_color' => $request->input('p_color', $article->p_color),
+                'a_color' => $request->input('a_color', $article->a_color),
+                'section_bg' => $request->input('section_bg', $article->section_bg),
+            ]);
             $article->articleTags()->sync($tagIds);
             $article->authors()->sync($authorIds);
         });
 
         return redirect('yn-admin/articles')
             ->with('success', 'Article updated successfully');
+    }
+
+    private function storeArticleImage(UploadedFile $file)
+    {
+        $directory = public_path('images/article');
+        if (!is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+        $filename = Str::uuid()->toString() . '.' . ($file->extension() ?: 'jpg');
+        $file->move($directory, $filename);
+        return $filename;
     }
 
     public function update_status_processing(Request $request)
