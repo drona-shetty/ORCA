@@ -87,12 +87,16 @@ class ArticleController extends Controller
             'title' => 'required',
             'title_image' => 'required',
             'tags' => 'required|array',
+            'tags.*' => 'integer|exists:tags,id',
             'author_id' => 'required|array',
             'author_id.*' => 'integer|exists:users,id',
             'category' => 'required',
             'content' => 'required',
             'wordcount' => 'required',
         ]);
+
+        $tagIds = array_values(array_unique(array_map('intval', $request->input('tags', []))));
+        $authorIds = array_values(array_unique(array_map('intval', $request->input('author_id', []))));
 
         $read_time = max(1, round((int) $request['wordcount'] / 200));
 
@@ -126,7 +130,7 @@ class ArticleController extends Controller
             'title' => $request['title'],
             'subtitle' => $request['subtitle'],
             'content' => $request['content'],
-            'tags' => serialize($request['tags']),
+            'tags' => serialize($tagIds),
             'category' => $request['category'],
             'slug' => $slug,
             'title_image' => $_FILES['title_image']['name'],
@@ -136,14 +140,18 @@ class ArticleController extends Controller
             'introduction' => $request['introduction'],
             'read_time' => $read_time,
             'keywords' => $request['keywords'],
-            'author_unserialized_id' => $request['author_id'],
-            'author_id' => serialize($request['author_id']),
+            'author_id' => serialize($authorIds),
             'created_at' => $createdDate,
             'p_color' => $request->p_color ?? '#ffffff',
             'a_color' => $request->a_color ?? '#e41e25',
             'section_bg' => $request['section_bg'] ?? '#000000',
 
         ]);
+
+        DB::transaction(function () use ($article, $tagIds, $authorIds) {
+            $article->articleTags()->sync($tagIds);
+            $article->authors()->sync($authorIds);
+        });
 
         return redirect('yn-admin/articles')->with('success', 'Article created successfully.');
     }
@@ -300,8 +308,8 @@ class ArticleController extends Controller
     {  
         $request->validate([
             'title' => 'required',
-            'title_image' => 'required',
             'tags' => 'required|array',
+            'tags.*' => 'integer|exists:tags,id',
             'author_id' => 'required|array',
             'author_id.*' => 'integer|exists:users,id',
             'category' => 'required',
@@ -314,6 +322,9 @@ class ArticleController extends Controller
             return abort(404);
         }
 
+        $tagIds = array_values(array_unique(array_map('intval', $request->input('tags', []))));
+        $authorIds = array_values(array_unique(array_map('intval', $request->input('author_id', []))));
+
         $read_time = max(1, round((int) $request['wordcount'] / 200));
 
         $article->title_image = $request->file('title_image') ? basename($request->file('title_image')->store('images/article', 'public')) : $article->title_image;
@@ -324,6 +335,8 @@ class ArticleController extends Controller
             'title' => $request['title'],
             'subtitle' => $request['subtitle'],
             'content' => $request['content'],
+            'tags' => serialize($tagIds),
+            'author_id' => serialize($authorIds),
             'category' => $request['category'],
             'slug' => Str::slug($request['title']),
             'title_image' => $article->title_image,
@@ -340,13 +353,8 @@ class ArticleController extends Controller
         ]);
 
         DB::transaction(function () use ($article, $request) {
-            $article->articleTags()->sync(
-                array_unique($request->input('tags', []))
-            );
-
-            $article->authors()->sync(
-                array_unique($request->input('author_id', []))
-            );
+            $article->articleTags()->sync($tagIds);
+            $article->authors()->sync($authorIds);
         });
 
         return redirect('yn-admin/articles')
@@ -444,13 +452,17 @@ class ArticleController extends Controller
             return redirect('/');
         }
 
-        // Keep the existing legacy tag storage for now.
-        $tag_ids = unserialize($article->tags ?? '') ?? [];
-        $tags = Tag::whereIn('id', $tag_ids)->get();
+        // Prefer the tag pivot table, with a fallback for legacy articles.
+        $article->load(['authors.meta', 'articleTags']);
+        $tags = $article->articleTags;
 
-        // Load all authors assigned through the article_user pivot table.
-        // Also load their profile details for the event Speakers section.
-        $article->load('authors.meta');
+        if ($tags->isEmpty()) {
+            $legacyTagIds = @unserialize($article->tags ?? '');
+            $legacyTagIds = is_array($legacyTagIds) ? $legacyTagIds : [];
+            $tags = Tag::whereIn('id', $legacyTagIds)->get();
+        }
+
+        // Load authors and their profile details for the event Speakers section.
 
         $authors = $article->authors;
 
