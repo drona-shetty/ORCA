@@ -67,6 +67,10 @@ class CategoryController extends Controller
      */
     public function show($slug)
     {
+        if ($slug === 'special-issues' || $slug === 'special-issue') {
+            return redirect('/category/special-report', 301);
+        }
+
         $category = Category::where('slug', $slug)->first();
         if ($slug == 'cicm') {
             $editorialTeam = ['Arushi Sharma', 'Chitra Nair', 'Neha Maurya', 'Omkar Bhole', 'Ophelia Yumlembam', 'Rahul Karan Reddy'];
@@ -108,7 +112,28 @@ class CategoryController extends Controller
         } else if ($slug == 'expert-speak') {
             return view('frontend.category.expert-speak', compact('category', 'articles'));
         } else if ($slug == 'special-report') {
-            return view('frontend.category.special-report', compact('category', 'articles'));
+            $specialReports = Article::with(['authors.meta', 'articleTags', 'articleCategory'])
+                ->select('id', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image')
+                ->where('category', $category['id'])
+                ->orderBy('created_at', 'desc')
+                ->get();
+
+            $specialIssueCategoryIds = Category::whereIn('slug', ['special-issues', 'special-issue'])->pluck('id');
+            $specialIssues = collect();
+
+            if ($specialIssueCategoryIds->isNotEmpty()) {
+                $specialIssues = Article::with(['authors.meta', 'articleTags', 'articleCategory'])
+                    ->select('id', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image')
+                    ->whereIn('category', $specialIssueCategoryIds)
+                    ->orderBy('created_at', 'desc')
+                    ->get();
+            }
+
+            return view('frontend.category.special-report', compact(
+                'category',
+                'specialReports',
+                'specialIssues'
+            ));
         } else if ($slug == 'opinion-pieces') {
             $opinionTagIds = [42, 43, 44, 46, 48, 50, 51, 52, 54, 59];
 
