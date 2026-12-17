@@ -42,11 +42,10 @@
 
         "author": [
             @foreach ($authors as $author)
-                <?php $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
                 {
                     "@type": "Person",
-                    "name": "{{ $author->name }}",
-                    "url": "{{ url('author/' . $author_meta->slug) }}"
+                    "name": @json($author->name),
+                    "url": @json(url('author/' . ($author->meta->slug ?? '')))
                 }@if(!$loop->last),@endif
             @endforeach
         ],
