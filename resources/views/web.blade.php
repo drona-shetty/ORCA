@@ -1390,6 +1390,7 @@ if (Auth::check()) {
         });
     </script>
     @yield('scripts')
+    @include('frontend.partials.maintenance-modal')
 </body>
 
 </html>
