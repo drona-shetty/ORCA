@@ -226,11 +226,6 @@ if (Auth::check()) {
                     </div>
                     <!-- Link -->
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('/') }}">
-                                <span class="text">Home</span>
-                            </a>
-                        </li>
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
                                 <span class="text">About</span><x-webp-image class="image-icon dropdown-icon"
@@ -415,7 +410,10 @@ if (Auth::check()) {
                                                                         </a>
                                                                     @endif
                                                                     <h3 class="megamenuimg title text-style-9 white">
-                                                                        {{ $article->title }}</h3>
+                                                                        <a href="{{ $article->frontend_url }}" class="link white">
+                                                                            {{ $article->title }}
+                                                                        </a>
+                                                                    </h3>
                                                                     @if ($author)
                                                                         <span
                                                                             class="mt-1 badge outline gray-50 secondary-hover">
