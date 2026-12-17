@@ -95,6 +95,10 @@ class CategoryController extends Controller
             $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'introduction', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
         }
 
+        if ($slug == 'mapping-china') {
+            return view('frontend.category.mapping-china', compact('category', 'articles'));
+        }
+
         if ($slug == 'issue-brief') {
             $opinionTagIds = [42, 43, 44, 46, 48, 50, 51, 52, 54, 59];
 
