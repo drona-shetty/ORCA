@@ -32,11 +32,6 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        // Log all SQL queries
-        \Illuminate\Support\Facades\DB::listen(function ($query) {
-            \Illuminate\Support\Facades\Log::info("SQL: " . $query->sql);
-            \Illuminate\Support\Facades\Log::info("Bindings: " . json_encode($query->bindings));
-            \Illuminate\Support\Facades\Log::info("Time: " . $query->time . "ms");
-        });
+
     }
 }
