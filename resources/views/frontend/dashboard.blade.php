@@ -1,485 +1,591 @@
+
 @extends('web')
+
 @section('title', 'Dashboards | ORCA')
+
 @section('meta_description', 'Explore ORCA interactive dashboards on India–China trade, China census, provincial data and Chinese public diplomacy.')
+
 @section('content')
+
 <style>
     /* =========================================
        ORCA DASHBOARDS
     ========================================= */
+
     .orca-dashboard {
         --dashboard-red: #e31f24;
         --dashboard-dark: #171717;
         --dashboard-muted: #686868;
         --dashboard-paper: #f6f5ef;
+
         background: var(--dashboard-paper);
-        padding-bottom: 100px;
+        padding-bottom: 50px;
     }
-    /* Hero */
+
+    
+/* =========================================
+   DASHBOARD HERO
+========================================= */
+
+.dashboard-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 105px 0 90px;
+    background: #171717;
+    color: #fff;
+}
+
+.dashboard-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 520px;
+    height: 520px;
+    right: -100px;
+    top: -220px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 60px rgba(255,255,255,.025),
+        0 0 0 120px rgba(255,255,255,.018);
+}
+
+.dashboard-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 5px;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #e31f24;
+}
+
+.dashboard-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-hero .dashboard-hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.dashboard-hero-content {
+    max-width: 760px;
+}
+
+.dashboard-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: #f06b6e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.dashboard-hero-label::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: #e31f24;
+}
+
+.dashboard-hero h1 {
+    margin: 0 0 24px;
+    color: #fff;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+}
+
+.dashboard-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255,255,255,.68);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* Decorative graphic */
+
+.dashboard-hero-graphic {
+    position: relative;
+    flex: 0 0 260px;
+    width: 260px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-hero-graphic::before,
+.dashboard-hero-graphic::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+}
+
+.dashboard-hero-graphic::before {
+    width: 190px;
+    height: 190px;
+}
+
+.dashboard-hero-graphic::after {
+    width: 135px;
+    height: 135px;
+}
+
+.dashboard-hero-graphic-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 95px;
+    padding: 0 18px;
+    border-bottom: 2px solid rgba(255,255,255,.35);
+}
+
+.dashboard-hero-graphic-inner span {
+    display: block;
+    width: 17px;
+    background: #e31f24;
+    opacity: .9;
+}
+
+.dashboard-hero-graphic-inner span:nth-child(1) {
+    height: 35px;
+}
+
+.dashboard-hero-graphic-inner span:nth-child(2) {
+    height: 55px;
+}
+
+.dashboard-hero-graphic-inner span:nth-child(3) {
+    height: 75px;
+}
+
+.dashboard-hero-graphic-inner span:nth-child(4) {
+    height: 48px;
+}
+
+.dashboard-hero-graphic-inner span:nth-child(5) {
+    height: 90px;
+}
+
+@media (max-width: 767px) {
     .dashboard-hero {
-        position: relative;
-        overflow: hidden;
-        padding: 100px 0 90px;
-        background: #171717;
-        color: #fff;
+        padding: 80px 0 65px;
     }
-    .dashboard-hero::before {
-        content: "";
-        position: absolute;
-        width: 520px;
-        height: 520px;
-        right: -150px;
-        top: -260px;
-        border: 1px solid rgba(255,255,255,.10);
-        border-radius: 50%;
-        box-shadow:
-            0 0 0 55px rgba(255,255,255,.025),
-            0 0 0 110px rgba(255,255,255,.02);
-        pointer-events: none;
-    }
-    .dashboard-hero::after {
-        content: "";
-        position: absolute;
-        width: 5px;
-        height: 100%;
-        left: 0;
-        top: 0;
-        background: var(--dashboard-red);
-    }
-    .dashboard-hero .container {
-        position: relative;
-        z-index: 1;
-    }
-    .dashboard-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        color: #f06b6e;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .2em;
-        text-transform: uppercase;
-    }
-    .dashboard-eyebrow::before {
-        content: "";
-        width: 28px;
-        height: 2px;
-        background: var(--dashboard-red);
-    }
-    .dashboard-hero h1 {
-        max-width: 850px;
-        margin: 24px 0 22px;
-        color: #fff;
-        font-size: clamp(42px, 6vw, 76px);
-        font-weight: 700;
-        line-height: 1.04;
-        letter-spacing: -.045em;
-    }
-    .dashboard-hero h1 span {
-        color: #f06b6e;
-    }
-    .dashboard-hero p {
-        max-width: 650px;
-        margin: 0;
-        color: rgba(255,255,255,.68);
-        font-size: 17px;
-        line-height: 1.85;
-    }
-    .dashboard-hero-bottom {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 25px;
-        margin-top: 55px;
-        padding-top: 22px;
-        border-top: 1px solid rgba(255,255,255,.15);
-    }
-    .dashboard-hero-note {
-        color: rgba(255,255,255,.55);
-        font-size: 12px;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-    }
-    .dashboard-count {
-        color: #fff;
-        font-size: 13px;
-        font-weight: 600;
-    }
-    .dashboard-count strong {
-        margin-right: 7px;
-        color: #f06b6e;
-        font-size: 22px;
-    }
-    /* Main content */
-    .dashboard-content {
-        padding-top: 75px;
-    }
-    .dashboard-section-heading {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 25px;
-        margin-bottom: 30px;
-    }
-    .dashboard-section-heading .eyebrow {
+
+    .dashboard-hero .dashboard-hero-layout {
         display: block;
-        margin-bottom: 10px;
-        color: var(--dashboard-red);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: .17em;
-        text-transform: uppercase;
     }
-    .dashboard-section-heading h2 {
-        margin: 0;
-        color: var(--dashboard-dark);
-        font-size: clamp(27px, 3vw, 38px);
-        font-weight: 700;
-        letter-spacing: -.035em;
+
+    .dashboard-hero h1 {
+        font-size: clamp(43px, 11vw, 60px);
+        margin-bottom: 20px;
     }
-    .dashboard-section-heading p {
-        max-width: 390px;
-        margin: 0;
-        color: var(--dashboard-muted);
-        font-size: 14px;
-        line-height: 1.7;
+
+    .dashboard-hero p {
+        font-size: 15px;
+        line-height: 1.8;
     }
-    /* Dashboard cards */
+
+    .dashboard-hero-graphic {
+        display: none;
+    }
+}
+
+
+    /* Main content */
+
+    .dashboard-content {
+        padding-top: 40px;
+    }
+
+    /* Dashboard grid */
+
     .dashboard-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px;
     }
+
+    /* Dashboard card */
+
     .dashboard-card {
-        position: relative;
         display: flex;
-        flex-direction: column;
-        min-height: 285px;
-        padding: 32px;
+        align-items: stretch;
+        gap: 20px;
+        min-width: 0;
         overflow: hidden;
         background: #fff;
         border: 1px solid #e9e7df;
         text-decoration: none !important;
-        transition: transform .25s ease, box-shadow .25s ease,
-                    border-color .25s ease;
+        transition:
+            transform .25s ease,
+            box-shadow .25s ease,
+            border-color .25s ease;
     }
-    .dashboard-card::after {
-        content: "";
-        position: absolute;
-        width: 150px;
-        height: 150px;
-        right: -65px;
-        bottom: -75px;
-        border: 1px solid rgba(227,31,36,.12);
-        border-radius: 50%;
-        transition: transform .35s ease;
-    }
+
     .dashboard-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
         border-color: rgba(227,31,36,.35);
-        box-shadow: 0 18px 45px rgba(0,0,0,.07);
+        box-shadow: 0 16px 38px rgba(0,0,0,.07);
     }
-    .dashboard-card:hover::after {
-        transform: scale(1.5);
+
+    /* Square image */
+
+    .dashboard-card-image {
+        flex: 0 0 190px;
+        width: 190px;
+        height: 190px;
+        overflow: hidden;
+        background: #eee;
     }
-    .dashboard-card-top {
+
+    .dashboard-card-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+
+    .dashboard-card:hover .dashboard-card-image img {
+        transform: scale(1.05);
+    }
+
+    /* Card information */
+
+    .dashboard-card-content {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 35px;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        padding-top: 10px;
     }
-    .dashboard-card-number {
-        color: #999;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .12em;
-    }
-    .dashboard-card-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 48px;
-        height: 48px;
-        color: var(--dashboard-red);
-        background: #fff1f1;
-        border-radius: 50%;
-    }
-    .dashboard-card-icon svg {
-        width: 22px;
-        height: 22px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.7;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
+
     .dashboard-card h3 {
-        position: relative;
-        z-index: 1;
-        margin: 0 0 13px;
+        margin: 0 0 12px;
         color: var(--dashboard-dark);
-        font-size: 27px;
+        font-size: 23px;
         font-weight: 700;
-        line-height: 1.2;
+        line-height: 1.25;
         letter-spacing: -.025em;
         transition: color .2s ease;
     }
+
     .dashboard-card:hover h3 {
         color: var(--dashboard-red);
     }
+
     .dashboard-card p {
-        position: relative;
-        z-index: 1;
-        max-width: 470px;
-        margin: 0;
+        margin: 0 0 18px;
         color: var(--dashboard-muted);
-        font-size: 14px;
-        line-height: 1.8;
-    }
-    .dashboard-card-bottom {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        margin-top: auto;
-        padding-top: 30px;
-    }
-    .dashboard-card-category {
-        color: #999;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .13em;
-        text-transform: uppercase;
-    }
-    .dashboard-card-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--dashboard-red);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: .1em;
-        text-transform: uppercase;
-    }
-    .dashboard-card-link span {
-        font-size: 19px;
-        line-height: 1;
-        transition: transform .2s ease;
-    }
-    .dashboard-card:hover .dashboard-card-link span {
-        transform: translateX(5px);
-    }
-    /* Bottom note */
-    .dashboard-footer-note {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        margin-top: 55px;
-        padding: 25px 28px;
-        background: #eeede6;
-        border-left: 3px solid var(--dashboard-red);
-    }
-    .dashboard-footer-note p {
-        margin: 0;
-        color: #555;
         font-size: 13px;
         line-height: 1.7;
     }
-    .dashboard-footer-note strong {
-        color: var(--dashboard-dark);
+
+    /* Authors */
+
+    .dashboard-card-bottom {
+        margin-top: auto;
+        padding-bottom: 5px;
     }
+
+    .dashboard-card-author {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .dashboard-card-author a {
+        color: #777;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .dashboard-card-author a:hover {
+        color: var(--dashboard-red);
+    }
+
     /* Responsive */
-    @media (max-width: 767px) {
-        .orca-dashboard {
-            padding-bottom: 65px;
-        }
-        .dashboard-hero {
-            padding: 75px 0 60px;
-        }
-        .dashboard-hero p {
-            font-size: 15px;
-        }
-        .dashboard-hero-bottom {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 35px;
-        }
-        .dashboard-content {
-            padding-top: 50px;
-        }
-        .dashboard-section-heading {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: 12px;
-        }
+
+    @media (max-width: 1100px) {
         .dashboard-grid {
             grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .orca-dashboard {
+            padding-bottom: 35px;
+        }
+
+        .dashboard-content {
+            padding-top: 30px;
+        }
+
+        .dashboard-grid {
             gap: 15px;
         }
+
         .dashboard-card {
-            min-height: 260px;
-            padding: 25px;
+            gap: 15px;
+            padding: 13px;
         }
+
+        .dashboard-card-image {
+            flex: 0 0 125px;
+            width: 125px;
+            height: 125px;
+        }
+
         .dashboard-card h3 {
-            font-size: 24px;
+            font-size: 19px;
+            margin-bottom: 8px;
         }
-        .dashboard-footer-note {
-            align-items: flex-start;
-            padding: 20px;
+
+        .dashboard-card p {
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-card-bottom {
+            padding-top: 9px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .dashboard-card {
+            gap: 12px;
+            padding: 10px;
+        }
+
+        .dashboard-card-image {
+            flex: 0 0 105px;
+            width: 105px;
+            height: 105px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 17px;
+        }
+
+        .dashboard-card-author {
+            font-size: 11px;
+            gap: 4px 8px;
         }
     }
 </style>
+
 <main class="orca-dashboard">
-    <!-- Hero -->
+
+    <!-- Hero -->    
     <section class="dashboard-hero">
         <div class="container">
-            <div class="dashboard-eyebrow"></div>
-            <h1>
-                Understanding China<br>
-                through <span>data.</span>
-            </h1>
-            <p>
-                Explore interactive research and data-driven insights on
-                China's economy, society, provinces and engagement with
-                the world through ORCA's collection of dashboards.
-            </p>
-            <div class="dashboard-hero-bottom">
-                <div class="dashboard-hero-note">
-                    Interactive research · Data · Insights
+            <div class="dashboard-hero-layout">
+
+                <div class="dashboard-hero-content">
+
+                    <h1>Dashboards</h1>
+
+                    <p>
+                        Explore China through interactive dashboards that translate data into insights on its evolving political, economic and strategic landscape.
+                    </p>
+
                 </div>
-                <div class="dashboard-count">
-                    <strong>04</strong> Research dashboards
+
+                <div class="dashboard-hero-graphic" aria-hidden="true">
+                    <div class="dashboard-hero-graphic-inner">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
                 </div>
+
             </div>
         </div>
     </section>
+
     <!-- Dashboard listing -->
     <section class="dashboard-content">
         <div class="container">
-            <div class="dashboard-section-heading">
-                <div>
-                    <span class="eyebrow">Explore the collection</span>
-                    <h2>Research dashboards</h2>
-                </div>
-                <p>
-                    Navigate through ORCA's interactive projects and
-                    explore the data behind important developments
-                    concerning China and India.
-                </p>
-            </div>
+
             <div class="dashboard-grid">
+
                 <!-- India-China Trade -->
-                <a class="dashboard-card"
-                   href="{{ url('pages/india-china-trade-dashboard') }}">
-                    <div class="dashboard-card-top">
-                        <span class="dashboard-card-number">01 / 04</span>
-                        <span class="dashboard-card-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M3 7h18M5 7l2 13h10l2-13M9 7V4h6v3"/>
-                                <path d="M9 12h6M12 9v6"/>
-                            </svg>
-                        </span>
+                <div class="dashboard-card">
+
+                    <a class="dashboard-card-image"
+                       href="{{ url('pages/india-china-trade-dashboard') }}">
+                        <img src="https://orcasia.org/images/jpg/dashboard1.png"
+                             alt="India-China Trade Dashboard"
+                             loading="lazy">
+                    </a>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            <a href="{{ url('pages/india-china-trade-dashboard') }}"
+                               style="color:inherit;text-decoration:none;">
+                                India-China Trade Dashboard
+                            </a>
+                        </h3>
+
+                        <p>
+                            Explore trade patterns and economic exchanges
+                            between India and China through interactive
+                            data and visual analysis.
+                        </p>
+
+                        <div class="dashboard-card-bottom">
+                            <span class="dashboard-card-author">
+                                <a href="{{ url('author/rahul-karan-reddy') }}">
+                                    Rahul Karan Reddy
+                                </a>
+
+                                <a href="{{ url('author/omkar-bhole') }}">
+                                    Omkar Bhole
+                                </a>
+                            </span>
+                        </div>
+
                     </div>
-                    <h3>India–China Trade</h3>
-                    <p>
-                        Explore trade patterns and economic exchanges
-                        between India and China through interactive
-                        data and visual analysis.
-                    </p>
-                    <div class="dashboard-card-bottom">
-                        <span class="dashboard-card-category">Trade and Economy</span>
-                        <span class="dashboard-card-link">
-                            Explore dashboard <span>→</span>
-                        </span>
-                    </div>
-                </a>
+                </div>
+
                 <!-- China Census -->
-                <a class="dashboard-card"
-                   href="{{ url('pages/china-census-dashboard') }}">
-                    <div class="dashboard-card-top">
-                        <span class="dashboard-card-number">02 / 04</span>
-                        <span class="dashboard-card-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 20V5l8-3 8 3v15"/>
-                                <path d="M8 9h2M14 9h2M8 13h2M14 13h2M10 20v-3h4v3"/>
-                            </svg>
-                        </span>
+                <div class="dashboard-card">
+
+                    <a class="dashboard-card-image"
+                       href="{{ url('pages/china-census-dashboard') }}">
+                        <img src="https://orcasia.org/images/jpg/dashboard2.png"
+                             alt="China Census Dashboard"
+                             loading="lazy">
+                    </a>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            <a href="{{ url('pages/china-census-dashboard') }}"
+                               style="color:inherit;text-decoration:none;">
+                                China Census Dashboard
+                            </a>
+                        </h3>
+
+                        <p>
+                            Examine China's demographic landscape and
+                            population trends through census data and
+                            interactive visualisations.
+                        </p>
+
+                        <div class="dashboard-card-bottom">
+                            <span class="dashboard-card-author">
+                                <a href="{{ url('author/rahul-karan-reddy') }}">
+                                    Rahul Karan Reddy
+                                </a>
+
+                                <a href="{{ url('author/omkar-bhole') }}">
+                                    Omkar Bhole
+                                </a>
+                            </span>
+                        </div>
+
                     </div>
-                    <h3>China Census</h3>
-                    <p>
-                        Examine China's demographic landscape and
-                        population trends through census data and
-                        interactive visualisations.
-                    </p>
-                    <div class="dashboard-card-bottom">
-                        <span class="dashboard-card-category">Population and Society</span>
-                        <span class="dashboard-card-link">
-                            Explore dashboard <span>→</span>
-                        </span>
-                    </div>
-                </a>
+                </div>
+
                 <!-- China's Provinces -->
-                <a class="dashboard-card"
-                   href="{{ url('pages/china-provinces-dashboard') }}">
-                    <div class="dashboard-card-top">
-                        <span class="dashboard-card-number">03 / 04</span>
-                        <span class="dashboard-card-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/>
-                                <path d="M9 3v16M15 5v16"/>
-                            </svg>
-                        </span>
+                <div class="dashboard-card">
+
+                    <a class="dashboard-card-image"
+                       href="{{ url('pages/china-provinces-dashboard') }}">
+                        <img src="https://orcasia.org/images/jpg/dashboard3.png"
+                             alt="China's Provinces Dashboard"
+                             loading="lazy">
+                    </a>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            <a href="{{ url('pages/china-provinces-dashboard') }}"
+                               style="color:inherit;text-decoration:none;">
+                                China's Provinces Dashboard
+                            </a>
+                        </h3>
+
+                        <p>
+                            Discover regional differences across China
+                            through provincial profiles, data and
+                            comparative research.
+                        </p>
+
+                        <div class="dashboard-card-bottom">
+                            <span class="dashboard-card-author">
+                                <a href="{{ url('author/rahul-karan-reddy') }}">
+                                    Rahul Karan Reddy
+                                </a>
+                            </span>
+                        </div>
+
                     </div>
-                    <h3>China's Provinces</h3>
-                    <p>
-                        Discover regional differences across China
-                        through provincial profiles, data and
-                        comparative research.
-                    </p>
-                    <div class="dashboard-card-bottom">
-                        <span class="dashboard-card-category">Regional Research</span>
-                        <span class="dashboard-card-link">
-                            Explore dashboard <span>→</span>
-                        </span>
-                    </div>
-                </a>
+                </div>
+
                 <!-- China Public Diplomacy -->
-                <a class="dashboard-card"
-                   href="{{ url('pages/china-public-diplomacy-dashboard') }}">
-                    <div class="dashboard-card-top">
-                        <span class="dashboard-card-number">04 / 04</span>
-                        <span class="dashboard-card-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="12" r="9"/>
-                                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-                            </svg>
-                        </span>
+                <div class="dashboard-card">
+
+                    <a class="dashboard-card-image"
+                       href="{{ url('pages/china-public-diplomacy-dashboard') }}">
+                        <img src="https://orcasia.org/images/jpg/dashboard4.png"
+                             alt="China's Public Diplomacy Dashboard"
+                             loading="lazy">
+                    </a>
+
+                    <div class="dashboard-card-content">
+
+                        <h3>
+                            <a href="{{ url('pages/china-public-diplomacy-dashboard') }}"
+                               style="color:inherit;text-decoration:none;">
+                                China's Public Diplomacy Dashboard
+                            </a>
+                        </h3>
+
+                        <p>
+                            Explore China's public diplomacy initiatives
+                            and international engagement through
+                            research-led data and analysis.
+                        </p>
+
+                        <div class="dashboard-card-bottom">
+                            <span class="dashboard-card-author">
+                                <a href="{{ url('author/rahul-karan-reddy') }}">
+                                    Rahul Karan Reddy
+                                </a>
+                            </span>
+                        </div>
+
                     </div>
-                    <h3>China Public Diplomacy</h3>
-                    <p>
-                        Explore China's public diplomacy initiatives
-                        and international engagement through
-                        research-led data and analysis.
-                    </p>
-                    <div class="dashboard-card-bottom">
-                        <span class="dashboard-card-category">Foreign Policy</span>
-                        <span class="dashboard-card-link">
-                            Explore dashboard <span>→</span>
-                        </span>
-                    </div>
-                </a>
-            </div>
-            <div class="dashboard-footer-note">
-                <p>
-                    <strong>About this collection</strong><br>
-                    ORCA's dashboards bring together data and research
-                    to support a deeper understanding of China and
-                    its relationship with India and the wider region.
-                </p>
+                </div>
+
             </div>
         </div>
     </section>
+
 </main>
+
 @endsection

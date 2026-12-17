@@ -22,13 +22,12 @@
         position: relative;
         overflow: hidden;
         background: #f7f7ea;
-        padding: 75px 0;
+        padding: 75px 0 0;
     }
     .mapping-china-hero-inner {
-        display: grid;
-        grid-template-columns: 1fr 1.05fr;
+        display: flex;
         align-items: center;
-        gap: 55px;
+        justify-content: center;
     }
     .mapping-china-hero-content {
         position: relative;
@@ -51,6 +50,7 @@
         line-height: 1.9;
         font-weight: 400;
         margin: 0;
+        text-align: center;
     }
     /* Cartographic visual */
     .mapping-china-hero-visual {
@@ -337,10 +337,6 @@
         .mapping-china-hero {
             padding: 60px 0;
         }
-        .mapping-china-hero-inner {
-            grid-template-columns: 1fr;
-            gap: 35px;
-        }
         .mapping-china-hero-content {
             max-width: 760px;
         }
@@ -398,16 +394,6 @@
                 <div class="mapping-china-hero-content">
                     <h1>Mapping China</h1>
                     <p>A visual exploration of China's political, economic and strategic landscape through maps, spatial data and interactive cartography.</p>
-                </div>
-                <div class="mapping-china-hero-visual" aria-hidden="true">
-                    <div class="mapping-china-visual-frame"></div>
-                    <div class="mapping-china-landmass"></div>
-                    <span class="mapping-china-map-point point-one"></span>
-                    <span class="mapping-china-map-point point-two"></span>
-                    <span class="mapping-china-map-point point-three"></span>
-                    <span class="mapping-china-map-point point-four"></span>
-                    <div class="mapping-china-visual-crosshair"></div>
-                    <div class="mapping-china-visual-line"></div>
                 </div>
             </div>
         </div>

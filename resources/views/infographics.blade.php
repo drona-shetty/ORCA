@@ -18,7 +18,7 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: clamp(4rem, 8vw, 7rem) 0;
+            padding: 100px 0 35px;
             background: #f3f3f1;
         }
         .orca-infographics-hero::before {
@@ -70,9 +70,8 @@
             color: var(--orca-ink);
             font-size: clamp(3rem, 7vw, 6.5rem);
             font-weight: 800;
-            letter-spacing: -.065em;
             line-height: .94;
-            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
         }
         .orca-infographics-heading span {
             color: var(--orca-red);
@@ -104,7 +103,7 @@
         }
         /* Infographic archive */
         .orca-infographics-archive {
-            padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+            padding: 35px 0;
             background: #fff;
         }
         .orca-infographics-archive-head {
@@ -252,32 +251,13 @@
     <div class="orca-infographics">
         <section class="orca-infographics-hero">
             <div class="container max-w-85 text-center">
-                <div class="orca-infographics-kicker">ORCA Visual Research</div>
                 <h1 class="orca-infographics-heading">
-                    Insights in <span>Visuals.</span>
+                    Info<span>graphics</span>
                 </h1>
-                <p class="orca-infographics-intro">
-                    We present visualisations of quantitative data to track the rise of
-                    China and make assessments according to our findings.
-                </p>
-                <div class="orca-infographics-index">
-                    <span></span>
-                    Explore our infographics
-                    <span></span>
-                </div>
             </div>
         </section>
         <section class="orca-infographics-archive">
             <div class="container max-w-85">
-                <div class="orca-infographics-archive-head">
-                    <div>
-                        <p class="orca-infographics-kicker mb-2">The visual archive</p>
-                        <h2 class="orca-infographics-archive-title">Data, made visible.</h2>
-                    </div>
-                    <p class="orca-infographics-archive-note">
-                        Research and analysis through visual storytelling
-                    </p>
-                </div>
                 @if ($latest_articles->isNotEmpty())
                     <div class="row g-4">
                         @foreach ($latest_articles as $article)
@@ -291,7 +271,6 @@
                                         >
                                     </div>
                                     <div class="orca-infographics-card-body">
-                                        <span class="orca-infographics-card-label">Infographic</span>
                                         <h3 class="orca-infographics-card-title">
                                             {{ $article->title }}
                                         </h3>
