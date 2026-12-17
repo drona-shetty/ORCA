@@ -69,21 +69,21 @@ class CategoryController extends Controller
     {
         $category = Category::where('slug', $slug)->first();
         if ($slug == 'cicm') {
-            $users = User::whereIn('id', [74, 313, 73, 75, 263])->get();
-            $currentDate = date("Y-m-d");
-            $firstDateOfMonth = date('Y-m-01 H:i:s', strtotime($currentDate));
+            $editorialTeam = ['Arushi Sharma', 'Chitra Nair', 'Neha Maurya', 'Omkar Bhole', 'Ophelia Yumlembam', 'Rahul Karan Reddy'];
+            $users = User::whereIn('name', $editorialTeam)->get()->sortBy(function ($user) use ($editorialTeam) {
+                return array_search($user->name, $editorialTeam);
+            })->values();
 
-            $articles = Article::select('id', 'tags', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image', 'author_id')->where('category', $category['id'])->orderBy('created_at', 'desc')->get();
-            // dd($articles);
+            $articles = Article::with(['authors.meta', 'articleTags', 'articleCategory'])
+                ->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')
+                ->where('category', $category['id'])
+                ->orderBy('created_at', 'desc')
+                ->get();
 
-            $currentFormatedYear = date('Y');
-            $monthsYearArticle = array();
-
-            $allArticles = $articles;
-            foreach ($allArticles as $articleKey => $articleValue) {
-                $articleFormatedDate = date('F Y', strtotime($articleValue['created_at']));
-                $articleFormatedYear = date('Y', strtotime($articleValue['created_at']));
-                $monthsYearArticle[$articleFormatedDate][] = $articleValue;
+            $monthsYearArticle = [];
+            foreach ($articles as $article) {
+                $articleFormattedDate = date('F Y', strtotime($article->created_at));
+                $monthsYearArticle[$articleFormattedDate][] = $article;
             }
 
             return view('frontend.category.cicm', compact('category', 'articles', 'monthsYearArticle', 'users'));
