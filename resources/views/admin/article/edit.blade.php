@@ -76,9 +76,14 @@
                             <img class="w-100" src="{{ url('images/article/' . $article->content_image) }}" alt="">
                         </div>
                         <div class="col-12">
-                            <label for="#author_multiSelect" class="form-label">Author(s)</label>
-                            <select class="form-select" id="author_multiSelect" name="author_id[]" required=""
-                                multiple>
+                            <label for="author_multiSelect" class="form-label">Author(s)</label>
+                                <select
+                                    class="form-select"
+                                    id="author_multiSelect"
+                                    name="author_id[]"
+                                    required
+                                    multiple
+                                >
                                 @foreach ($authors as $author)
                                     @if ($author_ids != null && in_array($author->id, $author_ids))
                                         <option value="{{ $author->id }}" selected>

@@ -65,212 +65,103 @@
 @endsection
 
 @section('content')
-    <div class="print-watermark">
-        <img src="{{ URL::asset('images/ORCA Website Banner Logo PNG.png') }}"
-            alt="">
-    </div>
     <style>
-        .print-watermark {
-            display: none;
-        }
-
-        img {
-            max-width: 100%;
-            object-fit: cover;
-            max-height: 700px;
-            height: auto;
-        }
-
-        p {
-            color: #000 !important;
-        }
-
-        p.introduction {
-            text-align: justify;
-        }
-
-        .aticlesubtitle {
-            color: #fff !important;
-            text-align: center;
-        }
-
-        .white {
-            color: #fff !important;
-        }
-
-        ul,
-        li {
-            color: black;
-        }
-
-        @media print {
-            body {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            /* ==============================
-               PRINT LOGO AT TOP
-               ============================== */
-            .logo-print-only {
-                display: block !important;
-                text-align: center;
-                margin-bottom: 25px;
-            }
-
-            .print-logo {
-                width: 450px !important;
-                max-width: 80% !important;
-                height: auto !important;
-                object-fit: contain !important;
-            }
-
-            /* ==============================
-               WATERMARK
-               ============================== */
-            .print-watermark {
-                display: block !important;
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: 450px;
-                opacity: 0.08;
-                z-index: -1;
-                pointer-events: none;
-            }
-
-            .print-watermark img {
-                width: 100% !important;
-                height: auto !important;
-                object-fit: contain !important;
-            }
-
-            /* ==============================
-               HIDE WEBSITE ELEMENTS
-               ============================== */
-            .print-button,
-            .side-widget,
-            .hidden-print {
-                display: none !important;
-            }
-
-            /* ==============================
-               PRINT PAGE
-               ============================== */
-            @page {
-                size: A4;
-                margin: 15mm;
-            }
-
-            /* Keep text above watermark */
-            .shock-section,
-            .container,
-            .content,
-            .article-content {
-                position: relative;
-                z-index: 1;
-            }
-
-            .text-white {
-                color: #fff !important;
-            }
-        }
-
-        @media (max-width:768px) {
-            .table-scroll {
-                overflow-x: auto;
-                width: 100%;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
+        .orca-event{background:#f7f7ea;color:#171717}
+        .orca-event-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;background:#111;overflow:hidden}
+        .orca-event-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+        .orca-event-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.22))}
+        .orca-event-hero-inner{position:relative;z-index:1;width:100%;padding:100px 0 75px}
+        .orca-event-kicker{color:#ff5559;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}
+        .orca-event-title{color:#fff;font-size:clamp(36px,5.5vw,68px);line-height:1.06;font-weight:700;max-width:980px;margin:20px 0}
+        .orca-event-subtitle{color:#e6e6e6;font-size:19px;line-height:1.65;max-width:800px}
+        .orca-event-meta{display:flex;gap:24px;flex-wrap:wrap;color:#fff;font-size:13px;margin-top:28px}
+        .orca-event-meta span{display:inline-flex;align-items:center;gap:9px}
+        .orca-event-main{padding:70px 0 90px}
+        .orca-event-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:56px;align-items:start}
+        .orca-event-article{min-width:0}
+        .orca-event-content{font-size:16px;line-height:1.85;color:#222;max-width:1000px}
+        .orca-event-content img{max-width:100%;height:auto}
+        .orca-event-content h2,.orca-event-content h3{margin-top:2em;color:#171717}
+        .orca-event-intro{font-size:19px;line-height:1.8;font-weight:500;color:#333;margin-bottom:35px;max-width:1000px}
+        .orca-event-breadcrumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+        .orca-event-breadcrumb a{color:#e31f24}
+        .orca-speakers{position:sticky;top:110px;border-top:3px solid #e31f24;padding-top:20px}
+        .orca-speakers-heading{margin-bottom:22px}
+        .orca-speakers-title{font-size:27px;line-height:1.1;font-weight:750;margin:0;color:#171717}
+        .orca-speakers-grid{display:flex;flex-direction:column;gap:22px}
+        .orca-speaker-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;min-width:0;padding-bottom:20px;border-bottom:1px solid #d9d9cf}
+        .orca-speaker-avatar-link{display:block;width:76px;height:76px;border-radius:50%;overflow:hidden;flex-shrink:0}
+        .orca-speaker-image,.orca-speaker-placeholder{width:76px;height:76px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#e8e8e0;color:#777;font-size:27px}
+        .orca-speaker-details{min-width:0}
+        .orca-speaker-name{font-size:16px;line-height:1.3;font-weight:750;margin:0 0 6px;color:#171717}
+        .orca-speaker-name a{color:inherit;text-decoration:none;transition:color .2s ease}
+        .orca-speaker-name a:hover{color:#e31f24}
+        .orca-speaker-bio{font-size:12px;line-height:1.6;color:#555;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        @media(max-width:991px){.orca-event-layout{grid-template-columns:minmax(0,1fr) 270px;gap:32px}}
+        @media(max-width:767px){.orca-event-hero{min-height:450px}.orca-event-layout{grid-template-columns:1fr;gap:48px}.orca-speakers{position:static;border-top:1px solid #d9d9cf;padding-top:28px}.orca-speakers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.orca-speaker-card{grid-template-columns:64px minmax(0,1fr);gap:11px}.orca-speaker-avatar-link,.orca-speaker-image,.orca-speaker-placeholder{width:64px;height:64px}}
+        @media(max-width:575px){.orca-event-hero{min-height:420px}.orca-event-hero-inner{padding:80px 0 48px}.orca-event-main{padding:45px 0 60px}.orca-speakers-grid{grid-template-columns:1fr;gap:16px}}
     </style>
 
-    <!-- Banner -->
-    <section class="shock-section has-overlay">
-        <div class="banner">
-            <div class="content-wrapper">
-
-                <div class="extended-intro max-w-65 mb-25">
-                    <div class="logo-print-only">
-                        <img src="{{ URL::asset('images/ORCA Website Banner Logo PNG.png') }}"
-                            alt="ORCA"
-                            class="print-logo">
-                    </div>
-                    <h1 class="title white text-white">
-                        <span class="text-1 text-center text-style-3 text-white">
-                            {{ $article->title }}
-                        </span>
-                    </h1>
-
-                    <p class="aticlesubtitle text-style-9">{{ $article->subtitle }}</p>
+    <main class="orca-event">
+        <section class="orca-event-hero">
+            <img src="{{ asset('images/article/' . $article->title_image) }}" alt="{{ $article->title }}">
+            <div class="container orca-event-hero-inner">
+                <h1 class="orca-event-title">{{ $article->title }}</h1>
+                @if($article->subtitle)
+                    <p class="orca-event-subtitle">{{ $article->subtitle }}</p>
+                @endif
+                <div class="orca-event-meta">
+                    <span><i class="fa-regular fa-calendar"></i>{{ $article->created_at->format('d F Y') }}</span>
+                    <span><i class="fa-solid fa-layer-group"></i> {{ $category->category }}</span>
                 </div>
-
             </div>
+        </section>
 
-            <div class="banner-metadata absolute">
-                @foreach ($authors as $author)
-                    <?php $author_meta = App\Models\UserMeta::where('user_id', $author->id)->first(); ?>
-                    <div class="item">
-                        <a href="{{ url('author/' . $author_meta->slug) }}" rel="author">
-                            <h5 class="text text-style-11 white">
-                                <i class="icon fas fa-user-circle"></i>{{ $author->name }}
-                            </h5>
-                        </a>
-                    </div>
-                @endforeach
+        <section class="orca-event-main">
+            <div class="container">
+                <div class="orca-event-layout">
+                    <article class="orca-event-article">
+                        @if($article->introduction)
+                            <p class="orca-event-intro">{{ $article->introduction }}</p>
+                        @endif
+                        <div class="orca-event-content">{!! $article->content !!}</div>
+                    </article>
 
-                <div class="item">
-                    <h5 class="text text-style-11 white">
-                        <i class="icon fas fa-calendar-alt"></i>
-                        {{ date_format(date_create($article->created_at), 'M j, Y') }}
-                    </h5>
+                    @if(isset($speakers) && $speakers->isNotEmpty())
+                        <aside class="orca-speakers" aria-labelledby="orca-speakers-title">
+                            <div class="orca-speakers-heading">
+                                <h2 class="orca-speakers-title" id="orca-speakers-title">Participants</h2>
+                            </div>
+                            <div class="orca-speakers-grid">
+                                @foreach($speakers as $speaker)
+                                    @php
+                                        $speakerProfileUrl = url('author/' . ($speaker->meta->slug ?? ''));
+                                    @endphp
+                                    <article class="orca-speaker-card">
+                                        <a href="{{ $speakerProfileUrl }}" class="orca-speaker-avatar-link" aria-label="View {{ $speaker->name }}'s profile">
+                                            @if($speaker->meta && $speaker->meta->avatar)
+                                                <img class="orca-speaker-image" src="{{ asset('images/author/' . $speaker->meta->avatar) }}" alt="{{ $speaker->name }}" loading="lazy">
+                                            @else
+                                                <span class="orca-speaker-placeholder" aria-hidden="true">
+                                                    <i class="fa-regular fa-user"></i>
+                                                </span>
+                                            @endif
+                                        </a>
+                                        <div class="orca-speaker-details">
+                                            <h3 class="orca-speaker-name"><a href="{{ $speakerProfileUrl }}">{{ $speaker->name }}</a></h3>
+                                            @if($speaker->meta && $speaker->meta->about)
+                                                <p class="orca-speaker-bio">{{ $speaker->meta->about }}</p>
+                                            @endif
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
+                        </aside>
+                    @endif
                 </div>
-
-                <a href="{{ url('category/' . $category->slug) }}">
-                    <div class="item">
-                        <h5 class="text text-style-11 white">
-                            <i class="icon fas fa-layer-group"></i>{{ $category->category }}
-                        </h5>
-                    </div>
-                </a>
             </div>
-
-            <div class="image-wrapper">
-                <img src="{{ asset('images/article/' . $article->title_image) }}" class="image vh-100 fit-cover"
-                    alt="{{ $article->title }}" />
-            </div>
-
-            <div class="overlay black-50"></div>
-        </div>
-    </section>
-
-    <!-- Post -->
-    <section class="shock-section pt-5 pb-5">
-        <div class="container max-w-75">
-            <div class="content scheme-1">
-
-                <p class="introduction">
-                    <strong>
-                        <em>
-                            @if ($article->introduction != null)
-                                {{ $article->introduction }}
-                            @endif
-                        </em>
-                    </strong>
-                </p>
-
-                <div class="article-content">
-                    {!! $article->content !!}
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Side Widget -->
-    @include('frontend.article.share')
-    
+        </section>
+    </main>
 @endsection
 
 @php

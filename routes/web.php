@@ -425,7 +425,7 @@ Route::get('/sitemap.xml', function () {
 
     foreach (App\Models\Article::select('id', 'slug', 'updated_at')->where('category', 22)->get() as $article) {
         $urls[] = [
-            'loc' => url("/{$article->slug}"),
+            'loc' => url("/backgrounders/{$article->id}/{$article->slug}"),
             'priority' => '0.8',
             'lastmod' => $article->updated_at->toAtomString(),
             'changefreq' => 'monthly',
@@ -506,11 +506,16 @@ Route::controller(ArticleController::class)->group(function () {
     Route::get('/events/{slug}', 'viewevent');
     Route::get('/infographics/{slug}', 'graphics');
     Route::get('/centralcommittee/20cc/{slug}', 'twentycc');
+
+    // Backgrounders: ID + slug
+    Route::get('/backgrounders/{id}/{slug}', 'featured')
+        ->whereNumber('id');
+
     Route::get('/article/{id}/{show}', 'show');
     Route::get('/article/{slug}', 'cicmnews');
+
     Route::post('/search', 'search');
     Route::post('/search/ajax', 'ajax_search');
-    Route::post('/ajax-load-more', 'ajax_loadmore');
 });
 
 // Taxonomy Routes
@@ -614,4 +619,6 @@ Route::post('/article/print', [ArticleController::class, 'trackPrint'])
 Route::post('/gcns/pdf-count', 'PdfStatController@increment')->name('gcns.pdf.count');
 
 // Fallback route to display featured article by slug
-Route::get('/{slug}', [ArticleController::class, 'featured']);
+
+// Legacy single-slug URL fallback
+Route::get('/{slug}', [ArticleController::class, 'featuredLegacy']);

@@ -77,26 +77,50 @@
                     </div>
                     <div><h4>Only for Special Reports</h4></div>
                     <div class="col-12 col-md-6">
-    <label for="p_color" class="form-label">Paragraph Text Color</label>
-    <input type="color" class="form-control form-control-color" id="p_color" name="p_color" value="#ffffff">
-</div>
+                        <label for="p_color" class="form-label">Paragraph Text Color</label>
+                        <input type="color" class="form-control form-control-color" id="p_color" name="p_color" value="#ffffff">
+                    </div>
 
-<div class="col-12 col-md-6">
-    <label for="a_color" class="form-label">Background Color</label>
-    <input type="color" class="form-control form-control-color" id="a_color" name="a_color" value="#e41e25">
-</div>
+                    <div class="col-12 col-md-6">
+                        <label for="a_color" class="form-label">Background Color</label>
+                        <input type="color" class="form-control form-control-color" id="a_color" name="a_color" value="#e41e25">
+                    </div>
 
-<div class="col-12 col-md-6">
-    <label for="section_bg" class="form-label">Section & Overlay Start Color</label>
-    <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="{{ $article->section_bg ?? '#000000' }}">
-</div>
-
-
+                    <div class="col-12 col-md-6">
+                        <label for="section_bg" class="form-label">Section & Overlay Start Color</label>
+                        <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="{{ $article->section_bg ?? '#000000' }}">
+                    </div>
                     <div class="col-12">
                         <label for="#introduction" class="form-label">Article</label>
                         <textarea id="introduction" name="content" class="tinymce-editor form-control"></textarea>
+                    </div>                    
+                    <div class="col-12">
+                        <label for="author_multiSelect" class="form-label">
+                            Author(s)
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="author_multiSelect"
+                            name="author_id[]"
+                            required
+                            multiple
+                        >
+                            @foreach ($authors as $author)
+                                <option
+                                    value="{{ $author->id }}"
+                                    {{ $author->id == Auth::id() ? 'selected' : '' }}
+                                >
+                                    {{ $author->name }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <small class="text-muted">
+                            Select one or more authors. For event articles, these authors
+                            will appear in the Speakers section.
+                        </small>
                     </div>
-                    <input type="hidden" name="author_id[]" value="{{Auth::id()}}">
                     <input type="hidden" name="status" value="approved">
                     <input type="hidden" name="wordcount" value="0">
                     <div class="text-center">
