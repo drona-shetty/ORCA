@@ -135,12 +135,12 @@
                 <h1 class="title black">
                     <span class="text-1 d-block text-style-2">
                         <i class="fa-solid fa-headphones icon" aria-hidden="true"></i>
-                        The ORCA Files
+                        The ORCA China & Asia Files
                     </span>
                 </h1>
 
                 <div class="description gray">
-                    <p>The ORCA Files houses three distinct verticals, each offering a different lens on international affairs and geopolitics. Its namesake podcast features conversations with leading scholars, policymakers and academics on the political and strategic shifts shaping global affairs. The Unfiltered Diplo-Speak segment offers candid insights through the first-hand experiences and perspectives of former Indian ambassadors. Our newest vertical spotlights China's domestic party politics, examining political developments and internal power dynamics. Tune in on Spotify!</p>
+                    <p>The ORCA China & Asia Files houses three distinct verticals, each offering a different lens on international affairs and geopolitics. Its namesake podcast features conversations with leading scholars, policymakers and academics on the political and strategic shifts shaping global affairs. The Unfiltered Diplo-Speak segment offers candid insights through the first-hand experiences and perspectives of former Indian ambassadors. Our newest vertical, Cadre & Co., spotlights China's domestic party politics, examining political developments and internal power dynamics. Tune in on Spotify!</p>
                 </div>
             </div>
         </div>
