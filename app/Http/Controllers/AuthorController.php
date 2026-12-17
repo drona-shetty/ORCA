@@ -130,22 +130,20 @@ class AuthorController extends Controller
     public function store_article(Request $request)
     {
         $request->validate([
-            'title' => 'required',
-            'title_image' => 'required',
-            'tags' => 'required',
-            'category' => 'required',
+            'title' => 'required|string|max:255',
+            'title_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'tags' => 'required|array',
+            'tags.*' => 'integer|exists:tags,id',
+            'category' => 'required|exists:categories,id',
             'content' => 'required',
-            'wordcount' => 'required',
+            'wordcount' => 'required|integer|min:0',
+            'created_at' => 'nullable|date',
         ]);
 
         $read_time = round((int) $request['wordcount'] / 200);
         if ($read_time < 1) {
             $read_time = 1;
         }
-
-        $tmpFile = $_FILES['title_image']['tmp_name'];
-        $newFile = 'images/article/' . $_FILES['title_image']['name'];
-        $result = move_uploaded_file($tmpFile, $newFile);
 
         $slug = Str::slug($request->input('title'));
         $tagIds = array_values(array_unique(array_map('intval', $request->input('tags', []))));
