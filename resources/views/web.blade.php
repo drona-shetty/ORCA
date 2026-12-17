@@ -646,7 +646,7 @@ if (Auth::check()) {
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
-                                <span class="text">Contact</span><x-webp-image class="image-icon dropdown-icon"
+                                <span class="text">More</span><x-webp-image class="image-icon dropdown-icon"
                                     src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
                                     data-shock-icon="32" />
                             </a>
@@ -658,7 +658,19 @@ if (Auth::check()) {
                                                 <li class="nav-item">
                                                     <a href="{{ url('pages/contact') }}"
                                                         target="_blank" class="nav-link parent">
-                                                        <span class="text">Contact ORCA</span>
+                                                        <span class="text">Contact & Vacancies</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a href="{{ url('pages/submission') }}"
+                                                        target="_blank" class="nav-link parent">
+                                                        <span class="text">Write For Us</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a href="{{ url('pages/authors') }}"
+                                                        target="_blank" class="nav-link parent">
+                                                        <span class="text">Contributors</span>
                                                     </a>
                                                 </li>
                                                 <li class="nav-item">
