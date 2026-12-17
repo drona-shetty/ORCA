@@ -122,6 +122,19 @@ if (Auth::check()) {
         .shock-header .navbar.navbar-sticky {
             box-shadow: 0 8px 15px -5px rgba(0, 0, 0, 0.15);
         }
+        /* Keep the navigation typography compact while the site heading font is updated. */
+        .shock-header .navbar-nav > .nav-item > .nav-link,
+        .shock-header .navbar-nav > .nav-item > .nav-link .text {
+            font-size: 14px !important;
+        }
+        .shock-header .megamenu .nav-list .nav-link,
+        .shock-header .megamenu .nav-list .nav-link .text {
+            font-size: 14px !important;
+        }
+        .shock-header .megamenu .megamenu-item > .title,
+        .shock-header .megamenu .megamenu-item > a > .title {
+            font-size: 15px !important;
+        }
     </style>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
@@ -135,25 +148,33 @@ if (Auth::check()) {
         font-weight: 500 !important;
         color: #fff !important;
     }
-
     .graycolor {
         color: #8f93a5 !important;
     }
-
     .white {
         color: #fff !important;
     }
-
     .logo-print-only {
         display: none;
         text-align: center;
     }
-
     @media print {
         .hidden-print {
             display: none;
             /* Hide logos during print */
         }
+    }
+    /* Digital Media mega menu - equal image heights */
+    #projects-digital-media .image-wrapper {
+        height: 220px;
+        overflow: hidden;
+    }
+
+    #projects-digital-media .image-wrapper .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
 </style>
 
@@ -172,7 +193,6 @@ if (Auth::check()) {
                     <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
                         class="logo mobile-logo" />
                 </a>
-
                 <!-- Responsive menu toggle -->
                 <button class="navbar-toggler" data-bs-target="#navbar-items" data-bs-toggle="collapse"
                     aria-expanded="false">
@@ -207,9 +227,88 @@ if (Auth::check()) {
                     <!-- Link -->
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/about') }}">
-                                <span class="text">About</span>
+                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('/') }}">
+                                <span class="text">Home</span>
                             </a>
+                        </li>
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
+                                <span class="text">About</span><x-webp-image class="image-icon dropdown-icon"
+                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
+                                    data-shock-icon="32" />
+                            </a>
+                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
+                                <div class="container">
+                                    <div class="section-inner-expanded">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <a href="{{ url('pages/publication') }}">
+                                                    <div class="megamenu-item h-auto mb-0 pb-0">
+                                                        <h6 class="title">About</h6>
+                                                    </div>
+                                                </a>
+                                                <div class="row">
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="megamenu-item pt-0">
+                                                            <ul class="nav-list list-unstyled">
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/about') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">About</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/team') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Team</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/authors') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">ORCA’s Contributors</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/onv') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Output & Ventures</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/submission') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Submission
+                                                                            Guidelines</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/partners') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Our Partners</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6">
+                                                        <div class="megamenu-item pt-0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-6 col-lg-6">
+                                                <div class="megamenu-item has-side-image image-absolute-right">
+                                                    <a href="{{ url('pages/team') }}" class="megamenu-image black">
+                                                        <x-webp-image src="{{ asset('images/teampic.jpeg') }}"
+                                                            alt="Image name" class="image" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
@@ -222,15 +321,22 @@ if (Auth::check()) {
                                     <div class="section-inner-expanded">
                                         <div class="row">
                                             <div class="col-12 col-md-6 col-lg-3">
-                                                <a href="#">
+                                                <a href="{{ url('pages/publication') }}">
                                                     <div class="megamenu-item h-auto mb-0 pb-0">
-                                                        <h6 class="title"><strong>Overview</strong></h6>
+                                                        <h6 class="title">Publications</h6>
                                                     </div>
                                                 </a>
                                                 <div class="row">
                                                     <div class="col-12 col-md-6 col-lg-3">
                                                         <div class="megamenu-item pt-0">
                                                             <ul class="nav-list list-unstyled">
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/publication') }}"
+                                                                        class="nav-link parent">
+                                                                        <span
+                                                                            class="text"><strong>Overview</strong></span>
+                                                                    </a>
+                                                                </li>
                                                                 <li class="nav-item">
                                                                     <a href="{{ url('category/cicm') }}"
                                                                         class="nav-link parent">
@@ -248,6 +354,12 @@ if (Auth::check()) {
                                                                     <a href="{{ url('category/issue-brief') }}"
                                                                         class="nav-link parent">
                                                                         <span class="text">Issue Brief</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/special-report') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Special Reports & Issues</span>
                                                                     </a>
                                                                 </li>
                                                                 <li class="nav-item">
@@ -274,24 +386,11 @@ if (Auth::check()) {
                                                     </div>
                                                 </div>
                                             </div>
-
-                                            <?php
-                                            $categories = [23, 18, 20];
-                                            $latest_articles = collect();
-                                            
-                                            foreach ($categories as $catId) {
-                                                $article = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'subtitle', 'title_image', 'created_at')->where('category', $catId)->where('status', 'approved')->orderBy('created_at', 'desc')->first(); // fetch only the latest one
-                                            
-                                                if ($article) {
-                                                    $latest_articles->push($article);
-                                                }
-                                            }
-                                            ?>
-                                            @foreach ($latest_articles as $article)
-                                                <?php $category = App\Models\Category::where('id', $article->category)->first();
-                                                $author_id = unserialize($article->author_id);
-                                                $author = App\Models\User::where('id', $author_id)->first();
-                                                ?>
+                                            @foreach ($layout_latest_articles as $article)
+                                                @php
+                                                    $category = $article->categoryData;
+                                                    $author = $article->authorData;
+                                                @endphp
                                                 <div class="col-12 col-md-6 col-lg-3">
                                                     <div class="megamenu-item">
                                                         <div
@@ -300,45 +399,43 @@ if (Auth::check()) {
                                                             <div class="image-wrapper hover-up-down">
                                                                 <x-webp-image
                                                                     src="{{ asset('images/article/' . $article->title_image) }}"
-                                                                    alt="Image name" class="image" />
+                                                                    alt="{{ $article->title }}" class="image" />
                                                             </div>
                                                             <!-- Body -->
                                                             <div class="card-body align-v-bottom">
                                                                 <div class="holder">
-                                                                    <a href="{{ url('category' . $category->slug) }}"
-                                                                        class="link">
-                                                                        <span
-                                                                            class="badge outline primary primary-hover">
+                                                                    @if ($category)
+                                                                        <a href="{{ url('category/' . $category->slug) }}"
+                                                                            class="link">
                                                                             <span
-                                                                                class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                        </span>
-                                                                    </a>
+                                                                                class="badge outline primary primary-hover">
+                                                                                <span
+                                                                                    class="badge-text white-75 white-hover">{{ $category->category }}</span>
+                                                                            </span>
+                                                                        </a>
+                                                                    @endif
                                                                     <h3 class="megamenuimg title text-style-9 white">
                                                                         {{ $article->title }}</h3>
-                                                                    <a href="#your-link" class="link">
+                                                                    @if ($author)
                                                                         <span
                                                                             class="mt-1 badge outline gray-50 secondary-hover">
                                                                             <span
                                                                                 class="badge-text gray white-hover">{{ $author->name }}</span>
                                                                         </span>
-                                                                    </a>
+                                                                    @endif
                                                                     <hr class="gray-25">
                                                                     <!-- Metadata -->
                                                                     <div class="card-metadata">
                                                                         <div class="item">
-                                                                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
+                                                                            <a href="{{ $article->frontend_url }}"
                                                                                 class="link gray primary-hover"><i
-                                                                                    class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
-
+                                                                                    class="fa-solid fa-calendar-days icon"></i>{{ optional($article->created_at)->format('F j, Y') }}</a>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <!-- Overlay -->
                                                             <div class="overlay black"></div>
-                                                            <!-- Link -->
-                                                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
-                                                                class="full-link"></a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -358,570 +455,157 @@ if (Auth::check()) {
                                 <div class="container">
                                     <div class="section-inner-expanded">
                                         <div class="horizontal-tab scheme-1 primary">
-                                            <!-- Tab navigation -->
-                                            <ul id="elements-tab" class="nav nav-tabs js-tabs-event" role="tablist">
+                                            <!-- Projects navigation: keep only the three primary tabs -->
+                                            <ul id="projects-tab" class="nav nav-tabs js-tabs-event" role="tablist">
                                                 <li class="nav-item" role="presentation">
-                                                    <button id="elements-1-tab" class="title nav-link active"
-                                                        aria-selected="true" aria-controls="elements-1"
-                                                        data-bs-target="#elements-1" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Special Issues
+                                                    <a href="{{ url('category/special-report') }}" class="title nav-link">
+                                                        Special Reports & Issues
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button id="projects-digital-media-tab" class="title nav-link"
+                                                        aria-selected="false" aria-controls="projects-digital-media"
+                                                        data-bs-target="#projects-digital-media" data-bs-toggle="tab" role="tab">
+                                                        Digital Media
                                                     </button>
                                                 </li>
                                                 <li class="nav-item" role="presentation">
-                                                    <button id="elements-6-tab" class="title nav-link"
-                                                        aria-selected="true" aria-controls="elements-6"
-                                                        data-bs-target="#elements-6" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Special Reports
-                                                    </button>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <button id="elements-2-tab" class="title nav-link"
-                                                        aria-selected="false" aria-controls="elements-2"
-                                                        data-bs-target="#elements-2" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Dashboards
-                                                    </button>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <button id="elements-3-tab" class="title nav-link"
-                                                        aria-selected="false" aria-controls="elements-3"
-                                                        data-bs-target="#elements-3" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Central Committee
-                                                    </button>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <button id="elements-4-tab" class="title nav-link"
-                                                        aria-selected="false" aria-controls="elements-4"
-                                                        data-bs-target="#elements-4" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Mapping China
-                                                    </button>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <button id="elements-5-tab" class="title nav-link"
-                                                        aria-selected="false" aria-controls="elements-5"
-                                                        data-bs-target="#elements-5" data-bs-toggle="tab"
-                                                        role="tab">
-                                                        Infographics
-                                                    </button>
-                                                </li>
-
-                                                <li class="nav-item" role="presentation">
-                                                    <button id="elements-7-tab" class="title nav-link"
-                                                        aria-selected="false" aria-controls="elements-7"
-                                                        data-bs-target="#elements-7" data-bs-toggle="tab"
-                                                        role="tab">
+                                                    <button id="projects-compendium-tab" class="title nav-link"
+                                                        aria-selected="false" aria-controls="projects-compendium"
+                                                        data-bs-target="#projects-compendium" data-bs-toggle="tab" role="tab">
                                                         Compendium
                                                     </button>
                                                 </li>
-
                                             </ul>
-                                            <!-- Tab content -->
-                                            <div class="tab-content">
-                                                <div id="elements-1" class="tab-pane fade show active"
-                                                    role="tabpanel">
-                                                    <div class="row g-3">
-                                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <div class="tab-content">                                                
+                                                <div id="projects-digital-media" class="tab-pane fade" role="tabpanel"
+                                                    aria-labelledby="projects-digital-media-tab">
+                                                    @php
+                                                        // Latest Mapping China article
+                                                        $latest_mapping = App\Models\Article::select(
+                                                            'id',
+                                                            'category',
+                                                            'title',
+                                                            'slug',
+                                                            'title_image',
+                                                            'created_at'
+                                                        )
+                                                        ->where('category', 34)
+                                                        ->where('status', 'approved')
+                                                        ->latest('created_at')
+                                                        ->first();
+                                                        $mapping_category = $latest_mapping
+                                                            ? App\Models\Category::find($latest_mapping->category)
+                                                            : null;
+                                                        // Latest Infographic
+                                                        $latest_infographic = App\Models\Article::select(
+                                                            'id',
+                                                            'title',
+                                                            'slug',
+                                                            'subtitle',
+                                                            'title_image',
+                                                            'created_at'
+                                                        )
+                                                        ->where('category', 35)
+                                                        ->where('status', 'approved')
+                                                        ->latest('created_at')
+                                                        ->first();
+                                                    @endphp
+                                                    <div class="row g-4">
+                                                        {{-- DASHBOARDS --}}
+                                                        <div class="col-12 col-md-4">
                                                             <div class="megamenu-item">
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('specialreport/indias-soft-push-for-power-in-south-asia') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA Special Issue
-                                                                                2024</span>
-
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('specialreport/transboundary-water-security-in-south-asia') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA-NIICE Special
-                                                                                Issue 2024</span>
-
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('specialreport/the-dalai-lamas-succession-strategic-realities-of-the-tibet-question') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA-ISDP Special
-                                                                                Issue 2023</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('specialreport/building-the-future-of-eu-india-strategic-partnership-between-trade-technology-security-and-china') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">ORCA-WICCI Special
-                                                                                Issue 2023</span>
-
-                                                                        </a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <?php $latest_articles = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'title_image', 'created_at')
-                                                            ->whereIn('category', ['27'])
-                                                            ->where('status', 'approved')
-                                                            ->orderBy('created_at', 'desc')
-                                                            ->limit(2)
-                                                            ->get();
-                                                        ?>
-                                                        @foreach ($latest_articles as $article)
-                                                            <?php $category = App\Models\Category::where('id', $article->category)->first();
-                                                            $author_id = unserialize($article->author_id);
-                                                            $author = App\Models\User::where('id', $author_id)->first();
-                                                            ?>
-                                                            <div class="col-12 col-md-6 col-lg-4">
-                                                                <div class="megamenu-item">
-                                                                    <div
-                                                                        class="card has-full-image vh-30 small-shadow rounded parent">
-                                                                        <!-- Image -->
+                                                                <h6 class="title">
+                                                                    <a href="{{ url('pages/dashboards') }}">
+                                                                        Dashboards
+                                                                    </a>
+                                                                </h6>
+                                                                <a href="{{ url('pages/india-china-trade-dashboard') }}">
+                                                                    <div class="card has-full-image small-shadow rounded parent">
                                                                         <div class="image-wrapper hover-up-down">
                                                                             <x-webp-image
-                                                                                src="{{ asset('images/article/' . $article->title_image) }}"
-                                                                                alt="Image name" class="image" />
+                                                                                src="{{ asset('images/jpg/dashboard1.png') }}"
+                                                                                alt="India-China Trade Dashboard"
+                                                                                class="image"
+                                                                            />
                                                                         </div>
-                                                                        <!-- Body -->
                                                                         <div class="card-body align-v-bottom">
                                                                             <div class="holder">
-                                                                                <a href="{{ url('category' . $category->slug) }}"
-                                                                                    class="link">
-                                                                                    <span
-                                                                                        class="badge outline primary primary-hover">
-                                                                                        <span
-                                                                                            class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                                    </span>
-                                                                                </a>
-                                                                                <h3
-                                                                                    class="megamenuimg title text-style-9 white">
-                                                                                    {{ $article->title }}</h3>
-                                                                                <hr class="gray-25">
-                                                                                <!-- Metadata -->
-                                                                                <div class="card-metadata">
-
-                                                                                    <div class="item">
-                                                                                        <a href="{{ url('specialreport/' . $article->slug) }}"
-                                                                                            class="link gray primary-hover"><i
-                                                                                                class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
-                                                                                    </div>
-                                                                                </div>
+                                                                                <h3 class="megamenuimg title text-style-9 white">
+                                                                                    INDIA-CHINA TRADE DASHBOARD
+                                                                                </h3>
                                                                             </div>
                                                                         </div>
-                                                                        <!-- Overlay -->
                                                                         <div class="overlay black"></div>
-                                                                        <!-- Link -->
-                                                                        <a href="{{ url('specialreport/' . $article->slug) }}"
-                                                                            class="full-link"></a>
                                                                     </div>
-                                                                </div>
+                                                                </a>
                                                             </div>
-                                                        @endforeach
-                                                    </div>
-                                                </div>
-                                                <div id="elements-2" class="tab-pane fade" role="tabpanel">
-                                                    <div class="row g-3">
-                                                        <div class="col-12 col-md-6 col-lg-3">
+                                                        </div>
+                                                        {{-- MAPPING CHINA --}}
+                                                        <div class="col-12 col-md-4">
                                                             <div class="megamenu-item">
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/india-china-trade-dashboard') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">INDIA-CHINA TRADE
-                                                                                DASHBOARD</span>
-                                                                        </a>
-                                                                        <div
-                                                                            class="card has-full-image mt-05 vh-25 small-shadow rounded parent">
-                                                                            <div class="bricklayer-column"
-                                                                                bis_skin_checked="1">
-
-                                                                                <div class="text-wrapper text-center"
-                                                                                    bis_skin_checked="1"></div>
-                                                                                <div class="image-wrapper shadow rounded"
-                                                                                    bis_skin_checked="1">
-                                                                                    <div class="overlay black-50"
-                                                                                        bis_skin_checked="1"></div>
-                                                                                    <x-webp-image
-                                                                                        src="{{ asset('images/jpg/dashboard1.png') }}"
-                                                                                        class="image"
-                                                                                        alt="India China Trade Dashboard" />
-                                                                                </div>
-                                                                                <a href="{{ url('pages/india-china-trade-dashboard') }}"
-                                                                                    class="full-link"></a>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-12 col-md-6 col-lg-3">
-                                                            <div class="megamenu-item">
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/china-census-dashboard') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">CHINA CENSUS
-                                                                                DASHBOARD</span>
-                                                                        </a>
-                                                                        <div
-                                                                            class="card has-full-image mt-05 vh-25 small-shadow rounded parent">
-                                                                            <div class="bricklayer-column"
-                                                                                bis_skin_checked="1">
-
-                                                                                <div class="text-wrapper text-center"
-                                                                                    bis_skin_checked="1"></div>
-                                                                                <div class="image-wrapper shadow rounded"
-                                                                                    bis_skin_checked="1">
-                                                                                    <div class="overlay black-50"
-                                                                                        bis_skin_checked="1"></div>
-                                                                                    <x-webp-image
-                                                                                        src="{{ asset('images/jpg/dashboard2.png') }}"
-                                                                                        class="image"
-                                                                                        alt="India China Trade Dashboard" />
-                                                                                </div>
-                                                                                <a href="{{ url('pages/china-census-dashboard') }}"
-                                                                                    class="full-link"></a>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-12 col-md-6 col-lg-3">
-                                                            <div class="megamenu-item">
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/china-provinces-dashboard') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">CHINA'S PROVINCES
-                                                                                DASHBOARD</span>
-                                                                        </a>
-                                                                        <div
-                                                                            class="card has-full-image mt-05 vh-25 small-shadow rounded parent">
-                                                                            <div class="bricklayer-column"
-                                                                                bis_skin_checked="1">
-
-                                                                                <div class="text-wrapper text-center"
-                                                                                    bis_skin_checked="1"></div>
-                                                                                <div class="image-wrapper shadow rounded"
-                                                                                    bis_skin_checked="1">
-                                                                                    <div class="overlay black-50"
-                                                                                        bis_skin_checked="1"></div>
-                                                                                    <x-webp-image
-                                                                                        src="{{ asset('images/jpg/dashboard3.png') }}"
-                                                                                        class="image"
-                                                                                        alt="India China Trade Dashboard" />
-                                                                                </div>
-                                                                                <a href="{{ url('pages/china-provinces-dashboard') }}"
-                                                                                    class="full-link"></a>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-12 col-md-6 col-lg-3">
-                                                            <div class="megamenu-item">
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/china-public-diplomacy-dashboard') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">CHINA’S PUBLIC
-                                                                                DIPLOMACY DASHBOARD</span>
-                                                                        </a>
-                                                                        <div
-                                                                            class="card has-full-image mt-05 vh-25 small-shadow rounded parent">
-                                                                            <div class="bricklayer-column"
-                                                                                bis_skin_checked="1">
-
-                                                                                <div class="text-wrapper text-center"
-                                                                                    bis_skin_checked="1"></div>
-                                                                                <div class="image-wrapper shadow rounded"
-                                                                                    bis_skin_checked="1">
-                                                                                    <div class="overlay black-50"
-                                                                                        bis_skin_checked="1"></div>
-                                                                                    <x-webp-image
-                                                                                        src="{{ asset('images/jpg/dashboard4.png') }}"
-                                                                                        class="image"
-                                                                                        alt="India China Trade Dashboard" />
-                                                                                </div>
-                                                                                <a href="{{ url('pages/china-public-diplomacy-dashboard') }}"
-                                                                                    class="full-link"></a>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div id="elements-3" class="tab-pane fade" role="tabpanel">
-
-                                                    <div class="row g-3">
-                                                        <div class="col-12 col-md-6 col-lg-4">
-                                                            <div class="megamenu-item">
-                                                                <h6 class="title">19TH CENTRAL COMMITTEE</h6>
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/19cc/part1') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">PART 1</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/19cc/part2') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">PART 2</span>
-                                                                        </a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-12 col-md-6 col-lg-4">
-                                                            <div class="megamenu-item">
-                                                                <h6 class="title">20TH CENTRAL COMMITTEE</h6>
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('centralcommittee/20cc/the-prince-and-all-his-men-predicting-personnel-changes-in-the-20th-npc') }}"
-                                                                            class="nav-link">
-                                                                            <span class="text">Predictions</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('centralcommittee/20cc/implications-of-the-20th-party-congress-economics-politics-and-foreign-policy') }}"
-                                                                            class="nav-link">
-                                                                            <span
-                                                                                class="text">Implications:China</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/20cc/overview') }}"
-                                                                            class="nav-link">
-                                                                            <span class="text">Overview</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('centralcommittee/20cc/chinas-20th-party-congress-and-implications-for-india') }}"
-                                                                            class="nav-link">
-                                                                            <span
-                                                                                class="text">Implications:India</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('centralcommittee/20cc/at-a-glance-20th-national-party-congress') }}"
-                                                                            class="nav-link">
-                                                                            <span class="text">At a Glance</span>
-                                                                        </a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-12 col-md-6 col-lg-4">
-                                                            <div class="image-wrapper shadow rounded"
-                                                                bis_skin_checked="1">
-                                                                <div class="overlay black-50" bis_skin_checked="1">
-                                                                </div>
-                                                                <x-webp-image
-                                                                    src="{{ asset('images/Popuppanel.jpeg') }}"
-                                                                    class="image"
-                                                                    alt="India China Trade Dashboard" />
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                                <div id="elements-4" class="tab-pane fade" role="tabpanel">
-                                                    <div class="row g-3">
-                                                        <div class="row g-3">
-                                                            <?php $latest_articles = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'title_image', 'created_at')
-                                                                ->whereIn('category', ['34'])
-                                                                ->where('status', 'approved')
-                                                                ->orderBy('created_at', 'desc')
-                                                                ->limit(2)
-                                                                ->get();
-                                                            ?>
-                                                            @foreach ($latest_articles as $article)
-                                                                <?php $category = App\Models\Category::where('id', $article->category)->first();
-                                                                $author_id = unserialize($article->author_id);
-                                                                $author = App\Models\User::where('id', $author_id)->first();
-                                                                ?>
-                                                                <div class="col-12 col-md-6 col-lg-6">
-                                                                    <div class="megamenu-item">
-                                                                        <div
-                                                                            class="card has-full-image vh-30 small-shadow rounded parent">
-                                                                            <!-- Image -->
+                                                                <h6 class="title">
+                                                                    <a href="{{ url('category/mapping-china') }}">
+                                                                        Mapping China
+                                                                    </a>
+                                                                </h6>
+                                                                @if($latest_mapping)
+                                                                    <a href="{{ url('article/'.$latest_mapping->id.'/'.$latest_mapping->slug) }}">
+                                                                        <div class="card has-full-image small-shadow rounded parent">
                                                                             <div class="image-wrapper hover-up-down">
                                                                                 <x-webp-image
-                                                                                    src="{{ asset('images/article/' . $article->title_image) }}"
-                                                                                    alt="Image name" class="image" />
+                                                                                    src="{{ asset('images/article/'.$latest_mapping->title_image) }}"
+                                                                                    alt="{{ $latest_mapping->title }}"
+                                                                                    class="image"
+                                                                                />
                                                                             </div>
-                                                                            <!-- Body -->
                                                                             <div class="card-body align-v-bottom">
                                                                                 <div class="holder">
-                                                                                    <a href="{{ url('category' . $category->slug) }}"
-                                                                                        class="link">
-                                                                                        <span
-                                                                                            class="badge outline primary primary-hover">
-                                                                                            <span
-                                                                                                class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                                        </span>
-                                                                                    </a>
-                                                                                    <h3
-                                                                                        class="megamenuimg title text-style-9 white">
-                                                                                        {{ $article->title }}</h3>
-                                                                                    <hr class="gray-25">
-                                                                                    <!-- Metadata -->
-                                                                                    <div class="card-metadata">
-                                                                                        <div class="item">
-                                                                                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
-                                                                                                class="link gray primary-hover"><i
-                                                                                                    class="fa-solid fa-calendar-days icon"></i><?= date_format(date_create($article->created_at), 'F j, Y') ?></a>
-                                                                                        </div>
-                                                                                    </div>
+                                                                                    <h3 class="megamenuimg title text-style-9 white">
+                                                                                        {{ $latest_mapping->title }}
+                                                                                    </h3>
                                                                                 </div>
                                                                             </div>
-                                                                            <!-- Overlay -->
                                                                             <div class="overlay black"></div>
-                                                                            <!-- Link -->
-                                                                            <a href="{{ url('article/' . $article->id . '/' . $article->slug) }}"
-                                                                                class="full-link"></a>
                                                                         </div>
-                                                                    </div>
-                                                                </div>
-                                                            @endforeach
-                                                        </div>
-                                                    </div>
-                                                    <a style="color:black; padding-left:1rem;"
-                                                        href="https://orcasia.org/category/mapping-china">Explore
-                                                        More</a>
-                                                </div>
-                                                <div id="elements-5" class="tab-pane fade" role="tabpanel">
-                                                    <div class="row g-3">
-                                                        <div class="col-12 col-md-6 col-lg-4">
-                                                            <div class="megamenu-item">
-                                                                <h6 class="title">Infographics</h6>
-                                                                <ul class="nav-list list-unstyled">
-                                                                    <li class="nav-item">
-                                                                        <a href="{{ url('pages/infographics') }}"
-                                                                            class="nav-link parent">
-                                                                            <span class="text">Explore all</span>
-                                                                        </a>
-                                                                    </li>
-
-                                                                </ul>
+                                                                    </a>
+                                                                @endif
                                                             </div>
                                                         </div>
-                                                        <?php $latest_articles = App\Models\Article::select('id', 'author_id', 'category', 'read_time', 'title', 'slug', 'subtitle', 'title_image', 'created_at')
-                                                            ->whereIn('category', ['35'])
-                                                            ->where('status', 'approved')
-                                                            ->orderBy('created_at', 'desc')
-                                                            ->limit(2)
-                                                            ->get();
-                                                        ?>
-                                                        @foreach ($latest_articles as $article)
-                                                            <?php $category = App\Models\Category::where('id', $article->category)->first();
-                                                            $author_id = unserialize($article->author_id);
-                                                            $author = App\Models\User::where('id', $author_id)->first();
-                                                            ?>
-                                                            <div class="col-12 col-md-6 col-lg-4">
-                                                                <div class="card has-image shadow parent">
-                                                                    <!-- Image -->
-                                                                    <div
-                                                                        class="image-wrapper imageheighter hover-zoom">
-                                                                        <x-webp-image
-                                                                            src="{{ asset('images/article/' . $article->title_image) }}"
-                                                                            alt="Image name" class="image" />
-                                                                    </div>
-                                                                    <!-- Body -->
-                                                                    <div class="card-body bg-color white">
-
-                                                                        <span
-                                                                            class="badge outline primary primary-hover">
-                                                                            <span
-                                                                                class="badge-text black-75 white-hover">{{ $category->category }}</span>
-                                                                        </span>
-
-                                                                        <h3 class="title mt-1 text-style-11 black">
-                                                                            {{ $article->title }}</h3>
-                                                                        <p class="description black line-clamp-3">
-                                                                            {{ $article->subtitle }}</p>
-                                                                        <!-- Button -->
-
-                                                                    </div>
-                                                                    <!-- Link -->
-                                                                    <a href="{{ url('infographics/' . $article->slug) }}"
-                                                                        class="full-link"></a>
-                                                                </div>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                </div>
-                                                <div id="elements-6" class="tab-pane fade" role="tabpanel">
-                                                    <div class="row g-3">
-                                                        <div class="col-12 col-md-6 col-lg-4">
+                                                        {{-- INFOGRAPHICS --}}
+                                                        <div class="col-12 col-md-4">
                                                             <div class="megamenu-item">
-                                                                <h6 class="title"><a
-                                                                        href="{{ url('category/special-report') }}"
-                                                                        style="color: inherit;">Special Reports</a>
+                                                                <h6 class="title">
+                                                                    <a href="{{ url('pages/infographics') }}">
+                                                                        Infographics
+                                                                    </a>
                                                                 </h6>
-                                                                <ul class="nav-list list-unstyled">
-                                                                    @php
-                                                                        $count = 0;
-                                                                        $sprs = App\Models\Article::select(
-                                                                            'id',
-                                                                            'title',
-                                                                            'subtitle',
-                                                                            'slug',
-                                                                            'introduction',
-                                                                            'created_at',
-                                                                        )
-                                                                            ->where('category', 38)
-                                                                            ->orderBy('created_at', 'desc')
-                                                                            ->limit(2)
-                                                                            ->get();
-                                                                    @endphp
-                                                                    @foreach ($sprs as $spr)
-                                                                        <li class="nav-item">
-                                                                            <a href="{{ url('specialreport/' . $spr->slug) }}"
-                                                                                class="nav-link parent"
-                                                                                style="overflow-wrap: break-word; white-space: normal;">
-                                                                                <span
-                                                                                    class="text">{{ $spr->title }}</span>
-                                                                            </a>
-                                                                        </li>
-                                                                    @endforeach
-                                                                </ul>
+                                                                @if($latest_infographic)
+                                                                    <a href="{{ url('infographics/'.$latest_infographic->slug) }}">
+                                                                        <div class="card has-full-image small-shadow rounded parent">
+                                                                            <div class="image-wrapper hover-up-down">
+                                                                                <x-webp-image
+                                                                                    src="{{ asset('images/article/'.$latest_infographic->title_image) }}"
+                                                                                    alt="{{ $latest_infographic->title }}"
+                                                                                    class="image"
+                                                                                />
+                                                                            </div>
+                                                                            <div class="card-body align-v-bottom">
+                                                                                <div class="holder">
+                                                                                    <h3 class="megamenuimg title text-style-9 white">
+                                                                                        {{ $latest_infographic->title }}
+                                                                                    </h3>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="overlay black"></div>
+                                                                        </div>
+                                                                    </a>
+                                                                @endif
                                                             </div>
                                                         </div>
-                                                        @foreach ($sprs as $spr)
-                                                            <div class="col-12 col-md-6 col-lg-4">
-                                                                <div class="card has-image shadow parent">
-                                                                    <!-- Image -->
-                                                                    <div
-                                                                        class="image-wrapper imageheighter hover-zoom">
-                                                                        <x-webp-image src="{!! $spr->introduction !!}"
-                                                                            style="max-height:250px;"
-                                                                            alt="{{ $spr->title }}"
-                                                                            class="image" />
-                                                                    </div>
-
-                                                                    <!-- Link -->
-                                                                    <a href="{{ url('specialreport/' . $spr->slug) }}"
-                                                                        class="full-link"></a>
-                                                                </div>
-                                                                <?php $count++;
-                                                                if($count == 2) {                                                           
-                                                            ?>
-                                                                <a href="{{ url('category/special-report') }}"
-                                                                    style="margin-top: 15px;justify-content: flex-end;display: flex;">Read
-                                                                    More</a>
-                                                                <?php } ?>
-                                                            </div>
-                                                        @endforeach
                                                     </div>
                                                 </div>
-                                                <div id="elements-7" class="tab-pane fade" role="tabpanel">
+                                                <div id="projects-compendium" class="tab-pane fade" role="tabpanel">
                                                     <div class="row g-3">
                                                         <div class="col-12 col-md-6 col-lg-4">
                                                             <div class="megamenu-item">
@@ -938,7 +622,6 @@ if (Auth::check()) {
                                                                 </ul>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>
                                             </div>
@@ -963,10 +646,9 @@ if (Auth::check()) {
                                 <span class="text">Events</span>
                             </a>
                         </li>
-
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
-                                <span class="text">More</span><x-webp-image class="image-icon dropdown-icon"
+                                <span class="text">Contact</span><x-webp-image class="image-icon dropdown-icon"
                                     src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
                                     data-shock-icon="32" />
                             </a>
@@ -978,19 +660,7 @@ if (Auth::check()) {
                                                 <li class="nav-item">
                                                     <a href="{{ url('pages/contact') }}"
                                                         target="_blank" class="nav-link parent">
-                                                        <span class="text">Contact & Vacancies</span>
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a href="{{ url('pages/submission') }}"
-                                                        target="_blank" class="nav-link parent">
-                                                        <span class="text">Write For Us</span>
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a href="{{ url('pages/authors') }}"
-                                                        target="_blank" class="nav-link parent">
-                                                        <span class="text">Contributors</span>
+                                                        <span class="text">Contact ORCA</span>
                                                     </a>
                                                 </li>
                                                 <li class="nav-item">
