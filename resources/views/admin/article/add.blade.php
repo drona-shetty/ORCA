@@ -88,7 +88,7 @@
 
                     <div class="col-12 col-md-6">
                         <label for="section_bg" class="form-label">Section & Overlay Start Color</label>
-                        <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="{{ $article->section_bg ?? '#000000' }}">
+                        <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="#000000">
                     </div>
                     <div class="col-12">
                         <label for="#introduction" class="form-label">Article</label>
