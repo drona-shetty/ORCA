@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\Orcafile;
 use Illuminate\Support\Facades\Cache;
 
 class HomepageController extends Controller
@@ -65,6 +66,172 @@ class HomepageController extends Controller
             'sliderSecondary',
             'mixedSlides',
             'latestPublications'
+        ));
+    }
+
+    public function homepage()
+    {
+        // ==========================================
+        // COMMON ARTICLE COLUMNS
+        // ==========================================
+        // Excludes full article content.
+        // Add other columns only when required by Blade.
+        $articleColumns = [
+            'id',
+            'category',
+            'title',
+            'subtitle',
+            'slug',
+            'title_image',
+            'read_time',
+            'created_at',
+            'updated_at',
+        ];
+        
+        // ==========================================
+        // 1. FEATURED ARTICLE
+        // ==========================================
+        $featuredArticleId = 1592;
+        $featuredArticle = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+                'authors:id,name',
+            ])
+            ->where('id', $featuredArticleId)
+            ->where('status', 'approved')
+            ->first();
+
+        // ==========================================
+        // 2. LATEST ARTICLES
+        // ==========================================
+        $latestCategoryArticles = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+                'authors:id,name',
+            ])
+            ->where('status', 'approved')
+            ->where('category', 23)
+            ->when($featuredArticle, function ($query) use ($featuredArticle) {
+                $query->where('id', '!=', $featuredArticle->id);
+            })
+            ->orderByDesc('updated_at')
+            ->take(4)
+            ->get();
+
+        // ==========================================
+        // 3. HOMEPAGE VIDEOS
+        // ==========================================
+        $heroVideos = collect([
+            (object) [
+                'title' => 'ORCA\'s Fourth Global Conference on New Sinology 2026',
+                'embed_url' => 'https://www.youtube.com/embed/2e1yjJugEPg?si=iJqD1AuPcH8hOgok',
+            ],
+            (object) [
+                'title' => 'Geopolitics and the Changing Asian Landscape',
+                'embed_url' => 'https://www.youtube.com/embed/5qap5aO4i9A',
+            ],
+        ]);
+
+        // ==========================================
+        // 4. EDITORIAL CAROUSEL ARTICLES
+        // ==========================================
+        // Latest 5 articles from category 38
+        $category38Articles = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+            ])
+            ->where('status', 'approved')
+            ->where('category', 38)
+            ->latest('updated_at')
+            ->take(5)
+            ->get();
+
+        // Latest 5 articles from category 27
+        $category27Articles = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+            ])
+            ->where('status', 'approved')
+            ->where('category', 27)
+            ->latest('updated_at')
+            ->take(5)
+            ->get();
+
+        // Combine and sort all 10 articles
+        $carouselArticles = $category38Articles
+            ->merge($category27Articles)
+            ->sortByDesc('updated_at')
+            ->values();
+
+        // ==========================================
+        // 5. CICM LATEST ARTICLE
+        // ==========================================
+        $cicmArticle = Article::with(['authors:id,name', 'articleCategory:id,category,slug'])->select($articleColumns)
+            ->where('status', 'approved')
+            ->where('category', 20)
+            ->latest('updated_at')
+            ->first();
+
+        // ==========================================
+        // 6. LATEST PODCAST
+        // ==========================================
+        $latestPodcast = Orcafile::latest('created_at')
+            ->first();
+
+        // ==========================================
+        // 7. SECOND FEATURED ARTICLE
+        // ==========================================
+        $secondaryFeaturedArticleId = 1601;
+        $secondaryFeaturedArticle = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+                'authors:id,name',
+            ])
+            ->where('id', $secondaryFeaturedArticleId)
+            ->where('status', 'approved')
+            ->first();
+
+        // ==========================================
+        // 8. LATEST PUBLICATIONS
+        // ==========================================
+        $latestPublications = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+                'authors:id,name',
+            ])
+            ->where('status', 'approved')
+            ->whereIn('category', [36, 22, 21])
+            ->orderByDesc('created_at')
+            ->take(15)
+            ->get();
+
+        // ==========================================
+        // 9. LATEST ISSUE BRIEFS
+        // ==========================================
+        $latestIssueBriefs = Article::select($articleColumns)
+            ->with([
+                'articleCategory:id,category,slug',
+                'authors:id,name',
+            ])
+            ->where('status', 'approved')
+            ->where('category', 18)
+            ->orderByDesc('created_at')
+            ->take(10)
+            ->get();
+
+        // ==========================================
+        // 10. RETURN HOMEPAGE
+        // ==========================================
+        return view('new', compact(
+            'featuredArticle',
+            'latestCategoryArticles',
+            'heroVideos',
+            'carouselArticles',
+            'cicmArticle',
+            'latestPodcast',
+            'secondaryFeaturedArticle',
+            'latestPublications',
+            'latestIssueBriefs'
         ));
     }
 }
