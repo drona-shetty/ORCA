@@ -31,9 +31,10 @@
                             </ul>
                         </div>
                     @endif
-                    <form class="row g-3" id="article" enctype="multipart/form-data" method="PUT"
+                    <form class="row g-3" id="article" enctype="multipart/form-data" method="POST"
                         action="{{ url("yn-author/articles/{$article->id}") }}">
                         @csrf
+                        @method('PUT')
                         <div class="col-12 col-md-6">
                             <label for="#title" class="form-label">Title</label>
                             <input type="text" class="form-control" id="title" name="title"
@@ -46,8 +47,14 @@
                         </div>
                         <div class="col-12 col-md-6 th_input">
                             <label for="#formFile" class="form-label">Thumbnail Image</label>
-                            <input class="form-control" type="file" id="formFile" name="title_image" accept="image/*">
-                            <img class="w-100" src="{{ url('images/article/' . $article->title_image) }}" alt="">
+                            <input class="form-control" type="file" id="formFile" name="title_image" accept="image/jpeg,image/png,image/webp">
+                            @if ($article->title_image)
+                                <div class="mt-2">
+                                    <small class="text-muted d-block">Current thumbnail</small>
+                                    <img class="img-fluid mt-1" style="max-height: 220px; object-fit: contain;" src="{{ url('images/article/' . $article->title_image) }}" alt="Current article thumbnail">
+                                </div>
+                            @endif
+                            <small class="text-muted">Leave empty to keep the current thumbnail. Maximum 5 MB.</small>
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="#caption" class="form-label">Image Caption</label>
