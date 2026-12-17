@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Category;
 use App\Models\Graphs;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class FileUploadController extends Controller
 {
@@ -38,15 +40,16 @@ class FileUploadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'fileToUpload' => 'required|mimes:jpeg,png,pdf,mp3,mp4,video/mp4', // Adjust the allowed file types and size as per your requirements
+            'fileToUpload' => 'required|file|mimes:jpg,jpeg,png,pdf,mp3,mp4|max:51200',
         ]);
-
-        $tmpFile = $_FILES['fileToUpload']['tmp_name'];
-        // dd($tmpFile);
-        $newFile = 'allfiles/' . str_replace(' ', '_', $_FILES['fileToUpload']['name']);
-        $result = move_uploaded_file($tmpFile, $newFile);
-        // url('images/tut/'.$profile->image_profile)
-        $createdLink = url('/' . $newFile);
+        $file = $request->file('fileToUpload');
+        $directory = public_path('allfiles');
+        if (!is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+        $filename = Str::uuid()->toString() . '.' . ($file->extension() ?: 'bin');
+        $file->move($directory, $filename);
+        $createdLink = url('/allfiles/' . $filename);
 
         return redirect('yn-admin/fileUpload')->with(['success' => 'Your File is uploaded.', 'message' => $createdLink]);
     }
@@ -124,22 +127,25 @@ class FileUploadController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'sequence' => 'required',
+            'sequence' => 'required|integer|min:0',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
-
         $Graph = Graphs::where('id', $id);
 
         if (isset($request['sequence']) && !empty($request['sequence'])) {
             $request['sequence_no'] = $request['sequence'];
         }
 
-        if ($_FILES['image']['name'] != '') {
-            $tmpFile = $_FILES['image']['tmp_name'];
-            $newFile = 'images/graph/' . $_FILES['image']['name'];
-            $result = move_uploaded_file($tmpFile, $newFile);
-            $imageVal = $_FILES['image']['name'];
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $directory = public_path('images/graph');
+            if (!is_dir($directory)) {
+                mkdir($directory, 0755, true);
+            }
+            $imageVal = Str::uuid()->toString() . '.' . ($file->extension() ?: 'jpg');
+            $file->move($directory, $imageVal);
         } else {
-            $imageVal = $Graph->first()->image;
+            $imageVal = $Graph->firstOrFail()->image;
         }
 
         $request['image'] = $imageVal;
