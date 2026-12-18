@@ -385,6 +385,34 @@
     .shock-header .navbar .navbar-nav .nav-link {
         color: #000;
     }
+    .mapping-china-card-authors {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255,255,255,.15);
+        color: #c2c2c8;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .mapping-china-card-authors .author-label {
+        color: #ff5559;
+        font-weight: 700;
+        margin-right: 5px;
+    }
+
+    .mapping-china-card-authors a {
+        color: #fff;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .mapping-china-card-authors a:hover {
+        color: #ff5559;
+    }
+
+    .mapping-china-card-authors .author-separator {
+        color: #888;
+    }
 </style>
 <main class="mapping-china-page">
     
@@ -464,11 +492,34 @@
                                 </a>
                                 <div class="mapping-china-card-body">
                                     <span class="mapping-china-card-date">{{ date('F j, Y', strtotime($article->created_at)) }}</span>
-                                    <a href="{{ $articleUrl }}"><h3>{{ $article->title }}</h3></a>
+                                    <a href="{{ $articleUrl }}">
+                                        <h3>{{ $article->title }}</h3>
+                                    </a>
+
                                     @if($article->subtitle)
                                         <p>{{ $article->subtitle }}</p>
                                     @elseif($article->introduction)
                                         <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->introduction), 150) }}</p>
+                                    @endif
+
+                                    @if($article->authors->isNotEmpty())
+                                        <div class="mapping-china-card-authors">
+                                            <span class="author-label">By</span>
+
+                                            @foreach($article->authors as $author)
+                                                @if($author->meta && $author->meta->slug)
+                                                    <a href="{{ url('author/' . $author->meta->slug) }}">
+                                                        {{ $author->name }}
+                                                    </a>
+                                                @else
+                                                    <span>{{ $author->name }}</span>
+                                                @endif
+
+                                                @if(!$loop->last)
+                                                    <span class="author-separator">, </span>
+                                                @endif
+                                            @endforeach
+                                        </div>
                                     @endif
                                 </div>
                             </div>

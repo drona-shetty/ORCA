@@ -219,7 +219,7 @@
             align-items: center;
             gap: 8px;
             color: #888;
-            font-size: 12px;
+            font-size: 14px;
         }
         .opinion-card-author i,
         .opinion-card-date i {

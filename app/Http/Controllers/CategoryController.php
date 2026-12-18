@@ -78,11 +78,24 @@ class CategoryController extends Controller
                 return array_search($user->name, $editorialTeam);
             })->values();
 
-            $articles = Article::with(['authors.meta', 'articleTags', 'articleCategory'])
-                ->select('id', 'category', 'title', 'subtitle', 'slug', 'created_at', 'title_image')
-                ->where('category', $category['id'])
-                ->orderBy('created_at', 'desc')
-                ->get();
+            $articles = Article::with([
+                'authors.meta',
+                'articleCategory'
+            ])
+            ->select(
+                'id',
+                'tags',
+                'category',
+                'title',
+                'subtitle',
+                'introduction',
+                'slug',
+                'created_at',
+                'title_image'
+            )
+            ->where('category', $category['id'])
+            ->orderBy('created_at', 'desc')
+            ->get();
 
             $monthsYearArticle = [];
             foreach ($articles as $article) {

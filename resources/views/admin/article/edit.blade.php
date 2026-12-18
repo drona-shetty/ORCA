@@ -40,9 +40,14 @@
                                 value="{{ $article->title }}">
                         </div>
                         <div class="col-12 col-md-6">
-                            <label for="#subtitle" class="form-label">Subtitle</label>
-                            <input type="text" class="form-control" id="subtitle" name="subtitle"
-                                value="{{ $article->subtitle }}">
+                            <label for="subtitle" class="form-label">Subtitle</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="subtitle"
+                                name="subtitle"
+                                value="{{ old('subtitle', $article->subtitle) }}"
+                            >
                         </div>
                         <div class="col-12 col-md-6 th_input">
                             <label for="#formFile" class="form-label">Thumbnail Image</label>
@@ -131,8 +136,12 @@
                             </select>
                         </div>
                         <div class="col-12">
-                            <label for="#introduction" class="form-label">Synopsis</label>
-                            <textarea id="introduction" name="introduction" class="form-control" style="height: 100px">{{ $article->introduction }}</textarea>
+                            <label for="introduction" class="form-label">Synopsis</label>
+                            <textarea
+                                id="introduction"
+                                name="introduction"
+                                class="form-control"
+                            >{{ old('introduction', $article->introduction ?? '') }}</textarea>
                         </div>
 
                         <div>
@@ -158,8 +167,12 @@
                         </div>
 
                         <div class="col-12">
-                            <label for="#introduction" class="form-label">Article</label>
-                            <textarea id="introduction" name="content" class="tinymce-editor form-control">{{ $article->content }}</textarea>
+                            <label for="content" class="form-label">Article</label>
+                            <textarea
+                                id="content"
+                                name="content"
+                                class="tinymce-editor form-control"
+                            >{{ old('content', $article->content ?? '') }}</textarea>
                         </div>
                         <input type="hidden" name="wordcount" value="0">
                         <div class="text-center">

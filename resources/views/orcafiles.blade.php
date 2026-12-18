@@ -172,13 +172,22 @@
                     All Podcasts
                 </button>
 
-                @foreach($categories as $category)
-                    <button type="button"
-                        class="podcast-filter-btn"
-                        data-filter="{{ $category }}">
-                        {{ $category }}
-                    </button>
-                @endforeach
+                <button type="button"
+                    class="podcast-filter-btn"
+                    data-filter="The ORCA China & Asia Files">
+                    The ORCA China & Asia Files
+                </button>
+                <button type="button"
+                    class="podcast-filter-btn"
+                    data-filter="Unfiltered Diplo-Speak">
+                    Unfiltered Diplo-Speak
+                </button>
+
+                <button type="button"
+                    class="podcast-filter-btn"
+                    data-filter="Cadre & Co.">
+                    Cadre & Co.
+                </button>
 
             </div>
 

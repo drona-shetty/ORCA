@@ -225,6 +225,9 @@
                 color: #fff !important;
             }
         }
+        .mc-meta-item {
+            font-size: 15px;
+        }
     </style>
 
     <!-- BANNER -->

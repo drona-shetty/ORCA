@@ -231,9 +231,40 @@
                 transition: none;
             }
         }
+        .orca-infographics-authors {
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid #e9e9e9;
+            color: #777;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .orca-infographics-authors .author-label {
+            color: #e31f24;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .orca-infographics-authors a {
+            color: #333;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .orca-infographics-authors a:hover {
+            color: #e31f24;
+        }
+
+        .orca-infographics-authors .author-separator {
+            color: #999;
+        }
     </style>
     <?php
-        $latest_articles = App\Models\Article::select(
+        $latest_articles = App\Models\Article::with([
+            'authors.meta'
+        ])
+        ->select(
             'id',
             'category',
             'title',
@@ -242,11 +273,11 @@
             'title_image',
             'created_at'
         )
-            ->where('category', 35)
-            ->where('status', 'approved')
-            ->orderBy('created_at', 'desc')
-            ->limit(100)
-            ->get();
+        ->where('category', 35)
+        ->where('status', 'approved')
+        ->orderBy('created_at', 'desc')
+        ->limit(100)
+        ->get();
     ?>
     <div class="orca-infographics">
         <section class="orca-infographics-hero">
@@ -271,14 +302,41 @@
                                         >
                                     </div>
                                     <div class="orca-infographics-card-body">
+
                                         <h3 class="orca-infographics-card-title">
                                             {{ $article->title }}
                                         </h3>
+
                                         @if (!empty($article->subtitle))
                                             <p class="orca-infographics-card-description">
                                                 {{ $article->subtitle }}
                                             </p>
                                         @endif
+
+                                        @if($article->authors->isNotEmpty())
+                                            <div class="orca-infographics-authors">
+
+                                                <span class="author-label">By</span>
+
+                                                @foreach($article->authors as $author)
+
+                                                    @if($author->meta && $author->meta->slug)
+                                                        <a href="{{ url('author/' . $author->meta->slug) }}">
+                                                            {{ $author->name }}
+                                                        </a>
+                                                    @else
+                                                        <span>{{ $author->name }}</span>
+                                                    @endif
+
+                                                    @if(!$loop->last)
+                                                        <span class="author-separator">, </span>
+                                                    @endif
+
+                                                @endforeach
+
+                                            </div>
+                                        @endif
+
                                     </div>
                                     <a
                                         href="{{ url('infographics/' . $article->slug) }}"

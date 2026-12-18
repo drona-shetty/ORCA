@@ -714,7 +714,7 @@
 </div>
 
 <!-- Modal name-->
-<div id="modal-innermongolia" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
+<div id="modal-inner-mongolia" class="modalbg modal fade" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered max-w-50">
         <div class="basic-intro textalignleft max-w-75">
             <div class="card boxed parent">

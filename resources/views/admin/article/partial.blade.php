@@ -19,25 +19,41 @@
     <tbody>
         <?php $count = $articles->firstItem(); ?>
         @foreach ($articles as $article)
-            <?php $author = App\Models\User::select('name')
-                ->where('id', unserialize($article->author_id)[0])
-                ->first(); ?>
-            <?php $author_meta = App\Models\UserMeta::select('avatar')
-                ->where('user_id', unserialize($article->author_id)[0])
-                ->first(); ?>
-            <?php $category = App\Models\Category::where('id', $article->category)->first(); ?>
+            @php
+                $authorIds = @unserialize($article->author_id);
+
+                $authorId = is_array($authorIds)
+                    ? ($authorIds[0] ?? null)
+                    : null;
+
+                $author = $authorId
+                    ? App\Models\User::select('name')->find($authorId)
+                    : null;
+
+                $author_meta = $authorId
+                    ? App\Models\UserMeta::select('avatar')
+                        ->where('user_id', $authorId)->first()
+                    : null;
+
+                $category = App\Models\Category::find($article->category);
+            @endphp
             <tr>
                 <th><?= $count ?></th>
                 <td> {{ $article->title }} </td>
                 <td>
-                    <img width="40" height="40" class="rounded-circle"
-                        src="{{ asset('images/author/' . $author_meta->avatar) }}" alt="">
-                    {{ $author->name }}
+                    @if ($author_meta && $author_meta->avatar)
+                        <img width="40" height="40"
+                            class="rounded-circle"
+                            src="{{ asset('images/author/' . $author_meta->avatar) }}"
+                            alt="">
+                    @endif
+
+                    {{ $author->name ?? 'Unknown Author' }}
                 </td>
                 <td>{{ $article->views }}</td>
                 <td>{{ $article->print_count }}</td>
                 <td>
-                    {{ $category->category }}
+                    {{ $category->category ?? 'Uncategorised' }}
                 </td>
                 <td>
                     <span class="badge rounded-pill text-bg-info text-white">{{ $article->status }}</span>

@@ -308,7 +308,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 5px 12px;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
     }
 
@@ -409,17 +409,6 @@
                     </p>
 
                 </div>
-
-                <div class="dashboard-hero-graphic" aria-hidden="true">
-                    <div class="dashboard-hero-graphic-inner">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>

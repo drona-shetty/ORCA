@@ -227,83 +227,9 @@ if (Auth::check()) {
                     <!-- Link -->
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item dropdown has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
-                                <span class="text">About</span><x-webp-image class="image-icon dropdown-icon"
-                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
-                                    data-shock-icon="32" />
+                            <a class="nav-link" href="{{ url('pages/about') }}">
+                                <span class="text">About</span>
                             </a>
-                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
-                                <div class="container">
-                                    <div class="section-inner-expanded">
-                                        <div class="row">
-                                            <div class="col-12 col-md-6">
-                                                <a href="{{ url('pages/publication') }}">
-                                                    <div class="megamenu-item h-auto mb-0 pb-0">
-                                                        <h6 class="title">About</h6>
-                                                    </div>
-                                                </a>
-                                                <div class="row">
-                                                    <div class="col-12 col-md-6">
-                                                        <div class="megamenu-item pt-0">
-                                                            <ul class="nav-list list-unstyled">
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/about') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">About</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/team') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Team</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/authors') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">ORCA’s Contributors</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/onv') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Output & Ventures</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/submission') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Submission
-                                                                            Guidelines</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/partners') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Our Partners</span>
-                                                                    </a>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-md-6">
-                                                        <div class="megamenu-item pt-0">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 col-md-6 col-lg-6">
-                                                <div class="megamenu-item has-side-image image-absolute-right">
-                                                    <a href="{{ url('pages/team') }}" class="megamenu-image black">
-                                                        <x-webp-image src="{{ asset('images/teampic.jpeg') }}"
-                                                            alt="Image name" class="image" />
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
@@ -316,14 +242,9 @@ if (Auth::check()) {
                                     <div class="section-inner-expanded">
                                         <div class="row">
                                             <div class="col-12 col-md-6 col-lg-3">
-                                                <a href="{{ url('pages/publication') }}">
-                                                    <div class="megamenu-item h-auto mb-0 pb-0">
-                                                        <h6 class="title">Publications</h6>
-                                                    </div>
-                                                </a>
                                                 <div class="row">
                                                     <div class="col-12 col-md-6 col-lg-3">
-                                                        <div class="megamenu-item pt-0">
+                                                        <div class="megamenu-item pt-15">
                                                             <ul class="nav-list list-unstyled">
                                                                 <li class="nav-item">
                                                                     <a href="{{ url('pages/publication') }}"
@@ -514,7 +435,7 @@ if (Auth::check()) {
                                                         <div class="col-12 col-md-4">
                                                             <div class="megamenu-item">
                                                                 <h6 class="title">
-                                                                    <a href="{{ url('pages/dashboards') }}">
+                                                                    <a style="color: black;" href="{{ url('pages/dashboards') }}">
                                                                         Dashboards
                                                                     </a>
                                                                 </h6>
@@ -543,7 +464,7 @@ if (Auth::check()) {
                                                         <div class="col-12 col-md-4">
                                                             <div class="megamenu-item">
                                                                 <h6 class="title">
-                                                                    <a href="{{ url('category/mapping-china') }}">
+                                                                    <a style="color: black;" href="{{ url('category/mapping-china') }}">
                                                                         Mapping China
                                                                     </a>
                                                                 </h6>
@@ -574,7 +495,7 @@ if (Auth::check()) {
                                                         <div class="col-12 col-md-4">
                                                             <div class="megamenu-item">
                                                                 <h6 class="title">
-                                                                    <a href="{{ url('pages/infographics') }}">
+                                                                    <a style="color: black;" href="{{ url('pages/infographics') }}">
                                                                         Infographics
                                                                     </a>
                                                                 </h6>

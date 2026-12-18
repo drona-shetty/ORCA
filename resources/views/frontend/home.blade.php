@@ -110,6 +110,11 @@
                 padding: 2rem 2rem 5rem;
             }
         }
+        /* Prevent the homepage slider expander from flashing at full width */
+        #home.dynamic-slider .slide-expander {
+            transform: scale3d(0.54, 1, 1);
+            transform-origin: 0 0;
+        }
     </style>
 
     <div class='popup-onload d-none'>
@@ -270,7 +275,7 @@
     </script>
 
     <!-- Dynamic slider -->
-    <section id="home" class="shock-section dynamic-slider scheme-1" data-autoplay="10000">
+    <section id="home" class="shock-section dynamic-slider scheme-1 slider-pending" data-autoplay="10000">
 
         <!-- Index -->
         <div id="slide-index" class="slide-index">

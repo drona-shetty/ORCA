@@ -28,8 +28,14 @@
                         <input type="text" class="form-control" id="title" name="title">
                     </div>
                     <div class="col-12 col-md-6">
-                        <label for="#subtitle" class="form-label">Subtitle</label>
-                        <input type="text" class="form-control" id="subtitle" name="subtitle">
+                        <label for="subtitle" class="form-label">Subtitle</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="subtitle"
+                            name="subtitle"
+                            value="{{ old('subtitle') }}"
+                        >
                     </div>                    
                     <div class="col-12 col-md-6 th_input">
                         <label for="#formFile" class="form-label">Thumbnail Image</label>

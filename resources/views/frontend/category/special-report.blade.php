@@ -239,7 +239,7 @@
 
     .orca-special-author {
         color: #777;
-        font-size: 11px;
+        font-size: 15px;
         line-height: 1.6;
     }
 
@@ -380,8 +380,9 @@
 
     .orca-gcns-info strong {
         color: #171717;
-        font-size: 17px;
-        line-height: 1.45;
+        font-family: inherit;
+        font-size: 21px;
+        line-height: 1.4;
         font-weight: 700;
         transition: color .2s ease;
     }
@@ -583,7 +584,7 @@
                     class="orca-gcns-card">
 
                         <div class="orca-gcns-cover">
-                            <img src="{{ asset('gcns/img/GCNS 2026  Poster.png') }}"
+                            <img src="{{ asset('gcns/ORCA GCNS 2026 Conference Report.png') }}"
                                 alt="GCNS 2026 Conference"
                                 loading="lazy">
                         </div>
@@ -592,7 +593,7 @@
                             <span class="orca-gcns-year">2026</span>
 
                             <div class="orca-gcns-info">
-                                <strong>Interconnected Equilibrium</strong>
+                                <strong>Zìlì Gēngshēng in an Era of ‘Great Changes Unseen’</strong>
                                 <small>Fourth GCNS Conference Report</small>
                             </div>
 
@@ -612,7 +613,7 @@
                     class="orca-gcns-card">
 
                         <div class="orca-gcns-cover">
-                            <img src="{{ asset('images/event/media/IMG_6571_(1).jpg') }}"
+                            <img src="{{ asset('gcns/ORCA GCNS 2025 Conference Report.png') }}"
                                 alt="GCNS 2025 Conference"
                                 loading="lazy">
                         </div>
@@ -641,7 +642,7 @@
                     class="orca-gcns-card">
 
                         <div class="orca-gcns-cover">
-                            <img src="{{ asset('images/event/media/IMG_2096.JPG') }}"
+                            <img src="{{ asset('gcns/ORCA GCNS 2024 Report.jpg') }}"
                                 alt="GCNS 2024 Conference"
                                 loading="lazy">
                         </div>
@@ -670,7 +671,7 @@
                     class="orca-gcns-card">
 
                         <div class="orca-gcns-cover">
-                            <img src="{{ asset('images/event/media/IMG_0165-min.JPG') }}"
+                            <img src="{{ asset('gcns/GCNS 2023 Report.jpg') }}"
                                 alt="GCNS 2023 Conference"
                                 loading="lazy">
                         </div>
