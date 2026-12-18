@@ -20,32 +20,21 @@
         <?php $count = $articles->firstItem(); ?>
         @foreach ($articles as $article)
             @php
-                $authorIds = @unserialize($article->author_id);
-
-                $authorId = is_array($authorIds)
-                    ? ($authorIds[0] ?? null)
-                    : null;
-
-                $author = $authorId
-                    ? App\Models\User::select('name')->find($authorId)
-                    : null;
-
-                $author_meta = $authorId
-                    ? App\Models\UserMeta::select('avatar')
-                        ->where('user_id', $authorId)->first()
-                    : null;
-
-                $category = App\Models\Category::find($article->category);
+                $author = $article->authors->first();
+                $authorMeta = $author ? $author->meta : null;
             @endphp
             <tr>
                 <th><?= $count ?></th>
                 <td> {{ $article->title }} </td>
                 <td>
-                    @if ($author_meta && $author_meta->avatar)
-                        <img width="40" height="40"
+                    @if ($authorMeta && $authorMeta->avatar)
+                        <img
+                            width="40"
+                            height="40"
                             class="rounded-circle"
-                            src="{{ asset('images/author/' . $author_meta->avatar) }}"
-                            alt="">
+                            src="{{ asset('images/author/' . $authorMeta->avatar) }}"
+                            alt="{{ $author->name }}"
+                        >
                     @endif
 
                     {{ $author->name ?? 'Unknown Author' }}
@@ -53,7 +42,7 @@
                 <td>{{ $article->views }}</td>
                 <td>{{ $article->print_count }}</td>
                 <td>
-                    {{ $category->category ?? 'Uncategorised' }}
+                    {{ $article->articleCategory->category ?? 'Uncategorised' }}
                 </td>
                 <td>
                     <span class="badge rounded-pill text-bg-info text-white">{{ $article->status }}</span>

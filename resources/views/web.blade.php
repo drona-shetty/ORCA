@@ -163,18 +163,10 @@ if (Auth::check()) {
             display: none;
             /* Hide logos during print */
         }
-    }
+    }    
     /* Digital Media mega menu - equal image heights */
-    #projects-digital-media .image-wrapper {
-        height: 220px;
-        overflow: hidden;
-    }
-
-    #projects-digital-media .image-wrapper .image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
+    #projects-digital-media .card {
+        height: 180px !important;
     }
 </style>
 
@@ -442,7 +434,7 @@ if (Auth::check()) {
                                                                 <a href="{{ url('pages/india-china-trade-dashboard') }}">
                                                                     <div class="card has-full-image small-shadow rounded parent">
                                                                         <div class="image-wrapper hover-up-down">
-                                                                            <x-webp-image
+                                                                            <img
                                                                                 src="{{ asset('images/jpg/dashboard1.png') }}"
                                                                                 alt="India-China Trade Dashboard"
                                                                                 class="image"
@@ -472,7 +464,7 @@ if (Auth::check()) {
                                                                     <a href="{{ url('article/'.$latest_mapping->id.'/'.$latest_mapping->slug) }}">
                                                                         <div class="card has-full-image small-shadow rounded parent">
                                                                             <div class="image-wrapper hover-up-down">
-                                                                                <x-webp-image
+                                                                                <img
                                                                                     src="{{ asset('images/article/'.$latest_mapping->title_image) }}"
                                                                                     alt="{{ $latest_mapping->title }}"
                                                                                     class="image"
@@ -503,7 +495,7 @@ if (Auth::check()) {
                                                                     <a href="{{ url('infographics/'.$latest_infographic->slug) }}">
                                                                         <div class="card has-full-image small-shadow rounded parent">
                                                                             <div class="image-wrapper hover-up-down">
-                                                                                <x-webp-image
+                                                                                <img
                                                                                     src="{{ asset('images/article/'.$latest_infographic->title_image) }}"
                                                                                     alt="{{ $latest_infographic->title }}"
                                                                                     class="image"
