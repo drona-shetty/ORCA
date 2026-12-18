@@ -164,10 +164,38 @@
         color: #777;
         font-size: 13px;
         line-height: 1.6;
+    }
+
+    /* Collapsed author biography */
+    .mc-author-bio.is-collapsed {
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+    }
+
+    /* Read More / Read Less button */
+    .mc-bio-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 7px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #e31f24;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .mc-bio-toggle:hover {
+        color: #a9161b;
+    }
+
+    .mc-bio-toggle i {
+        font-size: 11px;
     }
 
     @media (max-width: 576px) {
@@ -269,7 +297,24 @@
                                         </a>
                                     </h5>
 
-                                    <p>{{ strip_tags($author->meta->about ?? '') }}</p>
+                                    @php
+                                        $authorBioId = 'mc-author-bio-' . $loop->index;
+                                    @endphp
+
+                                    <p
+                                        id="{{ $authorBioId }}"
+                                        class="mc-author-bio is-collapsed"
+                                    >{{ strip_tags($author->meta->about ?? '') }}</p>
+
+                                    <button
+                                        type="button"
+                                        class="mc-bio-toggle"
+                                        aria-expanded="false"
+                                        aria-controls="{{ $authorBioId }}"
+                                    >
+                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                        <span>Read More</span>
+                                    </button>
                                 </div>
                             </div>
                         @endif
@@ -302,4 +347,36 @@
     </section>
 
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    document.querySelectorAll('.mc-bio-toggle').forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            const bio = document.getElementById(
+                button.getAttribute('aria-controls')
+            );
+
+            if (!bio) return;
+
+            const expanded =
+                button.getAttribute('aria-expanded') === 'true';
+
+            bio.classList.toggle('is-collapsed', expanded);
+
+            button.setAttribute('aria-expanded', String(!expanded));
+
+            const icon = button.querySelector('i');
+            const text = button.querySelector('span');
+
+            icon.className = expanded ? 'fas fa-plus' : 'fas fa-minus';
+            text.textContent = expanded ? 'Read More' : 'Read Less';
+
+        });
+
+    });
+
+});
+</script>
 @endsection

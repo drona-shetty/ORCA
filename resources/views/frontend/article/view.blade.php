@@ -1076,7 +1076,7 @@
                                 @forelse ($relatedArticles as $related)
                                     <article class="sidebar-related-card hidden-print">
                                         <a
-                                            href="{{ url('article/' . $related->slug) }}"
+                                            href="{{ url('article/'. $related->id . '/' . $related->slug) }}"
                                             class="sidebar-related-image">
                                             <img
                                                 src="{{ asset('images/article/' . $related->title_image) }}"
@@ -1089,7 +1089,7 @@
                                                 {{ $related->created_at->format('M j, Y') }}
                                             </span>
                                             <h4>
-                                                <a href="{{ url('article/' . $related->slug) }}">
+                                                <a href="{{ url('article/'. $related->id . '/'  . $related->slug) }}">
                                                     {{ $related->title }}
                                                 </a>
                                             </h4>
