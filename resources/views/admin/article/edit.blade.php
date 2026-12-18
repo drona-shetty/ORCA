@@ -174,7 +174,7 @@
                                 class="tinymce-editor form-control"
                             >{{ old('content', $article->content ?? '') }}</textarea>
                         </div>
-                        <input type="hidden" name="wordcount" value="0">
+                        <input type="hidden" name="wordcount" id="wordcount" value="0">
                         <div class="text-center">
                             <button type="submit" class="btn btn-primary">Submit</button>
                             <button type="reset" class="btn btn-secondary">Reset</button>

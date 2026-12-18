@@ -85,17 +85,17 @@ class ArticleController extends Controller
     public function store(Request $request)
     {   
         $request->validate([
-            'title' => 'required|string|max:255',
-            'title_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'half_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'content_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'title' => 'required|string',
+            'title_image' => 'required|image|mimes:jpg,jpeg,png,webp',
+            'half_image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
+            'content_image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'tags' => 'required|array',
             'tags.*' => 'integer|exists:tags,id',
             'author_id' => 'required|array',
             'author_id.*' => 'integer|exists:users,id',
             'category' => 'required|exists:categories,id',
             'content' => 'required',
-            'wordcount' => 'required|integer|min:0',
+            'wordcount' => 'required',
         ]);
 
         $tagIds = array_values(array_unique(array_map('intval', $request->input('tags', []))));
@@ -293,17 +293,17 @@ class ArticleController extends Controller
     public function update(Request $request, $id)
     {  
         $request->validate([
-            'title' => 'required|string|max:255',
-            'title_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'half_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'content_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'title' => 'required|string',
+            'title_image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
+            'half_image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
+            'content_image' => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'tags' => 'required|array',
             'tags.*' => 'integer|exists:tags,id',
             'author_id' => 'required|array',
             'author_id.*' => 'integer|exists:users,id',
             'category' => 'required|exists:categories,id',
             'content' => 'required',
-            'wordcount' => 'required|integer|min:0',
+            'wordcount' => 'required',
             'created_at' => 'nullable|date',
         ]);
         $article = Article::findOrFail($id);

@@ -275,7 +275,7 @@
     </script>
 
     <!-- Dynamic slider -->
-    <section id="home" class="shock-section dynamic-slider scheme-1 slider-pending" data-autoplay="10000">
+    <section id="home" class="shock-section dynamic-slider scheme-1" data-autoplay="10000">
 
         <!-- Index -->
         <div id="slide-index" class="slide-index">

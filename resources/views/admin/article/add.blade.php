@@ -97,8 +97,8 @@
                         <input type="color" class="form-control form-control-color" id="section_bg" name="section_bg" value="#000000">
                     </div>
                     <div class="col-12">
-                        <label for="#introduction" class="form-label">Article</label>
-                        <textarea id="introduction" name="content" class="tinymce-editor form-control"></textarea>
+                        <label for="#content" class="form-label">Article</label>
+                        <textarea id="content" name="content" class="tinymce-editor form-control"></textarea>
                     </div>                    
                     <div class="col-12">
                         <label for="author_multiSelect" class="form-label">
@@ -128,7 +128,7 @@
                         </small>
                     </div>
                     <input type="hidden" name="status" value="approved">
-                    <input type="hidden" name="wordcount" value="0">
+                    <input type="hidden" name="wordcount" id="wordcount" value="0">
                     <div class="text-center">
                         <button type="submit" class="btn btn-primary">Publish</button>
                     </div>
