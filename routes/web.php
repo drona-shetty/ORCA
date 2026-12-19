@@ -499,6 +499,7 @@ Route::controller(UserController::class)->group(function () {
 
 // Homepage
 Route::get('/', [HomepageController::class, 'index'])->name('homepage');
+Route::get('/new-homepage', [HomepageController::class, 'homepage'])->name('homepage.preview');
 Route::view('/news', 'frontend.article.view');
 
 // Article and Related Content
