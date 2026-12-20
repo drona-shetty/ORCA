@@ -687,7 +687,7 @@
                     768: { slidesPerView: 'auto', spaceBetween: -42 },
                     1200: { slidesPerView: 'auto', spaceBetween: -58 }
                 }
-            });;
+            });
         });
 
         document.addEventListener('DOMContentLoaded', function () {
