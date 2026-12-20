@@ -2037,3 +2037,199 @@
         font-size: 17px;
     }
 }
+
+
+/* PERSPECTIVES & ANALYSIS — poster-inspired editorial carousel */
+.orca-editorial-section {
+    padding: 58px 0 64px !important;
+    background: #f4f2ee !important;
+    overflow: hidden;
+}
+.orca-editorial-section .editorial-container {
+    max-width: 1440px;
+    padding: 0 28px;
+}
+.orca-editorial-section .editorial-heading {
+    align-items: center;
+    margin-bottom: 22px;
+}
+.orca-editorial-section .editorial-heading h2 {
+    color: #20232a;
+    font-family: Montserrat, Arial, sans-serif !important;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin: 0 0 8px;
+}
+.orca-editorial-section .editorial-heading p {
+    color: #666b73;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.orca-editorial-section .editorial-navigation {
+    flex-shrink: 0;
+    gap: 8px;
+}
+.orca-editorial-section .editorial-navigation button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d5d4d0;
+    border-radius: 50%;
+    background: #fff;
+    color: #262930;
+}
+.orca-editorial-section .editorial-navigation button:hover {
+    border-color: #e31f24;
+    background: #e31f24;
+    color: #fff;
+}
+.orca-editorial-section .orca-editorial-swiper {
+    overflow: visible;
+    padding: 20px 0 28px;
+    perspective: none;
+}
+.orca-editorial-section .orca-editorial-swiper .swiper-wrapper {
+    align-items: stretch;
+}
+.orca-editorial-section .orca-editorial-swiper .swiper-slide {
+    width: min(370px, 78vw);
+    height: auto;
+    opacity: .58;
+    filter: none;
+    transition: opacity .45s ease, transform .45s ease;
+}
+.orca-editorial-section .orca-editorial-swiper .swiper-slide-active {
+    opacity: 1;
+}
+.orca-editorial-section .editorial-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 425px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e4e1dc;
+    border-radius: 5px;
+    box-shadow: 0 8px 24px rgba(30, 32, 36, .07);
+    transform: none;
+    transition: box-shadow .45s ease, border-color .45s ease;
+}
+.orca-editorial-section .swiper-slide-active .editorial-card {
+    border-color: rgba(227,31,36,.45);
+    box-shadow: 0 18px 42px rgba(30, 32, 36, .15);
+}
+.orca-editorial-section .editorial-card > img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    transform: none !important;
+}
+.orca-editorial-section .editorial-card-overlay {
+    display: none;
+}
+.orca-editorial-section .editorial-card-content {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 23px 23px;
+    background: #fff;
+    color: #252830;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+.orca-editorial-section .editorial-category {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 5px 9px;
+    background: #f9e9e9;
+    border-left: 3px solid #e31f24;
+    color: #b51d23;
+    font-size: 9px;
+    letter-spacing: .8px;
+}
+.orca-editorial-section .editorial-card-content h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0 0 15px;
+    color: #252830;
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.orca-editorial-section .editorial-read-more {
+    margin-top: auto;
+    padding: 0 0 5px;
+    border-bottom: 1px solid #e31f24;
+    color: #b51d23;
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+.orca-editorial-section .editorial-read-more:hover {
+    color: #e31f24;
+}
+.orca-editorial-section .editorial-bottom {
+    justify-content: center;
+    margin-top: 2px;
+}
+.orca-editorial-section .editorial-pagination {
+    justify-content: center;
+}
+.orca-editorial-section .editorial-pagination .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+    background: #a8a6a1;
+    opacity: 1;
+}
+.orca-editorial-section .editorial-pagination .swiper-pagination-bullet-active {
+    width: 26px;
+    background: #e31f24;
+}
+@media (max-width: 767px) {
+    .orca-editorial-section {
+        padding: 42px 0 48px !important;
+    }
+    .orca-editorial-section .editorial-container {
+        padding: 0 18px;
+    }
+    .orca-editorial-section .editorial-heading {
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .orca-editorial-section .editorial-heading p {
+        max-width: 250px;
+        font-size: 12px;
+    }
+    .orca-editorial-section .editorial-navigation {
+        gap: 6px;
+    }
+    .orca-editorial-section .editorial-navigation button {
+        width: 35px;
+        height: 35px;
+    }
+    .orca-editorial-section .orca-editorial-swiper {
+        padding: 15px 0 22px;
+    }
+    .orca-editorial-section .orca-editorial-swiper .swiper-slide {
+        width: 82vw;
+    }
+    .orca-editorial-section .editorial-card {
+        min-height: 390px;
+    }
+    .orca-editorial-section .editorial-card > img {
+        height: 185px;
+    }
+    .orca-editorial-section .editorial-card-content {
+        padding: 18px;
+    }
+}
