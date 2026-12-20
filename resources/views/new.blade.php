@@ -51,34 +51,18 @@
                 <div class="swiper-wrapper">
                     @foreach($carouselArticles as $article)
                         <div class="swiper-slide">
-                            <div class="editorial-card">
-                                {{-- Article image --}}
+                            <a
+                                href="{{ $article->frontend_url }}"
+                                class="editorial-gallery-card"
+                                aria-label="{{ $article->title }}"
+                            >
                                 <img
                                     src="{{ asset('images/article/' . $article->title_image) }}"
                                     alt="{{ $article->title }}"
                                     loading="lazy"
                                     decoding="async"
                                 >
-                                {{-- Dark overlay --}}
-                                <div class="editorial-card-overlay"></div>
-
-                                {{-- Active slide content --}}
-                                <div class="editorial-card-content">
-                                    @if($article->articleCategory)
-                                        <span class="editorial-category">
-                                            {{ $article->articleCategory->category }}
-                                        </span>
-                                    @endif
-                                    <h3>
-                                        {{ $article->title }}
-                                    </h3>
-                                    <a href="{{ $article->frontend_url }}"
-                                    class="editorial-read-more">
-                                        Read Article
-                                        <i class="fas fa-arrow-right"></i>
-                                    </a>
-                                </div>
-                            </div>
+                            </a>
                         </div>
                     @endforeach
                 </div>
@@ -663,19 +647,16 @@
             if (!editorialSlides.length) return;
 
             new Swiper(editorialElement, {
-                // Use Swiper's native horizontal slide effect (no 3D coverflow).
-                effect: 'slide',
-                slidesPerView: 'auto',
+                // Match the GCNS Conference Highlights gallery treatment.
+                slidesPerView: 5,
                 centeredSlides: true,
-                centeredSlidesBounds: false,
                 loop: editorialSlides.length > 1,
-                rewind: false,
-                spaceBetween: 28,
-                speed: 600,
-                grabCursor: editorialSlides.length > 1,
-                watchOverflow: true,
+                spaceBetween: 40,
+                watchSlidesProgress: true,
+                grabCursor: true,
+                speed: 800,
                 autoplay: editorialSlides.length > 1 ? {
-                    delay: 4500,
+                    delay: 3000,
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true
                 } : false,
@@ -688,9 +669,18 @@
                     clickable: true
                 },
                 breakpoints: {
-                    0: { spaceBetween: 14 },
-                    768: { spaceBetween: 22 },
-                    1200: { spaceBetween: 28 }
+                    0: {
+                        slidesPerView: 1.2,
+                        spaceBetween: 20
+                    },
+                    768: {
+                        slidesPerView: 3,
+                        spaceBetween: 40
+                    },
+                    1200: {
+                        slidesPerView: 5,
+                        spaceBetween: 40
+                    }
                 }
             });
         });
