@@ -2457,3 +2457,32 @@
         max-width: 1320px !important;
     }
 }
+
+/* The first three homepage sections intentionally use the full viewport width.
+   All following content sections retain the header/footer container alignment. */
+.orca-hero-container,
+.orca-editorial-section .editorial-container,
+.orca-cicm-podcast-section .cicm-podcast-container {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+}
+
+@media (max-width: 767px) {
+    .orca-hero-container,
+    .orca-editorial-section .editorial-container,
+    .orca-cicm-podcast-section .cicm-podcast-container {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .orca-hero-container,
+    .orca-editorial-section .editorial-container,
+    .orca-cicm-podcast-section .cicm-podcast-container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+}
