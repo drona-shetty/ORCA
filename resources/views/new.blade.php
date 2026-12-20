@@ -485,6 +485,85 @@
             </a>
         </div>
     </div>
+
+    <style id="orca-new-page-visual-refresh">
+        .orca-home-hero .hero-section-eyebrow,
+        .orca-editorial-section .editorial-eyebrow,
+        .orca-cicm-podcast-section .section-eyebrow,
+        .orca-secondary-feature .secondary-feature-eyebrow,
+        .orca-publications-section .orca-section-eyebrow { display:none !important; }
+
+        .orca-home-hero {
+            position:relative; isolation:isolate; overflow:hidden;
+            padding:clamp(42px,5vw,76px) 0 !important;
+            background:
+                radial-gradient(ellipse at 8% 8%,rgba(227,31,36,.22),transparent 34%),
+                radial-gradient(ellipse at 92% 88%,rgba(117,20,29,.34),transparent 38%),
+                linear-gradient(128deg,#111318 0%,#202127 52%,#121317 100%) !important;
+        }
+        .orca-home-hero:before {
+            content:""; position:absolute; z-index:-1; inset:0; opacity:.13;
+            background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+                linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+            background-size:42px 42px;
+        }
+        .orca-hero-container { position:relative; gap:clamp(20px,2.2vw,34px) !important; }
+        .hero-featured,.hero-latest,.hero-videos {
+            min-width:0; padding:22px; border:1px solid rgba(255,255,255,.12);
+            border-radius:4px; background:rgba(255,255,255,.97);
+            box-shadow:0 22px 55px rgba(0,0,0,.22);
+        }
+        .hero-section-heading {
+            border-bottom-color:#e31f24 !important;
+            margin-bottom:16px !important; padding-bottom:14px !important;
+        }
+        .hero-section-heading h2 {
+            font-family:Montserrat,Arial,sans-serif !important;
+            font-size:clamp(21px,1.8vw,27px) !important; letter-spacing:-.6px;
+        }
+        .hero-heading-line,.orca-cicm-podcast-section .section-heading-line { background:#e31f24 !important; }
+        .featured-image-wrapper { aspect-ratio:5/3; background:#191a1e; }
+        .featured-image { transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+        .featured-article-link:hover .featured-image { transform:scale(1.045); filter:saturate(1.08); }
+        .featured-content { padding-top:20px !important; }
+        .hero-category,.featured-read-more,.latest-article-number { color:#e31f24 !important; }
+        .featured-title {
+            font-family:Montserrat,Arial,sans-serif !important; color:#17191e !important;
+            font-size:clamp(25px,2.25vw,36px) !important; line-height:1.18 !important;
+        }
+        .featured-subtitle { color:#626975 !important; }
+        .latest-article-card { border-bottom-color:#e7e8eb !important; }
+        .latest-article-content h3,.hero-video-title {
+            font-family:Montserrat,Arial,sans-serif !important; color:#20232a !important;
+        }
+        .latest-article-link:hover h3 { color:#e31f24 !important; }
+        .latest-article-image,.hero-video-frame { border-radius:3px; }
+
+        .orca-editorial-section {
+            background:radial-gradient(ellipse at 85% 0%,rgba(227,31,36,.07),transparent 34%),#f2f1ed !important;
+        }
+        .orca-cicm-podcast-section { background:linear-gradient(135deg,#17181d 0%,#25262c 100%) !important; }
+        .orca-cicm-podcast-section .cicm-podcast-heading { border-bottom-color:rgba(255,255,255,.3) !important; }
+        .orca-cicm-podcast-section .cicm-podcast-heading h2 { color:#fff !important; }
+        .orca-secondary-feature {
+            background:radial-gradient(ellipse at 10% 50%,rgba(227,31,36,.08),transparent 32%),#f4f2ee !important;
+        }
+        .orca-publications-section { background:#fff !important; }
+        .orca-issue-briefs-section { background:linear-gradient(135deg,#f0efec 0%,#e8e7e3 100%) !important; }
+        .orca-publications-heading h2,.editorial-heading h2 {
+            font-family:Montserrat,Arial,sans-serif !important; letter-spacing:-.6px;
+        }
+        .orca-publications-heading h2:after {
+            content:""; display:block; width:48px; height:3px; margin:14px auto 0; background:#e31f24;
+        }
+        @media(max-width:1200px) { .hero-featured,.hero-latest,.hero-videos { padding:20px; } }
+        @media(max-width:768px) {
+            .orca-home-hero { padding:30px 0 42px !important; }
+            .hero-featured,.hero-latest,.hero-videos { padding:17px; border-radius:3px; }
+            .featured-title { font-size:26px !important; }
+        }
+    </style>
+
 @endsection
 @section('scripts')
     <script>
