@@ -656,37 +656,33 @@
 @section('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const editorialSwiper = new Swiper('.orca-editorial-swiper', {
-                slidesPerView: 3,
-                centeredSlides: true,
-                loop: true,
-                spaceBetween: 40,
-                watchSlidesProgress: true,
-                grabCursor: true,
-                slidesPerView: "auto",
-                speed: 800,
-                autoplay: {
-                    delay: 1000, // 1.5 seconds
+            const editorialElement = document.querySelector('.orca-editorial-swiper');
+            if (!editorialElement || typeof Swiper === 'undefined') return;
+
+            const editorialSlides = editorialElement.querySelectorAll('.swiper-slide');
+            if (!editorialSlides.length) return;
+
+            new Swiper(editorialElement, {
+                slidesPerView: 'auto',
+                centeredSlides: editorialSlides.length > 1,
+                loop: editorialSlides.length > 2,
+                rewind: editorialSlides.length <= 2,
+                spaceBetween: 24,
+                speed: 700,
+                grabCursor: editorialSlides.length > 1,
+                watchOverflow: true,
+                autoplay: editorialSlides.length > 1 ? {
+                    delay: 4500,
                     disableOnInteraction: false,
-                    pauseOnMouseEnter: true,
-                },
+                    pauseOnMouseEnter: true
+                } : false,
                 navigation: {
-                    nextEl: ".gallery-next",
-                    prevEl: ".gallery-prev",
+                    nextEl: '.editorial-next',
+                    prevEl: '.editorial-prev'
                 },
                 pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
-                breakpoints: {
-                    0: {
-                        slidesPerView: 1.2,
-                        spaceBetween: 20
-                    },
-                    768: {
-                        slidesPerView: 3,
-                        spaceBetween: 40
-                    }
+                    el: '.editorial-pagination',
+                    clickable: true
                 }
             });
         });
