@@ -2778,3 +2778,52 @@
         height: 36px;
     }
 }
+
+
+/* Layout refinements: align carousel controls with the poster row and
+   constrain this section to the same content width as the other sections. */
+.orca-editorial-section .editorial-container {
+    width: 100% !important;
+    max-width: 1320px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+    box-sizing: border-box;
+}
+.orca-editorial-section .editorial-carousel-stage {
+    position: relative;
+    width: 100%;
+}
+.orca-editorial-section .editorial-navigation {
+    position: absolute;
+    top: 50%;
+    left: -8px;
+    right: -8px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.orca-editorial-section .editorial-navigation button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+@media (max-width: 767px) {
+    .orca-editorial-section .editorial-container {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+    .orca-editorial-section .editorial-navigation {
+        left: -5px;
+        right: -5px;
+        top: 50%;
+        bottom: auto;
+        width: auto;
+        transform: translateY(-50%);
+    }
+}
