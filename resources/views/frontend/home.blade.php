@@ -115,6 +115,55 @@
             transform: scale3d(0.54, 1, 1);
             transform-origin: 0 0;
         }
+
+        /* Homepage section colour treatment — backgrounds only.
+           Keep all existing content, header, typography and card styling intact. */
+        #home.dynamic-slider {
+            background-color: #171719 !important;
+            background-image:
+                radial-gradient(ellipse at 82% 18%, rgba(227, 31, 36, .16), transparent 42%),
+                linear-gradient(135deg, #171719 0%, #202024 58%, #171719 100%) !important;
+        }
+
+        #home.dynamic-slider .slide-item {
+            background-color: transparent;
+        }
+
+        #home + section.has-overlay {
+            background-color: #292126 !important;
+        }
+
+        #home + section.has-overlay .banner {
+            background-color: #292126;
+        }
+
+        #home + section + section {
+            background-color: #f8f3f1 !important;
+        }
+
+        #home + section + section .holder {
+            background-color: #fff !important;
+        }
+
+        #home + section + section + section {
+            background-color: #fff !important;
+        }
+
+        #home + section + section + section + section {
+            background-color: #202024 !important;
+        }
+
+        #home + section + section + section + section + section {
+            background-color: #f6f4f1 !important;
+        }
+
+        @media (max-width: 767px) {
+            #home.dynamic-slider {
+                background-image:
+                    radial-gradient(ellipse at 85% 15%, rgba(227, 31, 36, .13), transparent 48%),
+                    linear-gradient(135deg, #171719 0%, #202024 100%) !important;
+            }
+        }
     </style>
 
     <div class='popup-onload d-none'>
