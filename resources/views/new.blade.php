@@ -663,14 +663,24 @@
             if (!editorialSlides.length) return;
 
             new Swiper(editorialElement, {
+                effect: 'coverflow',
                 slidesPerView: 'auto',
-                centeredSlides: editorialSlides.length > 1,
+                centeredSlides: true,
+                centeredSlidesBounds: false,
                 loop: editorialSlides.length > 2,
                 rewind: editorialSlides.length <= 2,
-                spaceBetween: 24,
-                speed: 700,
+                spaceBetween: 28,
+                speed: 750,
                 grabCursor: editorialSlides.length > 1,
                 watchOverflow: true,
+                watchSlidesProgress: true,
+                coverflowEffect: {
+                    rotate: 0,
+                    stretch: 0,
+                    depth: 115,
+                    modifier: 1,
+                    slideShadows: false
+                },
                 autoplay: editorialSlides.length > 1 ? {
                     delay: 4500,
                     disableOnInteraction: false,
@@ -683,6 +693,11 @@
                 pagination: {
                     el: '.editorial-pagination',
                     clickable: true
+                },
+                breakpoints: {
+                    0: { spaceBetween: 14 },
+                    768: { spaceBetween: 22 },
+                    1200: { spaceBetween: 28 }
                 }
             });
         });
