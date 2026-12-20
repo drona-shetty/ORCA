@@ -51,17 +51,32 @@
                 <div class="swiper-wrapper">
                     @foreach($carouselArticles as $article)
                         <div class="swiper-slide">
-                            <a
-                                href="{{ $article->frontend_url }}"
-                                class="editorial-gallery-card"
-                                aria-label="{{ $article->title }}"
-                            >
-                                <img
-                                    src="{{ asset('images/article/' . $article->title_image) }}"
-                                    alt="{{ $article->title }}"
-                                    loading="lazy"
-                                    decoding="async"
-                                >
+                            <a href="{{ $article->frontend_url }}"
+                               class="editorial-poster"
+                               aria-label="{{ $article->title }}">
+                                <div class="editorial-poster-copy">
+                                    @if($article->articleCategory)
+                                        <span class="editorial-poster-category">{{ $article->articleCategory->category }}</span>
+                                    @else
+                                        <span class="editorial-poster-category">ORCA Perspectives</span>
+                                    @endif
+                                    <h3>{{ $article->title }}</h3>
+                                    @if($article->subtitle)
+                                        <p>{{ $article->subtitle }}</p>
+                                    @endif
+                                    <div class="editorial-poster-meta">
+                                        <span>{{ $article->created_at->format('d M Y') }}</span>
+                                        @if($article->read_time)
+                                            <span>{{ $article->read_time }} min read</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="editorial-poster-image">
+                                    <img src="{{ asset('images/article/' . $article->title_image) }}"
+                                         alt="{{ $article->title }}"
+                                         loading="lazy"
+                                         decoding="async">
+                                </div>
                             </a>
                         </div>
                     @endforeach
@@ -647,16 +662,15 @@
             if (!editorialSlides.length) return;
 
             new Swiper(editorialElement, {
-                // Match the GCNS Conference Highlights gallery treatment.
-                slidesPerView: 5,
+                slidesPerView: 'auto',
                 centeredSlides: true,
-                loop: editorialSlides.length > 1,
-                spaceBetween: 40,
-                watchSlidesProgress: true,
+                loop: editorialSlides.length > 2,
+                spaceBetween: -58,
+                speed: 850,
                 grabCursor: true,
-                speed: 800,
-                autoplay: editorialSlides.length > 1 ? {
-                    delay: 3000,
+                watchSlidesProgress: true,
+                autoplay: editorialSlides.length > 2 ? {
+                    delay: 3200,
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true
                 } : false,
@@ -669,20 +683,11 @@
                     clickable: true
                 },
                 breakpoints: {
-                    0: {
-                        slidesPerView: 1.2,
-                        spaceBetween: 20
-                    },
-                    768: {
-                        slidesPerView: 3,
-                        spaceBetween: 40
-                    },
-                    1200: {
-                        slidesPerView: 5,
-                        spaceBetween: 40
-                    }
+                    0: { slidesPerView: 'auto', spaceBetween: -22 },
+                    768: { slidesPerView: 'auto', spaceBetween: -42 },
+                    1200: { slidesPerView: 'auto', spaceBetween: -58 }
                 }
-            });
+            });;
         });
 
         document.addEventListener('DOMContentLoaded', function () {
