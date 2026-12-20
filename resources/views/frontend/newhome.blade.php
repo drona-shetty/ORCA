@@ -461,7 +461,6 @@ if(Auth::check()){
           <!-- Intro -->
           <div class="basic-intro mb-35">
             <h2 class="title text-style-5">
-              <span class="text-1 text-outline white-75">Huānyíng </span>
               <span class="text-2 white">to <mark class="animated-underline primary">ORCA!</mark></span>
             </h2>
             <div class="description maxwd white-50">
@@ -4375,5 +4374,83 @@ html {
       
   
 
+
+
+<style id="orca-new-homepage-background-refresh">
+/* Strong, late-loaded background overrides for the new homepage. */
+body #home.dynamic-slider {
+    position: relative;
+    isolation: isolate;
+    background: #171719 !important;
+    background-image:
+        radial-gradient(ellipse at 78% 22%, rgba(227,31,36,.30) 0%, rgba(227,31,36,0) 38%),
+        radial-gradient(ellipse at 18% 85%, rgba(105,25,34,.28) 0%, rgba(105,25,34,0) 42%),
+        linear-gradient(125deg, #111114 0%, #242027 52%, #3a2026 100%) !important;
+}
+body #home.dynamic-slider .slide-item {
+    background-color: #171719 !important;
+    background-image:
+        radial-gradient(ellipse at 78% 22%, rgba(227,31,36,.26), transparent 42%),
+        linear-gradient(125deg, #111114 0%, #242027 58%, #3a2026 100%) !important;
+}
+body #home.dynamic-slider .slide-content {
+    background: linear-gradient(90deg, rgba(17,17,20,.98) 0%, rgba(30,27,31,.94) 72%, rgba(42,30,34,.72) 100%);
+}
+body #home.dynamic-slider .slide-image-wrapper {
+    position: relative;
+}
+body #home.dynamic-slider .slide-image-wrapper:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(17,17,20,.55), transparent 48%), linear-gradient(0deg, rgba(17,17,20,.18), transparent 55%);
+}
+body #home.dynamic-slider .slide-info {
+    background: rgba(18,18,21,.88) !important;
+    border-top: 1px solid rgba(227,31,36,.5);
+}
+body #home + section.has-overlay {
+    background: #281f24 !important;
+    background-image: linear-gradient(135deg, #211c21 0%, #39242a 100%) !important;
+}
+body #home + section.has-overlay .banner {
+    background: transparent !important;
+}
+body #home + section.has-overlay .overlay {
+    background: linear-gradient(120deg, rgba(20,18,22,.78), rgba(77,25,34,.58)) !important;
+}
+body #home + section + section {
+    background: #f4eeeb !important;
+}
+body #home + section + section .holder {
+    background: #fff !important;
+}
+body #home + section + section + section {
+    background: #fff !important;
+}
+body #home + section + section + section + section {
+    background: #1d1d21 !important;
+}
+body #home + section + section + section + section + section {
+    background: #f4f1ed !important;
+}
+body .eyebrow,
+body [class~="eyebrow"],
+body [class*="eyebrow-"] {
+    display: none !important;
+}
+@media (max-width: 767px) {
+    body #home.dynamic-slider,
+    body #home.dynamic-slider .slide-item {
+        background-image:
+            radial-gradient(ellipse at 82% 18%, rgba(227,31,36,.25), transparent 48%),
+            linear-gradient(145deg, #111114 0%, #292027 100%) !important;
+    }
+    body #home.dynamic-slider .slide-content {
+        background: linear-gradient(180deg, rgba(17,17,20,.96), rgba(30,27,31,.92)) !important;
+    }
+}
+</style>
 
 @endsection
