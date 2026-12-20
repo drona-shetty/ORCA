@@ -32,22 +32,11 @@
                         on China and Asia.
                     </p>
                 </div>
-                <div class="editorial-navigation">
-                    <button type="button"
-                            class="editorial-prev"
-                            aria-label="Previous articles">
-                        <i class="fas fa-arrow-left"></i>
-                    </button>
-                    <button type="button"
-                            class="editorial-next"
-                            aria-label="Next articles">
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
             </div>
 
             {{-- Swiper --}}
-            <div class="swiper orca-editorial-swiper">
+            <div class="editorial-carousel-stage">
+                <div class="swiper orca-editorial-swiper">
                 <div class="swiper-wrapper">
                     @foreach($carouselArticles as $article)
                         <div class="swiper-slide">
@@ -80,6 +69,12 @@
                             </a>
                         </div>
                     @endforeach
+                </div>
+            </div>
+
+            <div class="editorial-navigation">
+                    <button type="button" class="editorial-prev" aria-label="Previous articles"><i class="fas fa-arrow-left"></i></button>
+                    <button type="button" class="editorial-next" aria-label="Next articles"><i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
 
@@ -665,7 +660,7 @@
                 slidesPerView: 'auto',
                 centeredSlides: true,
                 loop: editorialSlides.length > 2,
-                spaceBetween: -58,
+                spaceBetween: -86,
                 speed: 850,
                 grabCursor: true,
                 watchSlidesProgress: true,
@@ -683,9 +678,9 @@
                     clickable: true
                 },
                 breakpoints: {
-                    0: { slidesPerView: 'auto', spaceBetween: -22 },
-                    768: { slidesPerView: 'auto', spaceBetween: -42 },
-                    1200: { slidesPerView: 'auto', spaceBetween: -58 }
+                    0: { slidesPerView: 'auto', spaceBetween: -34 },
+                    768: { slidesPerView: 'auto', spaceBetween: -62 },
+                    1200: { slidesPerView: 'auto', spaceBetween: -86 }
                 }
             });
         });
