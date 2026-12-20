@@ -2486,3 +2486,26 @@
         padding-right: 15px !important;
     }
 }
+
+/* IFME Calls for Papers reference: neighbouring poster slides stay fully opaque
+   and retain their original image colours; only the centred slide carries details. */
+.orca-editorial-section .orca-editorial-swiper .swiper-slide,
+.orca-editorial-section .orca-editorial-swiper .swiper-slide:not(.swiper-slide-active),
+.orca-editorial-section .orca-editorial-swiper .swiper-slide-prev,
+.orca-editorial-section .orca-editorial-swiper .swiper-slide-next {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.orca-editorial-section .orca-editorial-swiper .swiper-slide:not(.swiper-slide-active) .editorial-card > img {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.orca-editorial-section .orca-editorial-swiper .swiper-slide:not(.swiper-slide-active) .editorial-card-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(12, 15, 20, 0) 35%,
+        rgba(12, 15, 20, .38) 100%
+    ) !important;
+}
