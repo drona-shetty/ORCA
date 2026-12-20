@@ -663,24 +663,17 @@
             if (!editorialSlides.length) return;
 
             new Swiper(editorialElement, {
-                effect: 'coverflow',
+                // Use Swiper's native horizontal slide effect (no 3D coverflow).
+                effect: 'slide',
                 slidesPerView: 'auto',
                 centeredSlides: true,
                 centeredSlidesBounds: false,
-                loop: editorialSlides.length > 2,
-                rewind: editorialSlides.length <= 2,
+                loop: editorialSlides.length > 1,
+                rewind: false,
                 spaceBetween: 28,
-                speed: 750,
+                speed: 600,
                 grabCursor: editorialSlides.length > 1,
                 watchOverflow: true,
-                watchSlidesProgress: true,
-                coverflowEffect: {
-                    rotate: 0,
-                    stretch: 0,
-                    depth: 115,
-                    modifier: 1,
-                    slideShadows: false
-                },
                 autoplay: editorialSlides.length > 1 ? {
                     delay: 4500,
                     disableOnInteraction: false,
