@@ -12,7 +12,7 @@
                 <span class="hero-heading-line"></span>
             </div>
             @if($featuredArticle)
-                <a href="{{ url('/article/' . $featuredArticle->slug) }}"
+                <a href="{{ $featuredArticle->frontend_url }}"
                    class="featured-article-link">
                     <div class="featured-image-wrapper">
                         <img
@@ -73,7 +73,7 @@
             <div class="latest-articles-list">
                 @forelse($latestCategoryArticles as $index => $article)
                     <article class="latest-article-card">
-                        <a href="{{ url('/article/' . $article->slug) }}"
+                        <a href="{{ $article->frontend_url }}"
                            class="latest-article-link">
                             <div class="latest-article-image">
                                 <img
