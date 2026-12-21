@@ -68,11 +68,11 @@
                             ['id' => 1, 'title' => 'Daily Newsletter – Conversations in Chinese Media'],
                             ['id' => 2, 'title' => 'Opinion Pieces'],
                             ['id' => 11, 'title' => 'Dashboards'],
-                            ['id' => 7, 'title' => 'ORCA Files'],
+                            ['id' => 7, 'title' => 'The ORCA China and Asia Files'],
                             ['id' => 6, 'title' => 'Backgrounders'],
                             ['id' => 8, 'title' => 'Reviewing Chinese Culture'],
                             ['id' => 4, 'title' => 'Issue Brief'],
-                            ['id' => 5, 'title' => 'Graphs, Maps, and Infographics'],
+                            ['id' => 5, 'title' => 'Mapping China and Infographics'],
                         ];
                     @endphp
 
@@ -274,7 +274,7 @@
                                 <div class="container">
                                     <article class="basic-intro">
                                         <header>
-                                            <h2 class="title black">Graphs, Maps, and Infographics</h2>
+                                            <h2 class="title black"><a style="color: black;" href="{{ url('category/mapping-china') }}">Mapping China</a> and <a style="color: black;" href="{{ url('pages/infographics')}}">Infographics</a></h2>
                                         </header>
 
                                         <div class="description gray">
@@ -347,14 +347,14 @@
                                     <article class="basic-intro">
                                         <header>
                                             <a href="{{ url('pages/orcafiles') }}" aria-label="ORCA Podcast Files">
-                                                <h2 class="title black">ORCA Files</h2>
+                                                <h2 class="title black">The ORCA China and Asia Files</h2>
                                             </a>
                                         </header>
 
                                         <div class="description gray">
                                             <div class="row">
                                                 <div class="col-12">
-                                                    <p>The ORCA Files is ORCA’s very own podcast
+                                                    <p>The ORCA China and Asia Files is ORCA’s very own podcast
                                                         series, hosted by the team at ORCA. The
                                                         ORCA Files holds conversations with our
                                                         Community of Scholars for a greater

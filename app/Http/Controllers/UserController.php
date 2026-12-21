@@ -115,23 +115,81 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+    
     public function show($slug)
     {
-        $user_meta = UserMeta::where('slug', $slug)->first();
-        $user = User::where('id', $user_meta->user_id)->first();
-        $a = Article::select('id', 'tags', 'title_image', 'views', 'author_id', 'title', 'created_at', 'category', 'slug')
+        $user_meta = UserMeta::where('slug', $slug)->firstOrFail();
+        $user = User::findOrFail($user_meta->user_id);
+
+        // Support both new pivot-based author assignment
+        // and legacy serialized author_id values.
+        $serializedIntegerPattern = '%i:' . $user->id . ';%';
+        $serializedStringPattern = '%s:' . strlen((string) $user->id)
+            . ':"' . $user->id . '";%';
+
+        $a = Article::with('articleCategory')
+            ->select(
+                'id',
+                'tags',
+                'title_image',
+                'views',
+                'author_id',
+                'title',
+                'created_at',
+                'category',
+                'slug'
+            )
             ->where('status', 'approved')
-            ->where('author_id', 'LIKE', '%:"' . $user->id . '";%')
+            ->where(function ($query) use (
+                $user,
+                $serializedIntegerPattern,
+                $serializedStringPattern
+            ) {
+                // New method: article_user pivot relationship.
+                $query->whereHas('authors', function ($authorQuery) use ($user) {
+                    $authorQuery->where('users.id', $user->id);
+                })
+
+                // Old method: serialized integer author IDs.
+                ->orWhere('author_id', 'LIKE', $serializedIntegerPattern)
+
+                // Old method: serialized string author IDs.
+                ->orWhere('author_id', 'LIKE', $serializedStringPattern);
+            })
+            ->orderBy('created_at', 'desc')
             ->get();
 
-        $episodes = DMArticle::select('id', 'tags', 'title_image', 'views', 'author_id', 'title', 'created_at', 'category', 'slug')
+        // DMArticle does not use the Article authors() relationship.
+        // Retain its legacy serialized author_id support.
+        $episodes = DMArticle::select(
+            'id',
+            'tags',
+            'title_image',
+            'views',
+            'author_id',
+            'title',
+            'created_at',
+            'category',
+            'slug'
+        )
             ->where('status', 'approved')
-            ->where('author_id', 'LIKE', '%:"' . $user->id . '";%')
+            ->where(function ($query) use (
+                $serializedIntegerPattern,
+                $serializedStringPattern
+            ) {
+                $query->where('author_id', 'LIKE', $serializedIntegerPattern)
+                    ->orWhere('author_id', 'LIKE', $serializedStringPattern);
+            })
             ->get();
 
-        $articles = $a->merge($episodes)->values();
+        $articles = $a->merge($episodes)
+            ->sortByDesc('created_at')
+            ->values();
 
-        return view('frontend.author.view', compact('user', 'articles', 'user_meta'));
+        return view(
+            'frontend.author.view',
+            compact('user', 'articles', 'user_meta')
+        );
     }
 
     /**

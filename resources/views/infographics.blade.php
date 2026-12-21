@@ -259,6 +259,39 @@
         .orca-infographics-authors .author-separator {
             color: #999;
         }
+
+.orca-infographics-authors {
+    position: relative;
+    z-index: 3;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #e9e9e9;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.orca-infographics-authors .author-label {
+    color: #e31f24;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.orca-infographics-authors a {
+    position: relative;
+    z-index: 4;
+    color: #333;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.orca-infographics-authors a:hover {
+    color: #e31f24;
+}
+
+.orca-infographics-authors .author-separator {
+    color: #999;
+}
     </style>
     <?php
         $latest_articles = App\Models\Article::with([
