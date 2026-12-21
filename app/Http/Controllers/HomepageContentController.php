@@ -76,7 +76,7 @@ class HomepageContentController extends Controller
             'source_type' => 'required|in:upload,hosted',
             'video_file' => 'required_if:source_type,upload|nullable|file|mimes:mp4|max:128000',
             'video_url' => 'required_if:source_type,hosted|nullable|string|max:2048',
-            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'thumbnail' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $videoUrl = trim((string) $request->input('video_url'));
