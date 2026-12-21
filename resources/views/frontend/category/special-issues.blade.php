@@ -54,7 +54,7 @@
                             </span>
                             <!-- Image -->
                             <div class="image-wrapper rounded-top hover-zoom">
-                                <x-webp-image src="{{ asset('images/article/' . $article->title_image) }}" alt="Image name"
+                                <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="Image name"
                                     class="image" />
                             </div>
                             <!-- Body -->
