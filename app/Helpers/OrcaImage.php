@@ -68,7 +68,7 @@ if (!function_exists('orcaImage')) {
         // different relative paths in different parts of the site.
         $canonicalSourcePath = realpath($sourcePath);
         $sourceIdentity = $canonicalSourcePath !== false
-            ? str_replace('\\\\', '/', $canonicalSourcePath)
+            ? str_replace('\\', '/', $canonicalSourcePath)
             : $relativePath;
 
         // The key changes when the source or processing profile changes.
