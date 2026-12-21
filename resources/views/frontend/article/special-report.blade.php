@@ -3,7 +3,7 @@
 @section('title', $article->title)
 @section('meta_keywords', $article->keywords)
 @section('meta_description', $article->introduction)
-@section('og_image', asset('images/article/' . $article->title_image))
+@section('og_image', orcaImage('images/article/' . $article->title_image, 'original'))
 
 @section('meta')
     {{-- =========================================
@@ -320,7 +320,7 @@
 
                                 <div class="comment">
                                     <div class="comment-author">
-                                        <img src="{{ asset('images/author/' . $author_meta->avatar) }}"
+                                        <img src="{{ orcaImage('images/author/' . $author_meta->avatar, 'thumbnail') }}"
                                             class="image shadow" alt="{{ $author->name }}">
 
                                         <a href="{{ url('author/' . $author_meta->slug) }}" rel="author">
