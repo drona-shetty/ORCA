@@ -63,9 +63,19 @@ if (!function_exists('orcaImage')) {
             return asset($relativePath);
         }
 
+        // Resolve aliases and symlinks to one physical source identity. This lets
+        // the same file share a cached variant even when referenced through
+        // different relative paths in different parts of the site.
+        $canonicalSourcePath = realpath($sourcePath);
+        $sourceIdentity = $canonicalSourcePath !== false
+            ? str_replace('\\\\', '/', $canonicalSourcePath)
+            : $relativePath;
+
         // The key changes when the source or processing profile changes.
+        // The canonical path makes aliases of the same physical file converge
+        // on one cache file and one generation lock.
         $cacheKey = md5(implode('|', [
-            $relativePath,
+            $sourceIdentity,
             $sourceSize,
             $sourceModified,
             $width,
