@@ -28,6 +28,7 @@ use App\Http\Controllers\{
     ConsultancyController,
     PdfStatController,
     ProvinceController,
+    HomepageContentController,
 };
 
 use App\Http\Controllers\Event\{
@@ -132,6 +133,14 @@ Route::domain('gcns.orcasia.org')->group(function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::prefix('yn-admin')->group(function () {
+        // New homepage content manager
+        Route::controller(HomepageContentController::class)->prefix('homepage')->group(function () {
+            Route::get('/', 'index')->name('admin.homepage.index');
+            Route::post('/settings', 'saveSettings')->name('admin.homepage.settings');
+            Route::post('/videos', 'storeVideo')->name('admin.homepage.videos.store');
+            Route::delete('/videos/{id}', 'destroyVideo')->name('admin.homepage.videos.destroy');
+        });
+
         // DashboardController group
         Route::controller(DashboardController::class)->group(function () {
             Route::get('/', 'index');
