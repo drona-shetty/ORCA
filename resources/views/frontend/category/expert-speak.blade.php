@@ -62,7 +62,7 @@
                             <!-- Link -->
                             <a href="{{ url('article/' . $article->id) }}/{{ $article->slug }}" class="full-link">
                                 <div class="overlay shadow magnetic-effect hover-show bg-image"
-                                    data-bg-image="{{ asset('images/article/' . $article->title_image) }}"></div>
+                                    data-bg-image="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"></div>
                             </a>
                         </div>
                     </div>
