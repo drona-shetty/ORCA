@@ -100,6 +100,17 @@
             </li><!-- End Dashboard Nav -->
 
             <li class="nav-item">
+                @if (request()->is('yn-admin/homepage*'))
+                    <a class="nav-link" href="{{ route('admin.homepage.index') }}">
+                @else
+                    <a class="nav-link collapsed" href="{{ route('admin.homepage.index') }}">
+                @endif
+                    <i class="bi bi-house-gear"></i>
+                    <span>Homepage Content</span>
+                </a>
+            </li><!-- End Homepage Content Nav -->
+
+            <li class="nav-item">
                 @if (str_contains(url()->current(), '/yn-admin/articles'))
                     <a class="nav-link" data-bs-target="#articles-nav" data-bs-toggle="collapse" href="#"
                         aria-expanded="true">
