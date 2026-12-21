@@ -40,17 +40,27 @@ class HomepageContentController extends Controller
             'spotlight_article_id' => [
                 'nullable',
                 'integer',
-                'different:featured_article_id',
                 Rule::exists('articles', 'id')->where(function ($query) {
                     $query->where('status', 'approved');
                 }),
             ],
             'video_one_id' => 'nullable|integer|exists:homepage_videos,id',
-            'video_two_id' => 'nullable|integer|different:video_one_id|exists:homepage_videos,id',
-        ], [
-            'spotlight_article_id.different' => 'The Featured and Second Spotlight articles must be different.',
-            'video_two_id.different' => 'Please select two different videos for the homepage.',
+            'video_two_id' => 'nullable|integer|exists:homepage_videos,id',
         ]);
+
+        if ($request->filled('featured_article_id') &&
+            $request->input('featured_article_id') == $request->input('spotlight_article_id')) {
+            return back()->withErrors([
+                'spotlight_article_id' => 'The Featured and Second Spotlight articles must be different.',
+            ])->withInput();
+        }
+
+        if ($request->filled('video_one_id') &&
+            $request->input('video_one_id') == $request->input('video_two_id')) {
+            return back()->withErrors([
+                'video_two_id' => 'Please select two different videos for the homepage.',
+            ])->withInput();
+        }
 
         foreach (['video_one_id', 'video_two_id'] as $field) {
             if ($request->filled($field) &&
