@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Orcafile;
+use App\Models\HomepageContentSetting;
 use Illuminate\Support\Facades\Cache;
 
 class HomepageController extends Controller
@@ -91,15 +92,16 @@ class HomepageController extends Controller
         // ==========================================
         // 1. FEATURED ARTICLE
         // ==========================================
-        $featuredArticleId = 1592;
-        $featuredArticle = Article::select($articleColumns)
-            ->with([
-                'articleCategory:id,category,slug',
-                'authors:id,name',
-            ])
-            ->where('id', $featuredArticleId)
-            ->where('status', 'approved')
-            ->first();
+        $homepageSettings = HomepageContentSetting::with(['videoOne', 'videoTwo'])
+            ->find(1);
+
+        $featuredArticle = $homepageSettings && $homepageSettings->featured_article_id
+            ? Article::select($articleColumns)
+                ->with(['articleCategory:id,category,slug', 'authors:id,name'])
+                ->where('id', $homepageSettings->featured_article_id)
+                ->where('status', 'approved')
+                ->first()
+            : null;
 
         // ==========================================
         // 2. LATEST ARTICLES
@@ -122,15 +124,11 @@ class HomepageController extends Controller
         // 3. HOMEPAGE VIDEOS
         // ==========================================
         $heroVideos = collect([
-            (object) [
-                'title' => 'ORCA\'s Fourth Global Conference on New Sinology 2026',
-                'embed_url' => 'https://www.youtube.com/embed/2e1yjJugEPg?si=iJqD1AuPcH8hOgok',
-            ],
-            (object) [
-                'title' => 'Geopolitics and the Changing Asian Landscape',
-                'embed_url' => 'https://www.youtube.com/embed/5qap5aO4i9A',
-            ],
-        ]);
+            optional($homepageSettings)->videoOne,
+            optional($homepageSettings)->videoTwo,
+        ])->filter(function ($video) {
+            return $video && $video->is_active;
+        })->values();
 
         // ==========================================
         // 4. EDITORIAL CAROUSEL ARTICLES
@@ -181,15 +179,13 @@ class HomepageController extends Controller
         // ==========================================
         // 7. SECOND FEATURED ARTICLE
         // ==========================================
-        $secondaryFeaturedArticleId = 1601;
-        $secondaryFeaturedArticle = Article::select($articleColumns)
-            ->with([
-                'articleCategory:id,category,slug',
-                'authors:id,name',
-            ])
-            ->where('id', $secondaryFeaturedArticleId)
-            ->where('status', 'approved')
-            ->first();
+        $secondaryFeaturedArticle = $homepageSettings && $homepageSettings->spotlight_article_id
+            ? Article::select($articleColumns)
+                ->with(['articleCategory:id,category,slug', 'authors:id,name'])
+                ->where('id', $homepageSettings->spotlight_article_id)
+                ->where('status', 'approved')
+                ->first()
+            : null;
 
         // ==========================================
         // 8. LATEST PUBLICATIONS
