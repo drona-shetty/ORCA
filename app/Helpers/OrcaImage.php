@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\\Support\\Facades\\File;
-use Illuminate\\Support\\Facades\\Log;
-use Intervention\\Image\\Facades\\Image;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Intervention\Image\Facades\Image;
 
 if (!function_exists('orcaImage')) {
 
@@ -20,15 +20,15 @@ if (!function_exists('orcaImage')) {
      */
     function orcaImage($relativePath, $size = 'card')
     {
-        $relativePath = str_replace('\\\\', '/', (string) $relativePath);
+        $relativePath = str_replace('\\', '/', (string) $relativePath);
         $relativePath = ltrim($relativePath, '/');
 
-        // Unknown profiles and original images always bypass conversion.
         $profiles = [
             'thumbnail' => ['width' => 180, 'quality' => 78],
             'card'      => ['width' => 450, 'quality' => 82],
         ];
 
+        // Original and unknown profiles bypass processing.
         if (!isset($profiles[$size])) {
             return asset($relativePath);
         }
@@ -39,7 +39,6 @@ if (!function_exists('orcaImage')) {
             return asset($relativePath);
         }
 
-        // Validate source format before asking Intervention Image to decode it.
         $info = @getimagesize($sourcePath);
 
         if (!$info || !in_array($info['mime'] ?? '', [
@@ -50,16 +49,13 @@ if (!function_exists('orcaImage')) {
             return asset($relativePath);
         }
 
-        $settings = $profiles[$size];
-        $width = $settings['width'];
-        $quality = $settings['quality'];
+        $width = $profiles[$size]['width'];
+        $quality = $profiles[$size]['quality'];
 
         $gdInfo = function_exists('gd_info') ? gd_info() : [];
         $supportsWebp = !empty($gdInfo['WebP Support']) && function_exists('imagewebp');
         $format = $supportsWebp ? 'webp' : 'jpg';
 
-        // Source metadata + profile settings make each variant deterministic.
-        // A changed original or changed profile automatically gets a new cache key.
         $sourceSize = @filesize($sourcePath);
         $sourceModified = @filemtime($sourcePath);
 
@@ -67,6 +63,7 @@ if (!function_exists('orcaImage')) {
             return asset($relativePath);
         }
 
+        // The key changes when the source or processing profile changes.
         $cacheKey = md5(implode('|', [
             $relativePath,
             $sourceSize,
@@ -81,7 +78,7 @@ if (!function_exists('orcaImage')) {
         $cachePath = $cacheDir . DIRECTORY_SEPARATOR . $filename;
         $cacheUrl = asset('storage/resized/' . $size . '/' . $filename);
 
-        // Fast path: do not decode or resize an image if a valid cached file exists.
+        // Fast path: reuse an already-generated, valid variant.
         if (is_file($cachePath) && @filesize($cachePath) > 0 && @getimagesize($cachePath)) {
             return $cacheUrl;
         }
@@ -93,15 +90,14 @@ if (!function_exists('orcaImage')) {
         try {
             File::ensureDirectoryExists($cacheDir, 0755);
 
-            // One worker converts a given variant at a time. Other requests wait,
-            // then reuse the completed cache file instead of repeating the work.
+            // Serialize generation for this exact source/profile cache key.
             $lockHandle = @fopen($cachePath . '.lock', 'c');
 
             if (!$lockHandle || !flock($lockHandle, LOCK_EX)) {
                 return asset($relativePath);
             }
 
-            // Recheck after acquiring the lock: another request may have finished.
+            // Another request may have completed while this request waited.
             if (is_file($cachePath) && @filesize($cachePath) > 0 && @getimagesize($cachePath)) {
                 return $cacheUrl;
             }
@@ -109,13 +105,12 @@ if (!function_exists('orcaImage')) {
             $image = Image::make($sourcePath);
             $image->orientate();
 
-            // Resize proportionally and never upscale small source images.
             $image->resize($width, null, function ($constraint) {
                 $constraint->aspectRatio();
                 $constraint->upsize();
             });
 
-            // JPEG cannot preserve transparency; flatten it against white.
+            // JPEG does not support transparency.
             if ($format === 'jpg') {
                 $image->resizeCanvas(
                     $image->width(),
@@ -128,21 +123,21 @@ if (!function_exists('orcaImage')) {
 
             $image->encode($format, $quality);
 
-            // Write to a temporary file and atomically rename to avoid partial caches.
+            // Write to a temporary file, validate it, then publish atomically.
             $temporaryPath = $cachePath . '.' . getmypid() . '.' . uniqid('', true) . '.tmp';
             $image->save($temporaryPath);
 
             if (!is_file($temporaryPath) || @filesize($temporaryPath) <= 0 || !@getimagesize($temporaryPath)) {
-                throw new \\RuntimeException('Generated image cache is missing or invalid.');
+                throw new \RuntimeException('Generated image cache is missing or invalid.');
             }
 
             if (!@rename($temporaryPath, $cachePath)) {
-                throw new \\RuntimeException('Unable to move generated image into cache.');
+                throw new \RuntimeException('Unable to move generated image into cache.');
             }
 
             return $cacheUrl;
 
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             Log::warning('ORCA image processing failed', [
                 'image' => $relativePath,
                 'profile' => $size,
@@ -155,7 +150,7 @@ if (!function_exists('orcaImage')) {
             if ($image) {
                 try {
                     $image->destroy();
-                } catch (\\Throwable $ignored) {
+                } catch (\Throwable $ignored) {
                     // Ignore cleanup errors.
                 }
             }
