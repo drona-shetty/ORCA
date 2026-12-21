@@ -55,7 +55,7 @@
 
                             <!-- Image -->
                             <div class="image-wrapper hover-up-down">
-                                <x-webp-image src="images/article/{!! $article->title_image !!}" class="image"
+                                <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" class="image"
                                     alt="{{ $article->title }}" loading="lazy" />
                             </div>
 
