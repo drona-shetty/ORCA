@@ -116,18 +116,16 @@
             <div class="hero-video-list">
                 @forelse($heroVideos->take(2) as $video)
                     <div class="hero-video-item">
-                        <div class="hero-video-frame">
-                            <iframe
-                                src="{{ $video->embed_url }}"
-                                title="{{ $video->title }}"
-                                loading="lazy"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
+                        <a class="hero-video-frame" href="{{ url('/pages/gcns2026') }}" aria-label="Explore {{ $video->title }} on the GCNS conference page">
+                            @if ($video->thumbnail_src)
+                                <img src="{{ $video->thumbnail_src }}" alt="{{ $video->title }}" loading="lazy" decoding="async">
+                            @else
+                                <span class="hero-video-placeholder"><i class="fas fa-play-circle"></i></span>
+                            @endif
+                            <span class="hero-video-play"><i class="fas fa-play"></i></span>
+                        </a>
                         <h3 class="hero-video-title">
-                            {{ $video->title }}
+                            <a href="{{ url('/pages/gcns2026') }}">{{ $video->title }}</a>
                         </h3>
                     </div>
                 @empty
