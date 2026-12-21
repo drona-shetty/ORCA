@@ -102,7 +102,7 @@
         <div class="card">
             <div class="card-body">
                 <h5 class="card-title">Video Library</h5>
-                <p class="text-muted">Upload an MP4 or register a video already hosted on the ORCA server. Add a thumbnail so the video is easy to identify when selecting it above.</p>
+                <p class="text-muted">Upload an MP4 or register a video already hosted on the ORCA server. A thumbnail is required for every video so admins can identify it in the selection list.</p>
 
                 <form method="POST" action="{{ route('admin.homepage.videos.store') }}" enctype="multipart/form-data" class="row g-3 border rounded p-3 mb-4">
                     @csrf
@@ -127,7 +127,7 @@
                     </div>
                     <div class="col-12 col-lg-6">
                         <label class="form-label" for="video-thumbnail">Preview thumbnail (JPG, PNG or WebP)</label>
-                        <input class="form-control" id="video-thumbnail" type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+                        <input class="form-control" id="video-thumbnail" type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp" required>
                     </div>
                     <div class="col-12">
                         <button type="submit" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add to Video Library</button>
@@ -195,6 +195,18 @@
 
         source.addEventListener('change', toggleVideoSource);
         toggleVideoSource();
+
+        if (window.Choices) {
+            document.querySelectorAll('select[name="featured_article_id"], select[name="spotlight_article_id"], select[name="video_one_id"], select[name="video_two_id"]').forEach(function (element) {
+                new Choices(element, {
+                    searchEnabled: true,
+                    itemSelectText: '',
+                    shouldSort: false,
+                    placeholder: true,
+                    searchPlaceholderValue: 'Type to search...'
+                });
+            });
+        }
     })();
 </script>
 @endsection
