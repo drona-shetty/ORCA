@@ -192,7 +192,7 @@
                                                     <a href="{{ url('episodesofexchanges/' . $article->id . '/' . $article->slug) }}"
                                                         class="blog-teaser-image-wrapper w-inline-block">
                                                         <div class="blog-teaser-image-inner">
-                                                            <img src="{{ asset('images/article/' . $article->title_image) }}"
+                                                            <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                                                 loading="lazy" alt="{{ $article->title }}"
                                                                 class="blog-teaser-image">
                                                         </div>
@@ -267,7 +267,7 @@
                                                         <a href="{{ url('episodesofexchanges/' . $article->id . '/' . $article->slug) }}"
                                                             class="blog-teaser-image-wrapper w-inline-block">
                                                             <div class="blog-teaser-image-inner">
-                                                                <img src="{{ asset('images/article/' . $article->title_image) }}"
+                                                                <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                                                     loading="lazy" alt="{{ $article->title }}"
                                                                     class="blog-teaser-image">
                                                             </div>
@@ -296,7 +296,7 @@
                                                         <a href="{{ url('episodesofexchanges/' . $article->id . '/' . $article->slug) }}"
                                                             class="blog-teaser-image-wrapper w-inline-block">
                                                             <div class="blog-teaser-image-inner">
-                                                                <img src="{{ asset('images/article/' . $article->title_image) }}"
+                                                                <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                                                     loading="lazy" alt="{{ $article->title }}"
                                                                     class="blog-teaser-image">
                                                             </div>
@@ -340,7 +340,7 @@
                                         <a href="{{ url('episodesofexchanges/' . $article->id . '/' . $article->slug) }}"
                                             class="blog-teaser-image-wrapper w-inline-block">
                                             <div class="blog-teaser-image-inner">
-                                                <img src="{{ asset('images/article/' . $article->title_image) }}"
+                                                <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                                     loading="lazy" alt="{{ $article->title }}"
                                                     class="blog-teaser-image">
                                             </div>

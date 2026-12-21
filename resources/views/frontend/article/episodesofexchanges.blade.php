@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $article->title }}">
     <meta property="og:description" content="{{ $article->subtitle }}">
-    <meta property="og:image" content="{{ asset('images/article/' . $article->title_image) }}">
+    <meta property="og:image" content="{{ orcaImage('images/article/' . $article->title_image, 'original') }}">
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
@@ -202,7 +202,7 @@
                                             <div class="multi-authors">
                                                 <div class="author-details">
                                                     <div class="author-image"><img
-                                                            src="{{ asset('images/author') }}/{{ $author_meta->avatar }}"
+                                                            src="{{ orcaImage('images/author/' . $author_meta->avatar, 'thumbnail') }} }}"
                                                             loading="lazy"
                                                             sizes="(max-width: 1279px) 30px, (max-width: 1919px) 2vw, 30px"
                                                             alt="{{ $author->name }}"></div>
@@ -291,7 +291,7 @@
                                     <a href="{{ url('episodesofexchanges/' . $r_article->id . '/' . $r_article->slug) }}"
                                         class="related-post-div w-inline-block">
                                         <div class="related-post-image"><img
-                                                src="{{ asset('images/article/' . $r_article->title_image) }}"
+                                                src="{{ orcaImage('images/article/' . $r_article->title_image, 'card') }}"
                                                 loading="lazy"
                                                 sizes="(max-width: 479px) 35vw, (max-width: 1919px) 17vw, 268.796875px"
                                                 alt="" class="related-post-image-indiv"></div>

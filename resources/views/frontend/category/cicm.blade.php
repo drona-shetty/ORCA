@@ -194,7 +194,7 @@
                             @if ($memberMeta && $memberMeta->slug)
                                 <a href="{{ url('author/' . $memberMeta->slug) }}" aria-label="View {{ $member->name }}'s profile">
                                     @if ($memberMeta->avatar)
-                                        <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
+                                        <img src="{{ orcaImage('images/author/' . $memberMeta->avatar, 'thumbnail') }}" alt="{{ $member->name }}" />
                                     @else
                                         <img src="{{ asset('images/default-avatar.png') }}" alt="{{ $member->name }}">
                                     @endif
@@ -202,7 +202,7 @@
                                 <h3><a href="{{ url('author/' . $memberMeta->slug) }}">{{ $member->name }}</a></h3>
                             @else
                                 @if ($memberMeta && $memberMeta->avatar)
-                                    <x-webp-image src="{{ asset('images/author/' . $memberMeta->avatar) }}" alt="{{ $member->name }}" />
+                                    <img src="{{ orcaImage('images/author/' . $memberMeta->avatar, 'thumbnail') }}" alt="{{ $member->name }}" />
                                 @endif
                                 <h3>{{ $member->name }}</h3>
                             @endif
@@ -229,7 +229,7 @@
                 </div>
                 <article class="cicm-featured">
                     <a class="cicm-featured-image" href="{{ $featured->frontend_url }}" aria-label="{{ $featured->title }}">
-                        <x-webp-image src="{{ asset('images/article/' . $featured->title_image) }}" alt="{{ $featured->title }}" loading="lazy" />
+                        <img src="{{ orcaImage('images/article/' . $featured->title_image, 'card') }}" alt="{{ $featured->title }}" loading="lazy" />
                     </a>
                     <div class="cicm-featured-content">
                         <span class="cicm-kicker">{{ \Carbon\Carbon::parse($featured->created_at)->format('F j, Y') }}</span>
@@ -241,7 +241,7 @@
                             @if ($featuredAuthor && $featuredAuthorMeta && $featuredAuthorMeta->slug)
                                 <a href="{{ url('author/' . $featuredAuthorMeta->slug) }}">
                                     @if ($featuredAuthorMeta->avatar)
-                                        <x-webp-image src="{{ asset('images/author/' . $featuredAuthorMeta->avatar) }}" alt="{{ $featuredAuthor->name }}" />
+                                        <img src="{{ orcaImage('images/author/' . $featuredAuthorMeta->avatar, 'thumbnail') }}" alt="{{ $featuredAuthor->name }}" />
                                     @endif
                                     {{ $featuredAuthor->name }}
                                 </a>

@@ -449,8 +449,8 @@
                                 <a href="{{ url('specialreport/' . $article->slug) }}"
                                    class="orca-special-image"
                                    aria-label="Read {{ $article->title }}">
-                                    <x-webp-image
-                                        src="{{ asset('images/article/' . $article->title_image) }}"
+                                    <img
+                                        src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                         alt="{{ $article->title }}"
                                         class="image" />
                                 </a>
@@ -620,8 +620,8 @@
                                 <a href="{{ $article->frontend_url }}"
                                    class="orca-special-image"
                                    aria-label="Read {{ $article->title }}">
-                                    <x-webp-image
-                                        src="{{ asset('images/article/' . $article->title_image) }}"
+                                    <img
+                                        src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                         alt="{{ $article->title }}"
                                         class="image" />
                                 </a>

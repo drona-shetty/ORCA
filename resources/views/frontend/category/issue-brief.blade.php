@@ -176,8 +176,8 @@
                         </span>
                         <!-- Image -->
                         <div class="image-wrapper hover-scale">
-                            <x-webp-image
-                                src="{{ asset('images/article/' . $article->title_image) }}"
+                            <img
+                                src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                 alt="Image name"
                                 class="image" />
                         </div>

@@ -488,7 +488,7 @@
                         <article class="col-12 col-md-6 col-lg-4">
                             <div class="mapping-china-card">
                                 <a href="{{ $articleUrl }}" class="mapping-china-card-image">
-                                    <x-webp-image src="images/article/{!! $article->title_image !!}" class="image" alt="{{ $article->title }}" loading="lazy" />
+                                    <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" class="image" alt="{{ $article->title }}" loading="lazy" />
                                 </a>
                                 <div class="mapping-china-card-body">
                                     <span class="mapping-china-card-date">{{ date('F j, Y', strtotime($article->created_at)) }}</span>

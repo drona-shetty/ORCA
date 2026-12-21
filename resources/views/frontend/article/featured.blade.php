@@ -224,7 +224,7 @@
 
     <!-- Second Banner -->
     <section class="shock-section bg-image bg-fixed"
-        data-bg-image="{{ asset('images/article/' . $article->title_image) }}">
+        data-bg-image="{{ orcaImage('images/article/' . $article->title_image, 'original') }}">
         <div class="holder vh-75"></div>
     </section>
 
@@ -252,7 +252,7 @@
                             <div class="comment-metadata">
                                 <div class="comment-author">
                                     <div class="author-photo">
-                                        <img src="{{ URL::asset('images/author/' . $author_meta->avatar) }}"
+                                        <img src="{{ orcaImage('images/author/' . $author_meta->avatar, 'thumbnail') }}"
                                             class="image shadow" alt="{{ $author->name }}">
                                     </div>
 

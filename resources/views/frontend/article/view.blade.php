@@ -724,7 +724,7 @@
             {{-- ARTICLE FEATURED IMAGE --}}
             <div class="image-wrapper">
                 <img
-                    src="{{ URL::asset('images/article/' . $article->title_image) }}"
+                    src="{{ orcaImage('images/article/' . $article->title_image, 'original') }}"
                     class="image vh-100 fit-cover"
                     alt="{{ $article->title }}"
                     fetchpriority="high"
@@ -865,7 +865,7 @@
                                                     <div class="comment-author">
                                                         <div class="author-photo">
                                                             <img
-                                                                src="{{ URL::asset('images/author/' . ($author_meta->avatar ?? '')) }}"
+                                                                src="{{ orcaImage('images/author/' . ($author_meta->avatar ?? ''), 'thumbnail') }}"
                                                                 class="image shadow"
                                                                 alt="{{ $author->name }}"
                                                                 loading="lazy">
@@ -905,7 +905,7 @@
                                                     <div class="comment-author">
                                                         <div class="author-photo">
                                                             <img
-                                                                src="{{ URL::asset('images/author/' . ($author_meta->avatar ?? '')) }}"
+                                                                src="{{ orcaImage('images/author/' . ($author_meta->avatar ?? ''), 'thumbnail') }}"
                                                                 class="image shadow"
                                                                 alt="{{ $author->name }}"
                                                                 loading="lazy">
@@ -961,7 +961,7 @@
                                             href="{{ url('article/' . $related->slug) }}"
                                             class="sidebar-related-image">
                                             <img
-                                                src="{{ asset('images/article/' . $related->title_image) }}"
+                                                src="{{ orcaImage('images/article/' . $related->title_image, 'card') }}"
                                                 alt="{{ $related->title }}"
                                                 loading="lazy"
                                                 decoding="async">
@@ -1037,7 +1037,7 @@
                                             href="{{ url('author/' . ($author_meta->slug ?? '')) }}"
                                             class="sidebar-author-image">
                                             <img
-                                                src="{{ asset('images/author/' . ($author_meta->avatar ?? '')) }}"
+                                                src="{{ orcaImage('images/author/' . ($author_meta->avatar ?? ''), 'thumbnail') }}"
                                                 alt="{{ $author->name }}"
                                                 loading="lazy"
                                                 decoding="async">
@@ -1079,7 +1079,7 @@
                                             href="{{ url('article/'. $related->id . '/' . $related->slug) }}"
                                             class="sidebar-related-image">
                                             <img
-                                                src="{{ asset('images/article/' . $related->title_image) }}"
+                                                src="{{ orcaImage('images/article/' . $related->title_image, 'card') }}"
                                                 alt="{{ $related->title }}"
                                                 loading="lazy"
                                                 decoding="async">

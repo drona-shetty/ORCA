@@ -306,7 +306,7 @@ if (Auth::check()) {
                                                             <!-- Image -->
                                                             <div class="image-wrapper hover-up-down">
                                                                 <x-webp-image
-                                                                    src="{{ asset('images/article/' . $article->title_image) }}"
+                                                                    src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                                                     alt="{{ $article->title }}" class="image" />
                                                             </div>
                                                             <!-- Body -->
@@ -435,7 +435,7 @@ if (Auth::check()) {
                                                                     <div class="card has-full-image small-shadow rounded parent">
                                                                         <div class="image-wrapper hover-up-down">
                                                                             <img
-                                                                                src="{{ asset('images/jpg/dashboard1.png') }}"
+                                                                                src="{{ orcaImage('images/jpg/dashboard1.png', 'card') }}"
                                                                                 alt="India-China Trade Dashboard"
                                                                                 class="image"
                                                                             />
@@ -465,7 +465,7 @@ if (Auth::check()) {
                                                                         <div class="card has-full-image small-shadow rounded parent">
                                                                             <div class="image-wrapper hover-up-down">
                                                                                 <img
-                                                                                    src="{{ asset('images/article/'.$latest_mapping->title_image) }}"
+                                                                                    src="{{ orcaImage('images/article/' . $latest_mapping->title_image, 'card') }}"
                                                                                     alt="{{ $latest_mapping->title }}"
                                                                                     class="image"
                                                                                 />
@@ -496,7 +496,7 @@ if (Auth::check()) {
                                                                         <div class="card has-full-image small-shadow rounded parent">
                                                                             <div class="image-wrapper hover-up-down">
                                                                                 <img
-                                                                                    src="{{ asset('images/article/'.$latest_infographic->title_image) }}"
+                                                                                    src="{{ orcaImage('images/article/' . $latest_infographic->title_image, 'card') }}"
                                                                                     alt="{{ $latest_infographic->title }}"
                                                                                     class="image"
                                                                                 />
