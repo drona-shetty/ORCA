@@ -237,7 +237,7 @@
         <figure class="mc-feature">
             <div class="mc-feature-frame">
                 <a href="{{ asset('images/article/' . $article->title_image) }}" target="_blank" rel="noopener" aria-label="Open featured map in full size">
-                    <img src="{{ asset('images/article/' . $article->title_image) }}" alt="{{ $article->image_caption ?: $article->title }}" fetchpriority="high" decoding="async">
+                    <img src="{{ orcaImage('images/article/' . $article->title_image, 'original') }}" alt="{{ $article->image_caption ?: $article->title }}" fetchpriority="high" decoding="async">
                 </a>
                 <div class="mc-feature-actions">
                     <a class="mc-feature-action" href="{{ asset('images/article/' . $article->title_image) }}" target="_blank" rel="noopener"><i class="fas fa-expand-alt"></i><span>Enlarge</span></a>
@@ -284,7 +284,7 @@
                                 class="mc-author-avatar"
                                 rel="author">
                                     <img
-                                        src="{{ asset('images/author/' . $author->meta->avatar) }}"
+                                        src="{{ orcaImage('images/author/' . $author->meta->avatar, 'thumbnail') }}"
                                         alt="{{ $author->name }}"
                                         loading="lazy">
                                 </a>
@@ -332,7 +332,7 @@
                     @foreach($relatedArticles as $related)
                         <article class="mc-related-card">
                             <a class="mc-related-card-image" href="{{ $related->frontend_url }}">
-                                <x-webp-image src="images/article/{!! $related->title_image !!}" alt="{{ $related->title }}" loading="lazy" />
+                                <img src="{{ orcaImage('images/article/' . $related->title_image, 'card') }}" alt="{{ $related->title }}" loading="lazy" decoding="async">
                             </a>
                             <div class="mc-related-card-body">
                                 <span class="mc-related-date">{{ optional($related->created_at)->format('j F Y') }}</span>

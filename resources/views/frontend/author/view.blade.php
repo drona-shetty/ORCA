@@ -30,7 +30,7 @@
         "@type": "Person",
         "name": "{{ $user->name }}",
         "description": "{{ \Illuminate\Support\Str::limit(strip_tags($user_meta->about), 160) }}",
-        "image": "{{ asset('images/author/' . $user_meta->avatar) }}",
+        "image": "{{ orcaImage('images/author/' . $user_meta->avatar, 'thumbnail') }}",
         "jobTitle": "Author",
         "worksFor": {
             "@type": "Organization",
@@ -133,7 +133,7 @@
                             </span>
 
                             <div class="image-wrapper rounded-top hover-zoom">
-                                <x-webp-image src="{{ asset('images/article/' . $article->title_image) }}"
+                                <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                     alt="{{ $article->title }}" class="image" loading="lazy" />
                             </div>
 
