@@ -264,7 +264,7 @@
                                     <div class="comment-author">
 
                                         <div class="author-photo">
-                                            <img src="{{ asset('images/author') }}/{{ $author_meta->avatar }}"
+                                            <img src="{{ orcaImage('images/author/' . $author_meta->avatar, 'thumbnail') }} }}"
                                                 class="image shadow" alt="{{ $author->name }}">
                                         </div>
 

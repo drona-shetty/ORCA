@@ -61,7 +61,7 @@
                                     </div>
                                 </div>
                                 <div class="editorial-poster-image">
-                                    <img src="{{ asset('images/article/' . $article->title_image) }}"
+                                    <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                          alt="{{ $article->title }}"
                                          loading="lazy"
                                          decoding="async">
@@ -105,7 +105,7 @@
                         class="cicm-article-link">
                             <div class="cicm-article-image">
                                 <img
-                                    src="{{ asset('images/article/' . $cicmArticle->title_image) }}"
+                                    src="{{ orcaImage('images/article/' . $cicmArticle->title_image, 'card') }}"
                                     alt="{{ $cicmArticle->title }}"
                                     loading="lazy"
                                     decoding="async"
@@ -200,7 +200,7 @@
                     <div class="secondary-feature-image">
                         <a href="{{ $secondaryFeaturedArticle->frontend_url }}">
                             <img
-                                src="{{ asset('images/article/' . $secondaryFeaturedArticle->title_image) }}"
+                                src="{{ orcaImage('images/article/' . $secondaryFeaturedArticle->title_image, 'original') }}"
                                 alt="{{ $secondaryFeaturedArticle->title }}"
                                 loading="lazy"
                                 decoding="async"
@@ -275,7 +275,7 @@
                                     <a href="{{ $article->frontend_url }}"
                                     class="orca-publication-image">
                                         <img
-                                            src="{{ asset('images/article/' . $article->title_image) }}"
+                                            src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                             alt="{{ $article->title }}"
                                             loading="lazy">
                                         <span class="orca-publication-overlay"></span>
@@ -359,7 +359,7 @@
                                     <a href="{{ $article->frontend_url }}"
                                     class="orca-publication-image">
                                         <img
-                                            src="{{ asset('images/article/' . $article->title_image) }}"
+                                            src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
                                             alt="{{ $article->title }}"
                                             loading="lazy">
                                         <span class="orca-publication-overlay"></span>
