@@ -3,7 +3,7 @@
 @section('title', $article->title)
 @section('meta_keywords', $article->keywords)
 @section('meta_description', $article->introduction)
-@section('og_image', asset('images/article/' . $article->title_image))
+@section('og_image', orcaImage('images/article/' . $article->title_image, 'original'))
 
 @section('meta')
     {{-- =========================================
@@ -139,7 +139,7 @@
                                     <article class="orca-speaker-card">
                                         <a href="{{ $speakerProfileUrl }}" class="orca-speaker-avatar-link" aria-label="View {{ $speaker->name }}'s profile">
                                             @if($speaker->meta && $speaker->meta->avatar)
-                                                <img class="orca-speaker-image" src="{{ asset('images/author/' . $speaker->meta->avatar) }}" alt="{{ $speaker->name }}" loading="lazy">
+                                                <img class="orca-speaker-image" src="{{ orcaImage('images/author/' . $speaker->meta->avatar, 'thumbnail') }}" alt="{{ $speaker->name }}" loading="lazy">
                                             @else
                                                 <span class="orca-speaker-placeholder" aria-hidden="true">
                                                     <i class="fa-regular fa-user"></i>

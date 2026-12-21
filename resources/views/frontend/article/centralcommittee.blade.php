@@ -3,7 +3,7 @@
 @section('title', $article->title)
 @section('meta_keywords', $article->keywords)
 @section('meta_description', $article->introduction)
-@section('og_image', asset('images/article/' . $article->title_image))
+@section('og_image', orcaImage('images/article/' . $article->title_image, 'original'))
 
 @section('meta')
     {{-- =========================================
@@ -222,7 +222,7 @@
             </div>
 
             <div class="image-wrapper">
-                <x-webp-image src="{{ asset('images/article/' . $article->title_image) }}" class="image vh-100 fit-cover"
+                <img src="{{ asset('images/article/' . $article->title_image) }}" class="image vh-100 fit-cover"
                     alt="{{ $article->title }}" />
             </div>
 
@@ -261,7 +261,7 @@
                                     <div class="comment-author">
 
                                         <div class="author-photo">
-                                            <img src="{{ asset('images/author') }}/{{ $author_meta->avatar }}"
+                                            <img src="{{ orcaImage('images/author/' . $author_meta->avatar, 'thumbnail') }} }}"
                                                 class="image shadow" alt="{{ $author->name }}">
                                         </div>
 
