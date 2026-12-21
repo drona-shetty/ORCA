@@ -8,8 +8,8 @@
             class="author-directory-card">
 
             <div class="author-avatar">
-                <x-webp-image
-                    src="{{ asset('images/author') }}/{{ $author_meta->avatar }}"
+                <img
+                    src="{{ orcaImage('images/author/' . $author_meta->avatar, 'thumbnail') }}"
                     alt="Portrait of {{ $user->name }} – ORCA Contributor"
                     class="author-avatar-image" />
             </div>
