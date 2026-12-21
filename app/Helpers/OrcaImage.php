@@ -121,11 +121,10 @@ if (!function_exists('orcaImage')) {
                 );
             }
 
-            $image->encode($format, $quality);
-
+            // Save using the explicit format because the temporary filename ends in .tmp.
             // Write to a temporary file, validate it, then publish atomically.
             $temporaryPath = $cachePath . '.' . getmypid() . '.' . uniqid('', true) . '.tmp';
-            $image->save($temporaryPath);
+            $image->save($temporaryPath, $quality, $format);
 
             if (!is_file($temporaryPath) || @filesize($temporaryPath) <= 0 || !@getimagesize($temporaryPath)) {
                 throw new \RuntimeException('Generated image cache is missing or invalid.');
