@@ -9,6 +9,9 @@
     $cicmArticles = collect($articles ?? []);
     $featured = $cicmArticles->first();
     $archiveArticles = $cicmArticles->values();
+    $pdfArchive = $archiveArticles->groupBy(function ($article) {
+        return \\Carbon\\Carbon::parse($article->created_at)->format('F Y');
+    });
     $editorialTeam = $users ?? collect();
     $years = $archiveArticles->map(function ($article) {
         return \Carbon\Carbon::parse($article->created_at)->format('Y');
@@ -311,34 +314,21 @@
             </div>
 
             <div class="cicm-pdf-list">
-                @php
-                    $pdfStart = \Carbon\Carbon::create(2025, 12, 31);
-                    $pdfEnd = \Carbon\Carbon::create(2021, 7, 19);
-                    $pdfMonth = $pdfStart->copy()->startOfMonth();
-                @endphp
-                @while ($pdfMonth->greaterThanOrEqualTo($pdfEnd->copy()->startOfMonth()))
-                    @php
-                        $monthStart = $pdfMonth->copy()->startOfMonth();
-                        $monthEnd = $pdfMonth->copy()->endOfMonth();
-                        $firstDay = $monthStart->equalTo($pdfEnd->copy()->startOfMonth()) ? $pdfEnd->day : 1;
-                        $lastDay = $monthEnd->equalTo($pdfStart->copy()->startOfMonth()) ? $pdfStart->day : $monthEnd->day;
-                    @endphp
+                @forelse ($pdfArchive as $month => $monthArticles)
                     <details class="cicm-pdf-month">
-                        <summary>{{ $pdfMonth->format('F Y') }}</summary>
+                        <summary>{{ $month }}</summary>
                         <div class="cicm-pdf-days">
-                            @for ($day = $lastDay; $day >= $firstDay; $day--)
-                                @php
-                                    $pdfDate = $pdfMonth->copy()->day($day);
-                                    $pdfName = $pdfDate->format('d.m.y') . '.pdf';
-                                @endphp
-                                <a href="{{ asset('images/cicmpdf/' . $pdfName) }}" target="_blank" rel="noopener">
-                                    <span>{{ $pdfDate->format('d M Y') }}</span><i class="fa-solid fa-download"></i>
+                            @foreach ($monthArticles as $pdfArticle)
+                                <a href="{{ route('cicm.pdf', $pdfArticle->id) }}">
+                                    <span>{{ \\Carbon\\Carbon::parse($pdfArticle->created_at)->format('d M Y') }}</span>
+                                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
                                 </a>
-                            @endfor
+                            @endforeach
                         </div>
                     </details>
-                    @php $pdfMonth->subMonth(); @endphp
-                @endwhile
+                @empty
+                    <p class="cicm-empty">No CiCM PDF editions are available yet.</p>
+                @endforelse
             </div>
         </div>
     </section>
