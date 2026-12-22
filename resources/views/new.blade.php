@@ -255,172 +255,147 @@
         </div>
     </section>
 
-    <!-- Latest Publications -->
-    <section class="orca-publications-section">
+    <!-- Latest Publications: editorial lead story and supporting research -->
+    <section class="orca-latest-editorial-section">
         <div class="container">
-            <!-- Section Heading -->
-            <div class="orca-publications-heading">
-                <span class="orca-section-eyebrow">Explore Our Research</span>
-                <h2>Latest Publications</h2>
-                <p>Explore our latest research and analysis on China and Asia.</p>
+            <div class="orca-editorial-section-heading">
+                <h2>Latest</h2>
             </div>
-            <!-- Publications Slider -->
-            <div class="orca-publications-slider-wrapper">
 
-                <div class="swiper orca-publications-swiper">
-                    <div class="swiper-wrapper">
-                        @forelse ($latestPublications as $article)
-                            <div class="swiper-slide">
-                                <article class="orca-publication-card">
-                                    <a href="{{ $article->frontend_url }}"
-                                    class="orca-publication-image">
-                                        <img
-                                            src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
-                                            alt="{{ $article->title }}"
-                                            loading="lazy">
-                                        <span class="orca-publication-overlay"></span>
-                                    </a>
+            @if($latestPublications->isNotEmpty())
+                @php
+                    $latestLead = $latestPublications->get(0);
+                    $latestSecondary = $latestPublications->get(1);
+                    $latestSideArticles = $latestPublications->slice(2, 2);
+                @endphp
+                <div class="orca-latest-editorial-grid">
+                    @if($latestLead)
+                        <article class="latest-editorial-lead">
+                            <h3><a href="{{ $latestLead->frontend_url }}">{{ $latestLead->title }}</a></h3>
+                            <div class="latest-editorial-meta">
+                                <time datetime="{{ $latestLead->created_at->toDateString() }}">{{ $latestLead->created_at->format('m.d.Y') }}</time>
+                                @if($latestLead->authors->isNotEmpty())
+                                    <span>{{ $latestLead->authors->pluck('name')->join(', ') }}</span>
+                                @endif
+                            </div>
+                            <a class="latest-editorial-image" href="{{ $latestLead->frontend_url }}">
+                                @if($latestLead->articleCategory)
+                                    <span class="latest-editorial-category">{{ $latestLead->articleCategory->category }}</span>
+                                @endif
+                                <img src="{{ orcaImage('images/article/' . $latestLead->title_image, 'original') }}" alt="{{ $latestLead->title }}" loading="lazy" decoding="async">
+                            </a>
+                        </article>
+                    @endif
 
-                                    <div class="orca-publication-content">
-                                        @if ($article->articleCategory)
-                                            <a href="{{ url('/category/' . $article->articleCategory->slug) }}">
-                                                <span class="orca-publication-category">
-                                                    {{ $article->articleCategory->category }}
-                                                </span>
-                                            </a>
+                    @if($latestSecondary)
+                        <article class="latest-editorial-secondary">
+                            <h3><a href="{{ $latestSecondary->frontend_url }}">{{ $latestSecondary->title }}</a></h3>
+                            <div class="latest-editorial-meta">
+                                <time datetime="{{ $latestSecondary->created_at->toDateString() }}">{{ $latestSecondary->created_at->format('m.d.Y') }}</time>
+                                @if($latestSecondary->authors->isNotEmpty())
+                                    <span>{{ $latestSecondary->authors->pluck('name')->join(', ') }}</span>
+                                @endif
+                            </div>
+                            <a class="latest-editorial-image" href="{{ $latestSecondary->frontend_url }}">
+                                @if($latestSecondary->articleCategory)
+                                    <span class="latest-editorial-category">{{ $latestSecondary->articleCategory->category }}</span>
+                                @endif
+                                <img src="{{ orcaImage('images/article/' . $latestSecondary->title_image, 'original') }}" alt="{{ $latestSecondary->title }}" loading="lazy" decoding="async">
+                            </a>
+                        </article>
+                    @endif
+
+                    <div class="latest-editorial-list">
+                        @foreach($latestSideArticles as $article)
+                            <article class="latest-editorial-list-item">
+                                <a class="latest-editorial-list-image" href="{{ $article->frontend_url }}">
+                                    @if($article->articleCategory)
+                                        <span class="latest-editorial-category">{{ $article->articleCategory->category }}</span>
+                                    @endif
+                                    <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy" decoding="async">
+                                </a>
+                                <div class="latest-editorial-list-copy">
+                                    <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
+                                    <div class="latest-editorial-meta">
+                                        <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('m.d.Y') }}</time>
+                                        @if($article->authors->isNotEmpty())
+                                            <span>{{ $article->authors->pluck('name')->join(', ') }}</span>
                                         @endif
-
-                                        <h3>
-                                            <a href="{{ $article->frontend_url }}">
-                                                {{ $article->title }}
-                                            </a>
-                                        </h3>
-
-                                        @if ($article->subtitle)
-                                            <p>{{ $article->subtitle }}</p>
-                                        @endif
-
-                                        <div class="orca-publication-meta">
-                                            @if ($article->authors->isNotEmpty())
-                                                <span>
-                                                    <i class="fas fa-user-edit"></i>
-                                                    {{ $article->authors->pluck('name')->join(', ') }}
-                                                </span>
-                                            @endif
-
-                                            <span>
-                                                <i class="far fa-calendar-alt"></i>
-                                                {{ $article->created_at->format('F j, Y') }}
-                                            </span>
-                                        </div>
                                     </div>
-                                </article>
-                            </div>
-                        @empty
-                            <div class="swiper-slide">
-                                <p class="text-white">No publications available at the moment.</p>
-                            </div>
-                        @endforelse
+                                </div>
+                            </article>
+                        @endforeach
                     </div>
                 </div>
-
-                <!-- Side Navigation -->
-                <button type="button" class="orca-publications-prev slider-side-arrow" aria-label="Previous publications">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-
-                <button type="button" class="orca-publications-next slider-side-arrow" aria-label="Next publications">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-
-            </div>
-
-            <!-- Pagination -->
-            <div class="orca-publications-pagination"></div>
+            @else
+                <p class="latest-editorial-empty">No publications available at the moment.</p>
+            @endif
         </div>
     </section>
 
-    <!-- Latest Issue Briefs -->
-    <section class="orca-publications-section orca-issue-briefs-section">
+    <!-- Issue Briefs: three-column editorial feature layout -->
+    <section class="orca-issue-briefs-editorial">
         <div class="container">
-            <!-- Section Heading -->
-            <div class="orca-publications-heading">
-                <span class="orca-section-eyebrow">Research & Analysis</span>
+            <div class="orca-editorial-section-heading">
                 <h2>Issue Briefs</h2>
             </div>
-            <!-- Issue Briefs Slider -->
-            <div class="orca-publications-slider-wrapper">
 
-                <div class="swiper orca-issue-briefs-swiper">
-                    <div class="swiper-wrapper">
-                        @forelse ($latestIssueBriefs as $article)
-                            <div class="swiper-slide">
-                                <article class="orca-publication-card">
-                                    <a href="{{ $article->frontend_url }}"
-                                    class="orca-publication-image">
-                                        <img
-                                            src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
-                                            alt="{{ $article->title }}"
-                                            loading="lazy">
-                                        <span class="orca-publication-overlay"></span>
-                                    </a>
+            @if($latestIssueBriefs->isNotEmpty())
+                @php
+                    $issueLeft = $latestIssueBriefs->slice(0, 2);
+                    $issueFeature = $latestIssueBriefs->get(2);
+                    $issueRight = $latestIssueBriefs->slice(3, 2);
+                @endphp
+                <div class="issue-briefs-editorial-grid">
+                    <div class="issue-briefs-side issue-briefs-left">
+                        @foreach($issueLeft as $article)
+                            <article class="issue-brief-side-card">
+                                <a class="issue-brief-side-image" href="{{ $article->frontend_url }}">
+                                    <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy" decoding="async">
+                                </a>
+                                @if($article->articleCategory)
+                                    <span class="issue-brief-kicker">{{ $article->articleCategory->category }}</span>
+                                @endif
+                                <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
+                                <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('M d, Y') }}</time>
+                            </article>
+                        @endforeach
+                    </div>
 
-                                    <div class="orca-publication-content">
-                                        @if ($article->articleCategory)
-                                            <a href="{{ url('/category/' . $article->articleCategory->slug) }}">
-                                                <span class="orca-publication-category">
-                                                    {{ $article->articleCategory->category }}
-                                                </span>
-                                            </a>
-                                        @endif
+                    @if($issueFeature)
+                        <article class="issue-brief-feature">
+                            <a class="issue-brief-feature-image" href="{{ $issueFeature->frontend_url }}">
+                                <img src="{{ orcaImage('images/article/' . $issueFeature->title_image, 'original') }}" alt="{{ $issueFeature->title }}" loading="lazy" decoding="async">
+                            </a>
+                            @if($issueFeature->articleCategory)
+                                <span class="issue-brief-kicker">{{ $issueFeature->articleCategory->category }}</span>
+                            @endif
+                            <h2><a href="{{ $issueFeature->frontend_url }}">{{ $issueFeature->title }}</a></h2>
+                            @if($issueFeature->subtitle)
+                                <p>{{ $issueFeature->subtitle }}</p>
+                            @endif
+                            <time datetime="{{ $issueFeature->created_at->toDateString() }}">{{ $issueFeature->created_at->format('M d, Y') }}</time>
+                        </article>
+                    @endif
 
-                                        <h3>
-                                            <a href="{{ $article->frontend_url }}">
-                                                {{ $article->title }}
-                                            </a>
-                                        </h3>
-
-                                        @if ($article->subtitle)
-                                            <p>{{ $article->subtitle }}</p>
-                                        @endif
-
-                                        <div class="orca-publication-meta">
-                                            @if ($article->authors->isNotEmpty())
-                                                <span>
-                                                    <i class="fas fa-user-edit"></i>
-                                                    {{ $article->authors->pluck('name')->join(', ') }}
-                                                </span>
-                                            @endif
-
-                                            <span>
-                                                <i class="far fa-calendar-alt"></i>
-                                                {{ $article->created_at->format('F j, Y') }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-                        @empty
-                            <div class="swiper-slide">
-                                <p class="text-white">No Issue Briefs available at the moment.</p>
-                            </div>
-                        @endforelse
+                    <div class="issue-briefs-side issue-briefs-right">
+                        @foreach($issueRight as $article)
+                            <article class="issue-brief-side-card">
+                                <a class="issue-brief-side-image" href="{{ $article->frontend_url }}">
+                                    <img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy" decoding="async">
+                                </a>
+                                @if($article->articleCategory)
+                                    <span class="issue-brief-kicker">{{ $article->articleCategory->category }}</span>
+                                @endif
+                                <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
+                                <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('M d, Y') }}</time>
+                            </article>
+                        @endforeach
                     </div>
                 </div>
-
-                <!-- Side Navigation -->
-                <button type="button" class="orca-issue-briefs-prev slider-side-arrow" aria-label="Previous issue briefs">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-
-                <button type="button" class="orca-issue-briefs-next slider-side-arrow" aria-label="Next issue briefs">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-
-            </div>
-
-            <!-- Pagination -->
-            <div class="orca-issue-briefs-pagination"></div>
+            @else
+                <p class="issue-brief-empty">No Issue Briefs available at the moment.</p>
+            @endif
         </div>
     </section>
 
@@ -679,7 +654,6 @@
                 grid-template-columns:minmax(0,1fr) !important;
                 gap:17px !important;
             }
-            .orca-home-hero .hero-video-title { font-size:13px !important; }
         }
     </style>
 
