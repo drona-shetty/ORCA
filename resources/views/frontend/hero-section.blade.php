@@ -45,10 +45,6 @@
                                 <span class="meta-divider"></span>
                                 <span>{{ $featuredArticle->read_time }} min read</span>
                             @endif
-                            <span class="featured-read-more">
-                                Read Article
-                                <i class="fas fa-arrow-right"></i>
-                            </span>
                         </div>
                     </div>
                 </a>
@@ -97,7 +93,6 @@
                         @foreach($supportingResearchArticles as $index => $article)
                             <article class="latest-research-item">
                                 <a href="{{ $article->frontend_url }}" class="latest-research-item-link">
-                                    <span class="latest-research-number">{{ str_pad($index + 2, 2, '0', STR_PAD_LEFT) }}</span>
                                     <div class="latest-research-item-copy">
                                         @if($article->articleCategory)
                                             <span class="latest-research-item-category">{{ $article->articleCategory->category }}</span>
