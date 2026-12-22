@@ -145,7 +145,6 @@
                 <div class="podcast-feature">
                     <div class="cicm-podcast-heading">
                         <div>
-                            <span class="section-eyebrow">Listen & Discover</span>
                             <h2>ORCA Files Podcast</h2>
                         </div>
                         <span class="section-heading-line"></span>
@@ -210,7 +209,13 @@
                             <div class="latest-editorial-meta">
                                 <time datetime="{{ $latestLead->created_at->toDateString() }}">{{ $latestLead->created_at->format('m.d.Y') }}</time>
                                 @if($latestLead->authors->isNotEmpty())
-                                    <span>{{ $latestLead->authors->pluck('name')->join(', ') }}</span>
+                                    <span>@foreach($latestLead->authors as $author)
+                                            @if($author->meta && $author->meta->slug)
+                                                <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                            @else
+                                                {{ $author->name }}@if(!$loop->last), @endif
+                                            @endif
+                                        @endforeach</span>
                                 @endif
                             </div>
                             <a class="latest-editorial-image" href="{{ $latestLead->frontend_url }}">
@@ -228,7 +233,13 @@
                             <div class="latest-editorial-meta">
                                 <time datetime="{{ $latestSecondary->created_at->toDateString() }}">{{ $latestSecondary->created_at->format('m.d.Y') }}</time>
                                 @if($latestSecondary->authors->isNotEmpty())
-                                    <span>{{ $latestSecondary->authors->pluck('name')->join(', ') }}</span>
+                                    <span>@foreach($latestSecondary->authors as $author)
+                                            @if($author->meta && $author->meta->slug)
+                                                <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                            @else
+                                                {{ $author->name }}@if(!$loop->last), @endif
+                                            @endif
+                                        @endforeach</span>
                                 @endif
                             </div>
                             <a class="latest-editorial-image" href="{{ $latestSecondary->frontend_url }}">
@@ -254,7 +265,13 @@
                                     <div class="latest-editorial-meta">
                                         <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('m.d.Y') }}</time>
                                         @if($article->authors->isNotEmpty())
-                                            <span>{{ $article->authors->pluck('name')->join(', ') }}</span>
+                                            <span>@foreach($article->authors as $author)
+                                            @if($author->meta && $author->meta->slug)
+                                                <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                            @else
+                                                {{ $author->name }}@if(!$loop->last), @endif
+                                            @endif
+                                        @endforeach</span>
                                         @endif
                                     </div>
                                 </div>
@@ -357,6 +374,17 @@
                                 @endif
                                 <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
                                 <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('M d, Y') }}</time>
+                                @if($article->authors->isNotEmpty())
+                                    <span class="issue-brief-authors">
+                                        @foreach($article->authors as $author)
+                                            @if($author->meta && $author->meta->slug)
+                                                <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                            @else
+                                                {{ $author->name }}@if(!$loop->last), @endif
+                                            @endif
+                                        @endforeach
+                                    </span>
+                                @endif
                             </article>
                         @endforeach
                     </div>
@@ -374,6 +402,17 @@
                                 <p>{{ $issueFeature->subtitle }}</p>
                             @endif
                             <time datetime="{{ $issueFeature->created_at->toDateString() }}">{{ $issueFeature->created_at->format('M d, Y') }}</time>
+                            @if($issueFeature->authors->isNotEmpty())
+                                <span class="issue-brief-authors">
+                                    @foreach($issueFeature->authors as $author)
+                                        @if($author->meta && $author->meta->slug)
+                                            <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                        @else
+                                            {{ $author->name }}@if(!$loop->last), @endif
+                                        @endif
+                                    @endforeach
+                                </span>
+                            @endif
                         </article>
                     @endif
 
@@ -388,6 +427,17 @@
                                 @endif
                                 <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
                                 <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('M d, Y') }}</time>
+                                @if($article->authors->isNotEmpty())
+                                    <span class="issue-brief-authors">
+                                        @foreach($article->authors as $author)
+                                            @if($author->meta && $author->meta->slug)
+                                                <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                            @else
+                                                {{ $author->name }}@if(!$loop->last), @endif
+                                            @endif
+                                        @endforeach
+                                    </span>
+                                @endif
                             </article>
                         @endforeach
                     </div>
