@@ -1,6 +1,6 @@
 {{-- Homepage hero: featured article with a compact latest-research rail --}}
 <section class="orca-home-hero">
-    <div class="orca-hero-container">
+    <div class="orca-hero-container{{ isset($homepageVideos) && $homepageVideos->isNotEmpty() ? ' has-homepage-videos' : '' }}">
         <div class="hero-featured">
             @if($featuredArticle)
                 <article class="hero-featured-story">
