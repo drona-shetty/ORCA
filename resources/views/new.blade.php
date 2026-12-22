@@ -307,11 +307,7 @@
                     </div>
 
                     {{-- RIGHT: ARTICLE DETAILS --}}
-                    <div class="secondary-feature-content">
-                        <span class="secondary-feature-eyebrow">
-                            Featured Perspective
-                        </span>
-                        @if($secondaryFeaturedArticle->articleCategory)
+                    <div class="secondary-feature-content">@if($secondaryFeaturedArticle->articleCategory)
                             <a href="{{ url('/category/' . $secondaryFeaturedArticle->articleCategory->slug) }}">
                                 <span class="secondary-feature-category">
                                     {{ $secondaryFeaturedArticle->articleCategory->category }}
