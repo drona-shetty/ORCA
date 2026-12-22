@@ -3402,14 +3402,9 @@ body {
 }
 
 
-/* Homepage refinements: remove the featured underline and let Swiper
-   size the centred editorial carousel (two cards on either side). */
+/* Keep the featured content underline removed. */
 .orca-home-hero .hero-featured .featured-content {
     border-bottom: 0 !important;
-}
-.orca-editorial-section .orca-editorial-swiper .swiper-slide {
-    width: auto;
-    min-width: 0;
 }
 
 
