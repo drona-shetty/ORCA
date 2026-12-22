@@ -6,6 +6,8 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\File;
 use DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -518,6 +520,41 @@ class ArticleController extends Controller
             ->paginate(5);
 
         return view('frontend.loadmore', compact('articles'));
+    }
+
+    /**
+     * Download a CiCM edition as a cached PDF.
+     * Generate the PDF only when the cached file is missing.
+     */
+    public function cicmPdf($id)
+    {
+        $article = Article::with(['authors.meta', 'articleCategory'])->findOrFail($id);
+
+        abort_unless(optional($article->articleCategory)->slug === 'cicm', 404);
+
+        $directory = storage_path('app/public/cicmpdf');
+        $pdfPath = $directory . DIRECTORY_SEPARATOR . $article->id . '.pdf';
+
+        if (!File::exists($pdfPath)) {
+            File::ensureDirectoryExists($directory);
+
+            $pdf = Pdf::loadView('frontend.pdf.cicm', compact('article'))
+                ->setPaper('a4', 'portrait')
+                ->setOptions([
+                    'isHtml5ParserEnabled' => true,
+                    'isRemoteEnabled' => false,
+                    'chroot' => [public_path(), storage_path()],
+                    'defaultFont' => 'DejaVu Sans',
+                ]);
+
+            $pdf->save($pdfPath);
+        }
+
+        return response()->download(
+            $pdfPath,
+            Str::slug($article->title ?: 'cicm-edition') . '.pdf',
+            ['Content-Type' => 'application/pdf']
+        );
     }
 
     public function pdfCounter(Request $request)
