@@ -32,7 +32,17 @@
                             <span>{{ $featuredArticle->created_at->format('d M Y') }}</span>
                             @if($featuredArticle->authors->isNotEmpty())
                                 <span class="hero-meta-divider"></span>
-                                <span>{{ $featuredArticle->authors->pluck('name')->join(', ') }}</span>
+                                @if($featuredArticle->authors->isNotEmpty())
+                                <span class="hero-meta-authors">
+                                    @foreach($featuredArticle->authors as $author)
+                                        @if($author->meta && $author->meta->slug)
+                                            <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                        @else
+                                            {{ $author->name }}@if(!$loop->last), @endif
+                                        @endif
+                                    @endforeach
+                                </span>
+                            @endif
                             @endif
                         </div>
                     </div>
@@ -61,7 +71,17 @@
                         <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('d.m.Y') }}</time>
                         @if($article->authors->isNotEmpty())
                             <span class="hero-meta-divider"></span>
-                            <span>{{ $article->authors->pluck('name')->join(', ') }}</span>
+                            @if($article->authors->isNotEmpty())
+                                <span class="hero-meta-authors">
+                                    @foreach($article->authors as $author)
+                                        @if($author->meta && $author->meta->slug)
+                                            <a href="{{ url('/author/' . $author->meta->slug) }}">{{ $author->name }}</a>@if(!$loop->last), @endif
+                                        @else
+                                            {{ $author->name }}@if(!$loop->last), @endif
+                                        @endif
+                                    @endforeach
+                                </span>
+                            @endif
                         @endif
                         </div>
                     </div>
