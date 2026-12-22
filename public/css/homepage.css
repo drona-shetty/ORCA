@@ -2944,3 +2944,45 @@
         width: 96px;
     }
 }
+
+
+/* CICM section: restore the original dark editorial treatment. */
+.orca-cicm-podcast-section { background:#172638 !important; color:#f5f6f8 !important; }
+.orca-cicm-podcast-section .cicm-podcast-heading { border-bottom-color:rgba(255,255,255,.35); }
+.orca-cicm-podcast-section .cicm-podcast-heading h2,
+.orca-cicm-podcast-section .podcast-intro h3,
+.orca-cicm-podcast-section .cicm-article-content h3 { color:#fff !important; }
+.orca-cicm-podcast-section .cicm-article-content p,
+.orca-cicm-podcast-section .podcast-intro p { color:#d0d7df !important; }
+.orca-cicm-podcast-section .cicm-article-meta { color:#b8c2ce !important; }
+.orca-cicm-podcast-section .cicm-category-label,
+.orca-cicm-podcast-section .podcast-label { color:#ff777b !important; }
+.orca-cicm-podcast-section .section-heading-line,
+.orca-cicm-podcast-section .meta-dot { background:#e31f24; }
+.orca-cicm-podcast-section .cicm-explore-button { background:#e31f24; color:#fff !important; }
+.orca-cicm-podcast-section .cicm-explore-button:hover { background:#fff; color:#172638 !important; }
+.orca-cicm-podcast-section .cicm-empty,
+.orca-cicm-podcast-section .podcast-empty { background:rgba(255,255,255,.08); color:#d0d7df; }
+
+/* Keep the hero clear of the navigation on desktop and mobile. */
+.orca-home-hero { padding-top:65px !important; }
+@media (max-width:767px) {
+ .orca-home-hero { padding:65px 0 38px !important; }
+ .orca-home-hero .orca-hero-container {
+  width:100%; min-width:0; grid-template-columns:minmax(0,1fr); gap:26px;
+  padding-left:18px; padding-right:18px; box-sizing:border-box;
+ }
+ .orca-home-hero .hero-featured, .orca-home-hero .hero-latest { min-width:0; width:100%; }
+ .orca-home-hero .hero-featured-image, .orca-home-hero .hero-featured-image img { width:100%; max-width:100%; }
+ .orca-home-hero .hero-latest { padding:22px 0 0; border-left:0; border-top:1px solid #d5d5d5; }
+ .orca-cicm-podcast-section { padding:42px 0 !important; }
+ .cicm-podcast-container { padding-left:18px; padding-right:18px; }
+ .cicm-podcast-grid { grid-template-columns:minmax(0,1fr); gap:38px; }
+ .cicm-article-image { aspect-ratio:16 / 9; }
+ .cicm-article-content h3, .podcast-intro h3 { font-size:clamp(19px,5vw,22px); }
+ .cicm-article-content p, .podcast-intro p { overflow-wrap:anywhere; }
+ .podcast-embed iframe { max-width:100%; }
+}
+@media (max-width:380px) {
+ .orca-home-hero .orca-hero-container, .cicm-podcast-container { padding-left:15px; padding-right:15px; }
+}
