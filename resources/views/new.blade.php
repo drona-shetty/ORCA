@@ -191,70 +191,6 @@
         </div>
     </section>
 
-    <!-- Secondary Featured Article -->
-    <section class="orca-secondary-feature">
-        <div class="secondary-feature-container">
-            @if($secondaryFeaturedArticle)
-                <div class="secondary-feature-grid">
-                    {{-- LEFT: ARTICLE IMAGE --}}
-                    <div class="secondary-feature-image">
-                        <a href="{{ $secondaryFeaturedArticle->frontend_url }}">
-                            <img
-                                src="{{ orcaImage('images/article/' . $secondaryFeaturedArticle->title_image, 'original') }}"
-                                alt="{{ $secondaryFeaturedArticle->title }}"
-                                loading="lazy"
-                                decoding="async"
-                            >
-                            <span class="secondary-feature-label">
-                                <span></span>
-                                Editor's Pick
-                            </span>
-                        </a>
-                    </div>
-
-                    {{-- RIGHT: ARTICLE DETAILS --}}
-                    <div class="secondary-feature-content">
-                        <span class="secondary-feature-eyebrow">
-                            Featured Perspective
-                        </span>
-                        @if($secondaryFeaturedArticle->articleCategory)
-                            <a href="{{ url('/category/' . $secondaryFeaturedArticle->articleCategory->slug) }}">
-                                <span class="secondary-feature-category">
-                                    {{ $secondaryFeaturedArticle->articleCategory->category }}
-                                </span>
-                            </a>
-                        @endif
-                        <h2><a style="color: black;" href="{{ $secondaryFeaturedArticle->frontend_url }}">
-                            {{ $secondaryFeaturedArticle->title }}
-                        </a></h2>
-                        @if($secondaryFeaturedArticle->subtitle)
-                            <p class="secondary-feature-description">
-                                {{ $secondaryFeaturedArticle->subtitle }}
-                            </p>
-                        @endif
-                        <div class="secondary-feature-meta">
-                            <span>
-                                <i class="far fa-calendar-alt"></i>
-                                {{ $secondaryFeaturedArticle->created_at->format('d M Y') }}
-                            </span>
-                            @if($secondaryFeaturedArticle->read_time)
-                                <span>
-                                    <i class="far fa-clock"></i>
-                                    {{ $secondaryFeaturedArticle->read_time }} min read
-                                </span>
-                            @endif
-                        </div>
-                        <a href="{{ $secondaryFeaturedArticle->frontend_url }}"
-                        class="secondary-feature-button">
-                            Read Full Article
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            @endif
-        </div>
-    </section>
-
     <!-- Latest Publications: editorial lead story and supporting research -->
     <section class="orca-latest-editorial-section">
         <div class="container">
@@ -329,6 +265,70 @@
                 </div>
             @else
                 <p class="latest-editorial-empty">No publications available at the moment.</p>
+            @endif
+        </div>
+    </section>
+
+    <!-- Secondary Featured Article -->
+    <section class="orca-secondary-feature">
+        <div class="secondary-feature-container">
+            @if($secondaryFeaturedArticle)
+                <div class="secondary-feature-grid">
+                    {{-- LEFT: ARTICLE IMAGE --}}
+                    <div class="secondary-feature-image">
+                        <a href="{{ $secondaryFeaturedArticle->frontend_url }}">
+                            <img
+                                src="{{ orcaImage('images/article/' . $secondaryFeaturedArticle->title_image, 'original') }}"
+                                alt="{{ $secondaryFeaturedArticle->title }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <span class="secondary-feature-label">
+                                <span></span>
+                                Editor's Pick
+                            </span>
+                        </a>
+                    </div>
+
+                    {{-- RIGHT: ARTICLE DETAILS --}}
+                    <div class="secondary-feature-content">
+                        <span class="secondary-feature-eyebrow">
+                            Featured Perspective
+                        </span>
+                        @if($secondaryFeaturedArticle->articleCategory)
+                            <a href="{{ url('/category/' . $secondaryFeaturedArticle->articleCategory->slug) }}">
+                                <span class="secondary-feature-category">
+                                    {{ $secondaryFeaturedArticle->articleCategory->category }}
+                                </span>
+                            </a>
+                        @endif
+                        <h2><a style="color: black;" href="{{ $secondaryFeaturedArticle->frontend_url }}">
+                            {{ $secondaryFeaturedArticle->title }}
+                        </a></h2>
+                        @if($secondaryFeaturedArticle->subtitle)
+                            <p class="secondary-feature-description">
+                                {{ $secondaryFeaturedArticle->subtitle }}
+                            </p>
+                        @endif
+                        <div class="secondary-feature-meta">
+                            <span>
+                                <i class="far fa-calendar-alt"></i>
+                                {{ $secondaryFeaturedArticle->created_at->format('d M Y') }}
+                            </span>
+                            @if($secondaryFeaturedArticle->read_time)
+                                <span>
+                                    <i class="far fa-clock"></i>
+                                    {{ $secondaryFeaturedArticle->read_time }} min read
+                                </span>
+                            @endif
+                        </div>
+                        <a href="{{ $secondaryFeaturedArticle->frontend_url }}"
+                        class="secondary-feature-button">
+                            Read Full Article
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
             @endif
         </div>
     </section>
