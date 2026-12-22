@@ -92,8 +92,7 @@ class HomepageController extends Controller
         // ==========================================
         // 1. FEATURED ARTICLE
         // ==========================================
-        $homepageSettings = HomepageContentSetting::with(['videoOne', 'videoTwo'])
-            ->find(1);
+        $homepageSettings = HomepageContentSetting::find(1);
 
         $featuredArticle = $homepageSettings && $homepageSettings->featured_article_id
             ? Article::select($articleColumns)
@@ -120,18 +119,7 @@ class HomepageController extends Controller
             ->take(4)
             ->get();
 
-        // ==========================================
-        // 3. HOMEPAGE VIDEOS
-        // ==========================================
-        $heroVideos = collect([
-            optional($homepageSettings)->videoOne,
-            optional($homepageSettings)->videoTwo,
-        ])->filter(function ($video) {
-            return $video && $video->is_active;
-        })->values();
-
-        // ==========================================
-        // 4. EDITORIAL CAROUSEL ARTICLES
+        // ==========================================\n        // 3. EDITORIAL CAROUSEL ARTICLES
         // ==========================================
         // Latest 5 articles from category 38
         $category38Articles = Article::select($articleColumns)
@@ -221,7 +209,6 @@ class HomepageController extends Controller
         return view('new', compact(
             'featuredArticle',
             'latestCategoryArticles',
-            'heroVideos',
             'carouselArticles',
             'cicmArticle',
             'latestPodcast',
