@@ -2,11 +2,6 @@
 <section class="orca-home-hero">
     <div class="orca-hero-container">
         <div class="hero-featured">
-            <div class="hero-section-heading">
-                <h2>Featured</h2>
-                <span class="hero-heading-line"></span>
-            </div>
-
             @if($featuredArticle)
                 <article class="hero-featured-story">
                     <a href="{{ $featuredArticle->frontend_url }}" class="hero-featured-image">
@@ -90,5 +85,43 @@
                 <div class="hero-empty">No latest research available.</div>
             @endforelse
         </aside>
+
+        @if(isset($homepageVideos) && $homepageVideos->isNotEmpty())
+            <aside class="hero-videos">
+                <div class="hero-section-heading">
+                    <h2>Videos</h2>
+                </div>
+                <div class="hero-video-list">
+                    @foreach($homepageVideos as $video)
+                        <article class="hero-video-item">
+                            @if($video->source_type === 'upload' && $video->video_src)
+                                <div class="hero-video-frame hero-video-player">
+                                    <video controls preload="none" poster="{{ $video->thumbnail_src }}">
+                                        <source src="{{ $video->video_src }}">
+                                        Your browser does not support the video element.
+                                    </video>
+                                </div>
+                            @else
+                                <a class="hero-video-frame" href="{{ $video->video_src }}" target="_blank" rel="noopener noreferrer" aria-label="Watch {{ $video->title }}">
+                                    @if($video->thumbnail_src)
+                                        <img src="{{ $video->thumbnail_src }}" alt="{{ $video->title }}" loading="lazy" decoding="async">
+                                    @else
+                                        <span class="hero-video-placeholder"><i class="fas fa-play-circle"></i></span>
+                                    @endif
+                                    <span class="hero-video-play"><i class="fas fa-play"></i></span>
+                                </a>
+                            @endif
+                            <h3 class="hero-video-title">
+                                @if($video->source_type === 'upload')
+                                    {{ $video->title }}
+                                @else
+                                    <a href="{{ $video->video_src }}" target="_blank" rel="noopener noreferrer">{{ $video->title }}</a>
+                                @endif
+                            </h3>
+                        </article>
+                    @endforeach
+                </div>
+            </aside>
+        @endif
     </div>
 </section>
