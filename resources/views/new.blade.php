@@ -694,15 +694,16 @@
             if (!editorialSlides.length) return;
 
             new Swiper(editorialElement, {
-                slidesPerView: 'auto',
-                centeredSlides: true,
-                loop: editorialSlides.length > 2,
-                spaceBetween: -86,
-                speed: 850,
+                slidesPerView: 5,
+                centeredSlides: false,
+                loop: editorialSlides.length > 5,
+                loopAdditionalSlides: 5,
+                spaceBetween: 20,
+                speed: 700,
                 grabCursor: true,
                 watchSlidesProgress: true,
-                autoplay: editorialSlides.length > 2 ? {
-                    delay: 3200,
+                autoplay: editorialSlides.length > 5 ? {
+                    delay: 3000,
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true
                 } : false,
@@ -715,9 +716,9 @@
                     clickable: true
                 },
                 breakpoints: {
-                    0: { slidesPerView: 'auto', spaceBetween: -34 },
-                    768: { slidesPerView: 'auto', spaceBetween: -62 },
-                    1200: { slidesPerView: 'auto', spaceBetween: -86 }
+                    0: { slidesPerView: 1, spaceBetween: 14 },
+                    768: { slidesPerView: 3, spaceBetween: 18 },
+                    1200: { slidesPerView: 5, spaceBetween: 20 }
                 }
             });
         });
