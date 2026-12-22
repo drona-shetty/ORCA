@@ -3400,3 +3400,24 @@ body {
         border-bottom: 0 !important;
     }
 }
+
+
+/* Homepage refinements: remove the featured content underline and
+   cap the second-section editorial carousel at five visible cards. */
+.orca-home-hero .hero-featured .featured-content {
+    border-bottom: 0 !important;
+}
+.orca-editorial-section .orca-editorial-swiper .swiper-slide {
+    width: 20% !important;
+}
+@media (max-width: 1199px) {
+    .orca-editorial-section .orca-editorial-swiper .swiper-slide {
+        width: 33.3333% !important;
+    }
+}
+@media (max-width: 767px) {
+    .orca-editorial-section .orca-editorial-swiper .swiper-slide {
+        width: min(82vw, 330px) !important;
+        max-width: calc(100vw - 48px);
+    }
+}
