@@ -48,18 +48,22 @@
             </div>
             @forelse($latestCategoryArticles as $article)
                 <article class="hero-latest-item">
-                    @if($article->articleCategory)
-                        <a class="hero-latest-category" href="{{ url('/category/' . $article->articleCategory->slug) }}">
-                            {{ $article->articleCategory->category }}
-                        </a>
-                    @endif
-                    <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
-                    <div class="hero-latest-meta">
+                    <a class="hero-latest-image" href="{{ $article->frontend_url }}" tabindex="-1" aria-hidden="true">
+                        <img
+                            src="{{ orcaImage('images/article/' . $article->title_image, 'thumbnail') }}"
+                            alt=""
+                            loading="lazy"
+                            decoding="async">
+                    </a>
+                    <div class="hero-latest-copy">
+                        <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
+                        <div class="hero-latest-meta">
                         <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('d.m.Y') }}</time>
                         @if($article->authors->isNotEmpty())
                             <span class="hero-meta-divider"></span>
                             <span>{{ $article->authors->pluck('name')->join(', ') }}</span>
                         @endif
+                        </div>
                     </div>
                 </article>
             @empty
