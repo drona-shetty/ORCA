@@ -2589,3 +2589,317 @@
         border-top: 1px solid #d5d5d5;
     }
 }
+
+
+/* ==========================================================
+   HOMEPAGE HERO + EDITORIAL CAROUSEL — CONSOLIDATED
+   ========================================================== */
+
+/* Hero: one featured story and a compact research rail. */
+.orca-home-hero {
+    padding: 38px 0 44px !important;
+    background: #fff !important;
+}
+.orca-home-hero .orca-hero-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 12px;
+    display: grid !important;
+    grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr) !important;
+    grid-template-areas: "featured latest";
+    gap: 30px !important;
+    align-items: start !important;
+    box-sizing: border-box;
+}
+.orca-home-hero .hero-featured,
+.orca-home-hero .hero-latest {
+    min-width: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #171717 !important;
+}
+.orca-home-hero .hero-featured { grid-area: featured; padding: 0 !important; }
+.orca-home-hero .hero-latest {
+    grid-area: latest;
+    padding: 0 0 0 26px !important;
+    border-left: 1px solid #dedede !important;
+}
+.orca-home-hero .hero-section-heading {
+    display: flex;
+    align-items: center;
+    margin: 0 0 16px !important;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid #202020 !important;
+}
+.orca-home-hero .hero-section-heading h2 {
+    margin: 0;
+    color: #171717 !important;
+    font: 700 23px/1.2 Georgia, "Times New Roman", serif !important;
+}
+.orca-home-hero .hero-heading-line { display: none !important; }
+.orca-home-hero .hero-featured-story { display: flex; flex-direction: column; }
+.orca-home-hero .hero-featured-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8.2;
+    overflow: hidden;
+    background: #f1f1f1;
+}
+.orca-home-hero .hero-featured-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.orca-home-hero .hero-featured-image:hover img { transform: scale(1.025); }
+.orca-home-hero .hero-featured-copy { padding: 18px 0 0 !important; }
+.orca-home-hero .hero-category,
+.orca-home-hero .hero-latest-category {
+    color: #e31f24 !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+.orca-home-hero .hero-featured-copy .hero-category {
+    display: inline-block;
+    margin-bottom: 9px;
+}
+.orca-home-hero .featured-title {
+    margin: 0 0 12px !important;
+    color: #171717 !important;
+    font: 700 clamp(30px, 3vw, 44px)/1.14 Georgia, "Times New Roman", serif !important;
+    letter-spacing: -.45px;
+}
+.orca-home-hero .featured-title a {
+    color: inherit !important;
+    text-decoration: none;
+}
+.orca-home-hero .featured-title a:hover,
+.orca-home-hero .hero-latest-item h3 a:hover { color: #e31f24 !important; }
+.orca-home-hero .featured-subtitle {
+    max-width: 900px;
+    margin: 0 0 14px !important;
+    color: #555 !important;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.orca-home-hero .featured-meta,
+.orca-home-hero .hero-latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    color: #777 !important;
+    font-size: 11px;
+}
+.orca-home-hero .hero-meta-divider {
+    width: 1px;
+    height: 13px;
+    background: #e31f24;
+}
+.orca-home-hero .hero-latest .hero-section-heading { margin-bottom: 0 !important; }
+.orca-home-hero .hero-latest-item {
+    padding: 16px 0 17px;
+    border-bottom: 1px solid #dedede;
+}
+.orca-home-hero .hero-latest-item:last-child { border-bottom: 0; }
+.orca-home-hero .hero-latest-category {
+    display: inline-block;
+    margin-bottom: 7px;
+}
+.orca-home-hero .hero-latest-item h3 {
+    margin: 0 0 10px;
+    color: #171717;
+    font: 400 clamp(17px, 1.35vw, 21px)/1.35 Georgia, "Times New Roman", serif;
+}
+.orca-home-hero .hero-latest-item h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+.orca-home-hero .hero-empty { padding: 12px 0; background: transparent; color: #777; }
+
+/* Editorial carousel immediately below the hero: poster-style cards. */
+.orca-editorial-section {
+    padding: 48px 0 54px !important;
+    background: #f3f2ef !important;
+    overflow: hidden;
+}
+.orca-editorial-section .editorial-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+.orca-editorial-section .editorial-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 0 0 22px !important;
+}
+.orca-editorial-section .editorial-eyebrow {
+    color: #e31f24 !important;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.orca-editorial-section .editorial-heading h2 {
+    margin: 6px 0 0;
+    color: #171717 !important;
+    font: 700 clamp(26px, 2.4vw, 34px)/1.15 Georgia, "Times New Roman", serif !important;
+}
+.orca-editorial-section .editorial-heading p { margin-top: 8px; color: #666; }
+.orca-editorial-section .editorial-carousel-stage { position: relative; }
+.orca-editorial-section .orca-editorial-swiper {
+    width: 100%;
+    overflow: hidden;
+    padding: 0 0 18px !important;
+}
+.orca-editorial-section .orca-editorial-swiper .swiper-slide {
+    height: auto;
+    min-width: 0;
+}
+.orca-editorial-section .editorial-poster {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 390px;
+    overflow: hidden;
+    background: #fff;
+    color: #171717;
+    text-decoration: none;
+    border-bottom: 3px solid #e31f24;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.orca-editorial-section .editorial-poster:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.1);
+}
+.orca-editorial-section .editorial-poster-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px 16px;
+}
+.orca-editorial-section .editorial-poster-category {
+    margin-bottom: 12px;
+    color: #e31f24;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+.orca-editorial-section .editorial-poster h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 12px;
+    color: #171717;
+    font: 700 clamp(17px, 1.35vw, 20px)/1.3 Georgia, "Times New Roman", serif;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+.orca-editorial-section .editorial-poster p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 14px;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+.orca-editorial-section .editorial-poster-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    color: #888;
+    font-size: 10px;
+}
+.orca-editorial-section .editorial-poster-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #e9e9e9;
+}
+.orca-editorial-section .editorial-poster-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+.orca-editorial-section .editorial-poster:hover .editorial-poster-image img { transform: scale(1.04); }
+.orca-editorial-section .editorial-navigation {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+.orca-editorial-section .editorial-navigation button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #171717;
+    color: #fff;
+    pointer-events: auto;
+    box-shadow: 0 3px 12px rgba(0,0,0,.18);
+}
+.orca-editorial-section .editorial-navigation button:hover { background: #e31f24; }
+.orca-editorial-section .editorial-bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+.orca-editorial-section .editorial-pagination { justify-content: center; }
+.orca-editorial-section .editorial-pagination .swiper-pagination-bullet-active { background: #e31f24; }
+
+@media (max-width: 1199px) {
+    .orca-home-hero .orca-hero-container { grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr) !important; gap: 24px !important; }
+}
+@media (max-width: 767px) {
+    .orca-home-hero { padding: 28px 0 30px !important; }
+    .orca-home-hero .orca-hero-container {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas: "featured" "latest";
+        gap: 22px !important;
+        padding: 0 15px;
+    }
+    .orca-home-hero .hero-featured-image { aspect-ratio: 16 / 9; }
+    .orca-home-hero .featured-title { font-size: clamp(25px, 7vw, 32px) !important; }
+    .orca-home-hero .hero-latest {
+        padding: 20px 0 0 !important;
+        border-left: 0 !important;
+        border-top: 1px solid #dedede !important;
+    }
+    .orca-home-hero .hero-latest-item { padding: 14px 0; }
+    .orca-editorial-section { padding: 36px 0 42px !important; }
+    .orca-editorial-section .editorial-container { padding: 0 15px; }
+    .orca-editorial-section .editorial-heading { align-items: flex-start; }
+    .orca-editorial-section .editorial-heading p { max-width: 95%; font-size: 13px; }
+    .orca-editorial-section .editorial-poster { min-height: 0; }
+    .orca-editorial-section .editorial-poster-copy { padding: 17px 16px 14px; }
+    .orca-editorial-section .editorial-poster h3 { font-size: 18px; }
+    .orca-editorial-section .editorial-poster-image { aspect-ratio: 16 / 9; }
+    .orca-editorial-section .editorial-navigation { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+    .orca-editorial-section .editorial-poster { min-height: 360px; }
+}
