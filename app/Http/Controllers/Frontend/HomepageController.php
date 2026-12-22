@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Orcafile;
 use App\Models\HomepageContentSetting;
+use App\Models\HomepageVideo;
 use Illuminate\Support\Facades\Cache;
 
 class HomepageController extends Controller
@@ -93,6 +94,26 @@ class HomepageController extends Controller
         // 1. FEATURED ARTICLE
         // ==========================================
         $homepageSettings = HomepageContentSetting::find(1);
+
+        // Homepage video picks are managed from the admin homepage settings.
+        $homepageVideoIds = $homepageSettings
+            ? array_values(array_filter([
+                $homepageSettings->video_one_id,
+                $homepageSettings->video_two_id,
+            ]))
+            : [];
+
+        $homepageVideoRecords = HomepageVideo::where('is_active', true)
+            ->whereIn('id', $homepageVideoIds)
+            ->get()
+            ->keyBy('id');
+
+        $homepageVideos = collect($homepageVideoIds)
+            ->map(function ($id) use ($homepageVideoRecords) {
+                return $homepageVideoRecords->get($id);
+            })
+            ->filter()
+            ->values();
 
         $featuredArticle = $homepageSettings && $homepageSettings->featured_article_id
             ? Article::select($articleColumns)
@@ -214,7 +235,8 @@ class HomepageController extends Controller
             'latestPodcast',
             'secondaryFeaturedArticle',
             'latestPublications',
-            'latestIssueBriefs'
+            'latestIssueBriefs',
+            'homepageVideos'
         ));
     }
 }
