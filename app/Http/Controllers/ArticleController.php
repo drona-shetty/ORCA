@@ -532,11 +532,23 @@ class ArticleController extends Controller
 
         abort_unless(optional($article->articleCategory)->slug === 'cicm', 404);
 
+        // Keep serving the historical date-based PDF when one already exists.
+        $legacyPdfPath = public_path('images/cicmpdf/' . optional($article->created_at)->format('d.m.y') . '.pdf');
+        if (File::exists($legacyPdfPath)) {
+            return response()->download(
+                $legacyPdfPath,
+                Str::slug($article->title ?: 'cicm-edition') . '.pdf',
+                ['Content-Type' => 'application/pdf']
+            );
+        }
+
         $directory = storage_path('app/public/cicmpdf');
         $pdfPath = $directory . DIRECTORY_SEPARATOR . $article->id . '.pdf';
 
         if (!File::exists($pdfPath)) {
-            File::ensureDirectoryExists($directory);
+            if (!File::isDirectory($directory)) {
+                File::makeDirectory($directory, 0755, true, true);
+            }
 
             $pdf = Pdf::loadView('frontend.pdf.cicm', compact('article'))
                 ->setPaper('a4', 'portrait')
