@@ -640,7 +640,7 @@
         }
         /* Consolidated phone layout. Tablet and desktop layouts remain unchanged. */
         @media (max-width: 767px) {
-            .orca-home-hero { padding:18px 0 25px !important; }
+            .orca-home-hero { padding:60px 0 25px !important; }
             .orca-home-hero .orca-hero-container {
                 grid-template-columns:minmax(0,1fr) !important;
                 grid-template-areas:"featured" "latest" "videos" !important;
