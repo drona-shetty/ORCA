@@ -70,36 +70,50 @@
                 </div>
                 <span class="hero-heading-line"></span>
             </div>
-            <div class="latest-articles-list">
-                @forelse($latestCategoryArticles as $index => $article)
-                    <article class="latest-article-card">
-                        <a href="{{ $article->frontend_url }}"
-                           class="latest-article-link">
-                            <div class="latest-article-image">
-                                <img
-                                    src="{{ asset('images/article/' . $article->title_image) }}"
-                                    alt="{{ $article->title }}"
-                                    loading="lazy"
-                                    decoding="async"
-                                >
+            @if($latestCategoryArticles->isNotEmpty())
+                @php
+                    $leadResearchArticle = $latestCategoryArticles->first();
+                    $supportingResearchArticles = $latestCategoryArticles->slice(1);
+                @endphp
+                <div class="latest-research-layout">
+                    <article class="latest-research-lead">
+                        <a href="{{ $leadResearchArticle->frontend_url }}" class="latest-research-lead-link">
+                            <div class="latest-research-lead-image">
+                                <img src="{{ orcaImage('images/article/' . $leadResearchArticle->title_image, 'card') }}"
+                                     alt="{{ $leadResearchArticle->title }}"
+                                     loading="lazy" decoding="async">
                             </div>
-                            <div class="latest-article-content">
-                                <span class="latest-article-number">
-                                    {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                                </span>
-                                <h3>{{ $article->title }}</h3>
-                                <span class="latest-article-date">
-                                    {{ $article->created_at->format('d M Y') }}
-                                </span>
+                            <div class="latest-research-lead-copy">
+                                <span class="latest-research-kicker">Latest perspective</span>
+                                <h3>{{ $leadResearchArticle->title }}</h3>
+                                @if($leadResearchArticle->subtitle)
+                                    <p>{{ $leadResearchArticle->subtitle }}</p>
+                                @endif
+                                <span class="latest-research-date">{{ $leadResearchArticle->created_at->format('d M Y') }}</span>
                             </div>
                         </a>
                     </article>
-                @empty
-                    <div class="hero-empty">
-                        No articles available.
+                    <div class="latest-research-supporting">
+                        @foreach($supportingResearchArticles as $index => $article)
+                            <article class="latest-research-item">
+                                <a href="{{ $article->frontend_url }}" class="latest-research-item-link">
+                                    <span class="latest-research-number">{{ str_pad($index + 2, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <div class="latest-research-item-copy">
+                                        @if($article->articleCategory)
+                                            <span class="latest-research-item-category">{{ $article->articleCategory->category }}</span>
+                                        @endif
+                                        <h4>{{ $article->title }}</h4>
+                                        <span class="latest-research-date">{{ $article->created_at->format('d M Y') }}</span>
+                                    </div>
+                                    <span class="latest-research-arrow"><i class="fas fa-arrow-right"></i></span>
+                                </a>
+                            </article>
+                        @endforeach
                     </div>
-                @endforelse
-            </div>
+                </div>
+            @else
+                <div class="hero-empty">No articles available.</div>
+            @endif
         </div>
 
         {{-- ==========================================
