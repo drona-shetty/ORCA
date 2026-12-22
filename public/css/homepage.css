@@ -2875,3 +2875,304 @@
         transform: translateY(-50%);
     }
 }
+
+
+/* ==========================================================
+   CLIENT HOMEPAGE REFINEMENTS — DEV
+   Editorial lead story, visible content, responsive cascade,
+   distinct publication/issue brief treatments and spotlight.
+   ========================================================== */
+
+/* Latest Research: lead story + supporting research list */
+.hero-latest .latest-research-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: 20px;
+    align-items: stretch;
+}
+.hero-latest .latest-research-lead {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e6e8eb;
+    box-shadow: 0 8px 24px rgba(23,38,56,.07);
+}
+.hero-latest .latest-research-lead-link {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+}
+.hero-latest .latest-research-lead-image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #e9ecef;
+}
+.hero-latest .latest-research-lead-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.hero-latest .latest-research-lead-link:hover .latest-research-lead-image img {
+    transform: scale(1.045);
+}
+.hero-latest .latest-research-lead-copy {
+    padding: 17px 18px 19px;
+}
+.hero-latest .latest-research-kicker,
+.hero-latest .latest-research-item-category {
+    display: block;
+    margin-bottom: 8px;
+    color: #e31f24;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.15px;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+.hero-latest .latest-research-lead-copy h3 {
+    margin: 0 0 9px;
+    color: #172638;
+    font: 700 clamp(19px, 1.55vw, 25px)/1.22 Georgia, "Times New Roman", serif;
+}
+.hero-latest .latest-research-lead-link:hover h3,
+.hero-latest .latest-research-item-link:hover h4 {
+    color: #e31f24;
+}
+.hero-latest .latest-research-lead-copy p {
+    margin: 0 0 13px;
+    color: #697482;
+    font-size: 12px;
+    line-height: 1.55;
+}
+.hero-latest .latest-research-date {
+    display: block;
+    color: #89919b;
+    font-size: 10px;
+}
+.hero-latest .latest-research-supporting {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border-top: 2px solid #172638;
+}
+.hero-latest .latest-research-item {
+    flex: 1;
+    min-width: 0;
+    border-bottom: 1px solid #e2e5e8;
+}
+.hero-latest .latest-research-item-link {
+    display: grid;
+    grid-template-columns: 27px minmax(0,1fr) 18px;
+    gap: 10px;
+    align-items: center;
+    height: 100%;
+    padding: 12px 2px;
+    color: inherit;
+    text-decoration: none;
+}
+.hero-latest .latest-research-number {
+    align-self: start;
+    padding-top: 2px;
+    color: #e31f24;
+    font-family: Georgia,serif;
+    font-size: 17px;
+}
+.hero-latest .latest-research-item-copy { min-width: 0; }
+.hero-latest .latest-research-item-category { margin-bottom: 4px; font-size: 9px; }
+.hero-latest .latest-research-item-copy h4 {
+    margin: 0 0 6px;
+    color: #172638;
+    font: 700 14px/1.35 Georgia, "Times New Roman", serif;
+    transition: color .2s ease;
+}
+.hero-latest .latest-research-arrow {
+    color: #a0a7af;
+    font-size: 11px;
+}
+
+/* Keep essential CiCM and podcast copy visible without hover. */
+.cicm-article-content,
+.podcast-intro {
+    position: relative;
+    z-index: 2;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #172638;
+}
+.cicm-article-content h3,
+.podcast-intro h3 {
+    color: #172638 !important;
+}
+.cicm-article-content p,
+.podcast-intro p {
+    color: #596675 !important;
+}
+.cicm-article-link .cicm-article-content {
+    pointer-events: none;
+}
+
+/* Second spotlight: stronger editorial feature treatment. */
+.orca-secondary-feature {
+    background: #f0f2f4;
+    padding: 76px 0;
+}
+.secondary-feature-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    overflow: hidden;
+    border: 1px solid #e1e5e9;
+    box-shadow: 0 18px 45px rgba(23,38,56,.10);
+}
+.secondary-feature-image,
+.secondary-feature-image a {
+    min-height: 390px;
+}
+.secondary-feature-image img {
+    max-height: none;
+}
+.secondary-feature-label {
+    left: 24px;
+    bottom: 24px;
+    background: #e31f24;
+    color: #fff;
+}
+.secondary-feature-label span { background: #fff; }
+.secondary-feature-content {
+    position: relative;
+    padding: clamp(28px, 4vw, 58px);
+    background: #172638;
+    color: #fff;
+}
+.secondary-feature-eyebrow { color: #f06a6e; }
+.secondary-feature-category { color: #cbd3dc; }
+.secondary-feature-content h2,
+.secondary-feature-content h2 a {
+    color: #fff !important;
+}
+.secondary-feature-description { color: #d2d9e0; }
+.secondary-feature-meta { color: #b7c1cc; }
+.secondary-feature-button {
+    background: #e31f24;
+    border-color: #e31f24;
+    color: #fff;
+}
+.secondary-feature-button:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #172638;
+}
+
+/* Publications become a cover-led research library. */
+.orca-publications-section:not(.orca-issue-briefs-section) .orca-publication-card {
+    min-height: 475px;
+    background: #f7f6f2;
+    border: 0;
+    border-bottom: 3px solid #e31f24;
+    box-shadow: 0 5px 18px rgba(23,38,56,.07);
+}
+.orca-publications-section:not(.orca-issue-briefs-section) .orca-publication-image {
+    height: 255px;
+    padding: 18px 22px 0;
+    background: #e8e7e2;
+}
+.orca-publications-section:not(.orca-issue-briefs-section) .orca-publication-image img {
+    object-fit: contain;
+    object-position: center bottom;
+    box-shadow: 0 5px 14px rgba(0,0,0,.15);
+}
+.orca-publications-section:not(.orca-issue-briefs-section) .orca-publication-overlay {
+    display: none;
+}
+.orca-publications-section:not(.orca-issue-briefs-section) .orca-publication-content {
+    padding: 19px 21px 22px;
+}
+
+/* Issue Briefs become compact policy-note cards, visually distinct. */
+.orca-issue-briefs-section {
+    background: #172638;
+}
+.orca-issue-briefs-section .orca-publications-heading h2,
+.orca-issue-briefs-section .orca-publications-heading p {
+    color: #fff;
+}
+.orca-issue-briefs-section .orca-section-eyebrow {
+    color: #f06a6e;
+}
+.orca-issue-briefs-section .orca-publication-card {
+    position: relative;
+    min-height: 390px;
+    background: #fff;
+    border: 0;
+    border-top: 4px solid #e31f24;
+}
+.orca-issue-briefs-section .orca-publication-image {
+    height: 145px;
+}
+.orca-issue-briefs-section .orca-publication-content {
+    padding: 18px 21px 22px;
+}
+.orca-issue-briefs-section .orca-publication-content h3 {
+    font-size: 19px;
+    line-height: 1.35;
+}
+.orca-issue-briefs-section .orca-publication-meta {
+    margin-top: auto;
+}
+
+/* Mobile/tablet: no oversized carousel scaling or clipped cascade. */
+@media (max-width: 991px) {
+    .hero-latest .latest-research-layout {
+        grid-template-columns: minmax(0,1fr);
+        gap: 14px;
+    }
+    .hero-latest .latest-research-lead-image { aspect-ratio: 16 / 8.5; }
+    .hero-latest .latest-research-supporting { border-top-width: 1px; }
+    .hero-latest .latest-research-item-link { padding: 10px 2px; }
+    .secondary-feature-grid { grid-template-columns: minmax(0,1fr); }
+    .secondary-feature-image,
+    .secondary-feature-image a { min-height: 260px; }
+    .secondary-feature-image img { height: 260px; }
+    .secondary-feature-content { padding: 30px 26px; }
+}
+@media (max-width: 767px) {
+    .orca-editorial-section .orca-editorial-swiper {
+        overflow: hidden;
+        padding: 22px 0 38px;
+    }
+    .orca-editorial-section .orca-editorial-swiper .swiper-wrapper {
+        align-items: stretch;
+    }
+    .orca-editorial-section .orca-editorial-swiper .swiper-slide {
+        width: min(82vw, 330px) !important;
+        max-width: calc(100vw - 48px);
+        height: 390px !important;
+        transform: none !important;
+        opacity: .55;
+    }
+    .orca-editorial-section .orca-editorial-swiper .swiper-slide-active {
+        transform: none !important;
+        opacity: 1;
+    }
+    .orca-editorial-section .editorial-poster {
+        border-radius: 10px;
+    }
+    .orca-editorial-section .editorial-navigation {
+        display: none;
+    }
+    .orca-editorial-section .editorial-pagination { margin-top: 8px; }
+    .orca-cicm-podcast-section .cicm-podcast-grid { gap: 34px; }
+    .orca-secondary-feature { padding: 42px 0; }
+    .secondary-feature-image,
+    .secondary-feature-image a { min-height: 220px; }
+    .secondary-feature-image img { height: 220px; }
+    .secondary-feature-content { padding: 25px 21px; }
+    .secondary-feature-content h2 { font-size: 27px; }
+    .orca-publications-section:not(.orca-issue-briefs-section) .orca-publication-image {
+        height: 230px;
+        padding: 15px 20px 0;
+    }
+    .orca-issue-briefs-section .orca-publication-image { height: 135px; }
+}
