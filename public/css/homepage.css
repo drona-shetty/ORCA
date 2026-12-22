@@ -3044,7 +3044,7 @@
     z-index: 2;
     opacity: 1;
     filter: none;
-    transform: perspective(1100px) rotateY(0deg) scale(1);
+    transform: perspective(1100px) rotateY(0deg) scale(1.06);
 }
 .orca-editorial-section .orca-editorial-swiper .swiper-slide-active .editorial-poster {
     border-color: #c8cbd0;
