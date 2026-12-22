@@ -3665,3 +3665,10 @@
     }
 }
 
+/* Keep the featured hero story transparent within the shared hero layout. */
+.orca-home-hero .hero-featured,
+.orca-home-hero .hero-featured-story,
+.orca-home-hero .hero-featured-copy {
+    background: transparent !important;
+}
+
