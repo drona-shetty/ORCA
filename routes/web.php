@@ -521,6 +521,7 @@ Route::controller(ArticleController::class)->group(function () {
     Route::get('/backgrounders/{id}/{slug}', 'featured')
         ->whereNumber('id');
 
+    Route::get('/cicm/pdf/{id}', 'cicmPdf')->whereNumber('id')->name('cicm.pdf');
     Route::get('/article/{id}/{show}', 'show');
     Route::get('/article/{slug}', 'cicmnews');
 
