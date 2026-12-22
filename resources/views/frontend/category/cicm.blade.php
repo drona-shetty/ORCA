@@ -10,7 +10,7 @@
     $featured = $cicmArticles->first();
     $archiveArticles = $cicmArticles->values();
     $pdfArchive = $archiveArticles->groupBy(function ($article) {
-        return \\Carbon\\Carbon::parse($article->created_at)->format('F Y');
+        return \Carbon\Carbon::parse($article->created_at)->format('F Y');
     });
     $editorialTeam = $users ?? collect();
     $years = $archiveArticles->map(function ($article) {
@@ -320,7 +320,7 @@
                         <div class="cicm-pdf-days">
                             @foreach ($monthArticles as $pdfArticle)
                                 <a href="{{ route('cicm.pdf', $pdfArticle->id) }}">
-                                    <span>{{ \\Carbon\\Carbon::parse($pdfArticle->created_at)->format('d M Y') }}</span>
+                                    <span>{{ \Carbon\Carbon::parse($pdfArticle->created_at)->format('d M Y') }}</span>
                                     <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
                                 </a>
                             @endforeach
