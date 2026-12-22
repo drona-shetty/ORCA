@@ -186,7 +186,7 @@ class HomepageController extends Controller
             ->where('status', 'approved')
             ->whereIn('category', [36, 22, 21])
             ->orderByDesc('created_at')
-            ->take(15)
+            ->take(4)
             ->get();
 
         // ==========================================
@@ -200,7 +200,7 @@ class HomepageController extends Controller
             ->where('status', 'approved')
             ->where('category', 18)
             ->orderByDesc('created_at')
-            ->take(10)
+            ->take(5)
             ->get();
 
         // ==========================================
