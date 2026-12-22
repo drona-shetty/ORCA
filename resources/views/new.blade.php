@@ -638,11 +638,48 @@
         .orca-publications-heading h2:after {
             content:""; display:block; width:48px; height:3px; margin:14px auto 0; background:#e31f24;
         }
-        @media(max-width:1200px) { .hero-featured,.hero-latest,.hero-videos { padding:20px; } }
-        @media(max-width:768px) {
-            .orca-home-hero { padding:30px 0 42px !important; }
-            .hero-featured,.hero-latest,.hero-videos { padding:17px; border-radius:3px; }
-            .featured-title { font-size:26px !important; }
+        /* Consolidated phone layout. Tablet and desktop layouts remain unchanged. */
+        @media (max-width: 767px) {
+            .orca-home-hero { padding:18px 0 25px !important; }
+            .orca-home-hero .orca-hero-container {
+                grid-template-columns:minmax(0,1fr) !important;
+                grid-template-areas:"featured" "latest" "videos" !important;
+                gap:0 !important;
+            }
+            .orca-home-hero .hero-featured,
+            .orca-home-hero .hero-latest,
+            .orca-home-hero .hero-videos {
+                padding:22px 18px 25px !important;
+                border-radius:0 !important;
+                box-shadow:none !important;
+            }
+            .orca-home-hero .hero-featured { grid-column:auto !important; }
+            .orca-home-hero .hero-latest {
+                grid-column:auto !important;
+                border:0 !important;
+                border-top:1px solid #e5e7e9 !important;
+            }
+            .orca-home-hero .hero-videos { border:0 !important; }
+            .orca-home-hero .hero-featured .hero-section-heading {
+                margin:0 0 14px !important;
+                padding-top:0 !important;
+            }
+            .orca-home-hero .featured-image-wrapper { aspect-ratio:16/10 !important; }
+            .orca-home-hero .featured-content { padding:18px 0 20px !important; }
+            .orca-home-hero .featured-title { font-size:clamp(22px,6vw,26px) !important; }
+            .orca-home-hero .featured-subtitle { font-size:13px !important; }
+            .orca-home-hero .featured-read-more { margin-left:0 !important; flex-basis:100%; }
+            .orca-home-hero .hero-latest .hero-section-heading,
+            .orca-home-hero .hero-videos .hero-section-heading { margin-bottom:10px !important; }
+            .orca-home-hero .latest-article-link { gap:11px !important; padding:12px 0 !important; }
+            .orca-home-hero .latest-article-image { width:84px !important; flex-basis:84px !important; }
+            .orca-home-hero .latest-article-content h3 { font-size:12px !important; }
+            .orca-home-hero .hero-video-list {
+                display:grid !important;
+                grid-template-columns:minmax(0,1fr) !important;
+                gap:17px !important;
+            }
+            .orca-home-hero .hero-video-title { font-size:13px !important; }
         }
     </style>
 
