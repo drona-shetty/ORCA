@@ -518,7 +518,9 @@ yle>
 
             new Swiper(editorialElement, {
                 slidesPerView: 5,
-                centeredSlides: false,
+                centeredSlides: true,
+                centeredSlidesBounds: false,
+                initialSlide: 0,
                 loop: editorialSlides.length > 5,
                 loopAdditionalSlides: 5,
                 rewind: false,
