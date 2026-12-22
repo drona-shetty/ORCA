@@ -95,7 +95,6 @@
                 <div class="cicm-feature">
                     <div class="cicm-podcast-heading">
                         <div>
-                            <span class="section-eyebrow">Research & Analysis</span>
                             <h2>CICM</h2>
                         </div>
                         <span class="section-heading-line"></span>
