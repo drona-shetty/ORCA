@@ -472,14 +472,16 @@ yle>
                 centeredSlides: false,
                 loop: editorialSlides.length > 5,
                 loopAdditionalSlides: 5,
+                rewind: false,
                 spaceBetween: 20,
-                speed: 700,
+                speed: 850,
                 grabCursor: true,
                 watchSlidesProgress: true,
                 autoplay: editorialSlides.length > 5 ? {
-                    delay: 3000,
+                    delay: 3200,
                     disableOnInteraction: false,
-                    pauseOnMouseEnter: true
+                    pauseOnMouseEnter: true,
+                    waitForTransition: true
                 } : false,
                 navigation: {
                     nextEl: '.editorial-next',
