@@ -3460,3 +3460,75 @@
         aspect-ratio: 16 / 9;
     }
 }
+
+
+/* ORCA brand palette refinement: warm red-tinted editorial surfaces */
+:root {
+    --orca-red: #e31f24;
+    --orca-red-deep: #bd2026;
+    --orca-ink: #352e2f;
+    --orca-muted: #706567;
+    --orca-soft: #fff5f4;
+    --orca-line: #f0dedd;
+}
+.orca-home-hero {
+    background-color: #fff !important;
+    background-image:
+        radial-gradient(circle at 94% 8%, rgba(227,31,36,.075) 0 118px, transparent 119px),
+        radial-gradient(circle at 5% 92%, rgba(227,31,36,.035) 0 150px, transparent 151px) !important;
+}
+.hero-latest {
+    background: linear-gradient(145deg, #fff7f6 0%, #fff0ef 100%) !important;
+    border: 1px solid #f3dfdd !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.hero-latest-item {
+    border-bottom-color: #efd9d7 !important;
+}
+.orca-editorial-section,
+.orca-latest-editorial-section,
+.orca-issue-briefs-editorial {
+    background-color: #fff6f5 !important;
+    background-image:
+        radial-gradient(circle at 94% 9%, rgba(227,31,36,.065) 0 108px, transparent 109px),
+        radial-gradient(circle at 3% 92%, rgba(189,32,38,.035) 0 142px, transparent 143px) !important;
+}
+.orca-cicm-podcast-section {
+    background-color: #352e2f !important;
+    background-image:
+        radial-gradient(circle at 92% 12%, rgba(227,31,36,.28) 0 145px, transparent 146px),
+        linear-gradient(125deg, #352e2f 0%, #49383a 58%, #352e2f 100%) !important;
+}
+.orca-secondary-feature {
+    background-color: #fff !important;
+    background-image:
+        radial-gradient(circle at 7% 15%, rgba(227,31,36,.045) 0 125px, transparent 126px) !important;
+}
+.orca-issue-briefs-editorial {
+    background-image:
+        radial-gradient(circle at 96% 8%, rgba(227,31,36,.07) 0 110px, transparent 111px),
+        radial-gradient(circle at 2% 95%, rgba(189,32,38,.04) 0 135px, transparent 136px) !important;
+}
+.hero-section-heading h2,
+.featured-title,
+.orca-home-hero .hero-latest-copy h3,
+.hero-video-title {
+    color: #352e2f !important;
+}
+.featured-subtitle,
+.featured-meta,
+.orca-home-hero .hero-latest-meta {
+    color: #706567 !important;
+}
+.hero-category,
+.featured-read-more,
+.orca-home-hero a:hover,
+.hero-video-title a:hover {
+    color: #e31f24 !important;
+}
+.orca-editorial-section .editorial-poster {
+    border-color: #f0dedd !important;
+}
+.orca-editorial-section .editorial-heading {
+    border-bottom-color: rgba(53,46,47,.16) !important;
+}
