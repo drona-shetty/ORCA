@@ -3532,3 +3532,136 @@
 .orca-editorial-section .editorial-heading {
     border-bottom-color: rgba(53,46,47,.16) !important;
 }
+
+/* ==========================================================
+   HERO VIDEO RAIL — MATCH THE CURRENT ORCA EDITORIAL DESIGN
+   ========================================================== */
+.orca-hero-container.has-homepage-videos {
+    grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(250px, .9fr)
+        minmax(220px, .78fr);
+    align-items: stretch;
+}
+
+.hero-videos {
+    min-width: 0;
+    padding: 20px;
+    background: #fff6f5;
+    border-top: 3px solid #e31f24;
+}
+
+.hero-videos .hero-section-heading {
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e7cfcd;
+}
+
+.hero-videos .hero-section-heading h2 {
+    color: #352e2f;
+    font: 700 23px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.hero-video-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.hero-video-item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eadbd9;
+}
+
+.hero-video-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.hero-video-frame {
+    aspect-ratio: 16 / 9;
+    background: #352e2f;
+}
+
+.hero-video-frame img {
+    transition: transform .4s ease;
+}
+
+.hero-video-frame:hover img {
+    transform: scale(1.04);
+}
+
+.hero-video-placeholder {
+    background: linear-gradient(135deg, #352e2f, #6b4b4d);
+}
+
+.hero-video-title {
+    margin-top: 10px;
+    color: #352e2f;
+    font: 700 15px/1.4 Georgia, "Times New Roman", serif;
+}
+
+.hero-video-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hero-video-title a:hover {
+    color: #e31f24;
+}
+
+.hero-video-player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #211c1d;
+}
+
+@media (max-width: 991px) {
+    .orca-hero-container.has-homepage-videos {
+        grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-videos {
+        grid-column: 1 / -1;
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-video-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-video-item {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .orca-hero-container.has-homepage-videos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-videos {
+        grid-column: auto;
+        padding: 18px;
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-video-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-video-item {
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eadbd9;
+    }
+
+    .orca-hero-container.has-homepage-videos .hero-video-item:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+}
+
