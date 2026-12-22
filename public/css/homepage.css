@@ -2986,3 +2986,25 @@
 @media (max-width:380px) {
  .orca-home-hero .orca-hero-container, .cicm-podcast-container { padding-left:15px; padding-right:15px; }
 }
+
+
+/* Author credits are links, but remain visually consistent with metadata. */
+.orca-home-hero .hero-meta-authors a,
+.latest-editorial-meta a,
+.issue-brief-authors a {
+    color: inherit;
+    text-decoration: none;
+}
+.orca-home-hero .hero-meta-authors a:hover,
+.latest-editorial-meta a:hover,
+.issue-brief-authors a:hover {
+    color: #e31f24;
+    text-decoration: underline;
+}
+.issue-brief-authors {
+    display: block;
+    margin-top: 6px;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.5;
+}
