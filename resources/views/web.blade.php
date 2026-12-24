@@ -86,6 +86,7 @@ if (Auth::check()) {
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/core.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}">
 
     <!-- Apple Enhancements -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -172,9 +173,9 @@ if (Auth::check()) {
 
 <body class="shock-body publicationbody">
     <!-- Header -->
-    <header id="header" class="shock-header hidden-print">
+    <header id="header" class="shock-header hidden-print orca-site-header">
         <!-- Navbar -->
-        <nav id="navbar" class="navbar navbar-expand-lg fixed-scroll hover-line-center scheme-1 primary">
+        <nav id="navbar" class="navbar navbar-expand-lg hover-line-center scheme-1 primary orca-header-nav">
             <div class="container">
                 <!-- Brand -->
                 <a class="navbar-brand" href="{{ url('https://orcasia.org') }}">
@@ -982,6 +983,7 @@ if (Auth::check()) {
 
         });
     </script>
+    <script src="{{ asset('js/orca-header.js') }}"></script>
     @yield('scripts')
     @include('frontend.partials.maintenance-modal')
 </body>
