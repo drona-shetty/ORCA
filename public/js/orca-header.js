@@ -1,4 +1,4 @@
-/* Mobile-only direction-aware header behaviour. Desktop remains in normal flow. */
+/* Mobile header: normal flow at page top, fixed and revealed only on upward scroll. */
 (function () {
     'use strict';
     function initOrcaHeader() {
@@ -9,57 +9,45 @@
         var mobile = window.matchMedia('(max-width: 991.98px)');
         var lastY = window.pageYOffset || 0;
         var ticking = false;
-        var threshold = 110;
-        var directionDelta = 7;
+        var threshold = 100;
+        var delta = 7;
 
-        function resetDesktop() {
+        function reset() {
             nav.classList.remove('orca-mobile-header-fixed', 'orca-mobile-header-visible');
-            nav.style.removeProperty('top');
             lastY = window.pageYOffset || 0;
         }
-
-        function updateHeader() {
-            var currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        function update() {
+            var y = window.pageYOffset || document.documentElement.scrollTop || 0;
             if (!mobile.matches) {
-                resetDesktop();
+                reset();
                 ticking = false;
                 return;
             }
-
-            if (currentY <= threshold) {
+            if (y <= threshold) {
                 nav.classList.remove('orca-mobile-header-fixed', 'orca-mobile-header-visible');
             } else {
                 nav.classList.add('orca-mobile-header-fixed');
-                if (currentY < lastY - directionDelta) {
+                if (y < lastY - delta) {
                     nav.classList.add('orca-mobile-header-visible');
-                } else if (currentY > lastY + directionDelta) {
+                } else if (y > lastY + delta) {
                     nav.classList.remove('orca-mobile-header-visible');
-                    var menu = document.getElementById('navbar-items');
-                    if (menu && menu.classList.contains('show') && window.bootstrap) {
-                        var collapse = window.bootstrap.Collapse.getOrCreateInstance(menu);
-                        collapse.hide();
-                    }
                 }
             }
-            lastY = currentY;
+            lastY = y;
             ticking = false;
         }
-
         window.addEventListener('scroll', function () {
             if (!ticking) {
-                window.requestAnimationFrame(updateHeader);
+                window.requestAnimationFrame(update);
                 ticking = true;
             }
         }, { passive: true });
-
         window.addEventListener('resize', function () {
-            if (!mobile.matches) resetDesktop();
-            else updateHeader();
+            if (!mobile.matches) reset();
+            else update();
         });
-
-        updateHeader();
+        update();
     }
-
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initOrcaHeader);
     } else {
