@@ -180,6 +180,16 @@ class HomepageController extends Controller
             ->first();
 
         // ==========================================
+        // Latest CICM publications from the previous seven days.
+        $latestCicmArticles = Article::select($articleColumns)
+            ->with(['articleCategory:id,category,slug'])
+            ->where('status', 'approved')
+            ->where('category', 20)
+            ->where('created_at', '>=', now()->subDays(7))
+            ->latest('created_at')
+            ->take(6)
+            ->get();
+
         // 6. LATEST PODCAST
         // ==========================================
         $latestPodcast = Orcafile::latest('created_at')
@@ -232,6 +242,7 @@ class HomepageController extends Controller
             'latestCategoryArticles',
             'carouselArticles',
             'cicmArticle',
+            'latestCicmArticles',
             'latestPodcast',
             'secondaryFeaturedArticle',
             'latestPublications',
