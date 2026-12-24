@@ -132,7 +132,7 @@
 
 /* Mobile: hide while scrolling down; pin to the top when the user scrolls upward. */
 @media (max-width: 991.98px) {
-    .shock-header.orca-site-header { border-top-width: 3px; }
+    .shock-header.orca-site-header { border-top-width: 3px; min-height: 79px; }
     .orca-site-header .navbar.orca-header-nav {
         min-height: 76px;
         padding: 10px 0;
