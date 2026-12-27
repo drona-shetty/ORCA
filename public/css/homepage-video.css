@@ -522,7 +522,7 @@
 /* CiCM / ORCA Files remains a medium-width content section. */
 .orca-v2-cp-grid {
     width: calc(100% - 60px);
-    max-width: 1140px;
+    max-width: 1400px;
     margin-left: auto;
     margin-right: auto;
 }
