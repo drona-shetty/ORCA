@@ -46,7 +46,7 @@
 .orca-v2-report-track{
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: -30px;
     will-change: transform;
 }
 .orca-v2-report-slide{
@@ -62,6 +62,14 @@
     opacity: .72;
     filter: saturate(.9) brightness(.93);
     transform: perspective(1100px) rotateY(12deg) scale(.91);
+}
+.orca-v2-report-slide.is-near.is-left{
+    transform-origin: right center;
+    transform: perspective(1100px) rotateY(12deg) scale(.91);
+}
+.orca-v2-report-slide.is-near.is-right{
+    transform-origin: left center;
+    transform: perspective(1100px) rotateY(-12deg) scale(.91);
 }
 .orca-v2-report-slide.is-active{
     opacity: 1;
@@ -172,7 +180,7 @@
     .orca-v2-video-frame{ min-height:0; height:auto; aspect-ratio:16/9; }
     .orca-v2-report-carousel{ padding:4px 20px 22px; }
     .orca-v2-report-viewport{ padding:20px 0 25px; }
-    .orca-v2-report-track{ gap:14px; }
+    .orca-v2-report-track{ gap:-12px; }
     .orca-v2-report-slide{ flex-basis:78%; opacity:.48; transform:none; }
     .orca-v2-report-slide.is-near{ opacity:.7; transform:scale(.94); }
     .orca-v2-report-slide.is-active{ opacity:1; transform:scale(1); }
