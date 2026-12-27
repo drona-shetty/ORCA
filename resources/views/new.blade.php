@@ -129,8 +129,8 @@
     </div>
 </section>
 
+@if($secondaryFeaturedArticle)
 <section class="orca-v2-spotlight">
-    @if($secondaryFeaturedArticle)
         <div class="orca-v2-spotlight-inner">
             <a class="orca-v2-spotlight-image" href="{{ $secondaryFeaturedArticle->frontend_url }}">
                 <img src="{{ orcaImage('images/article/' . $secondaryFeaturedArticle->title_image, 'original') }}" alt="{{ $secondaryFeaturedArticle->title }}" loading="lazy">
