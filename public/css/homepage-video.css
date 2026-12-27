@@ -337,3 +337,42 @@
  .orca-v2-spotlight-copy p{font-size:16px;margin:18px 0 22px}
  .orca-v2-spotlight-button{min-height:56px;padding:0 23px;font-size:15px}
 }
+
+
+/* Editorial typography — inspired by the supplied homepage reference images. */
+.orca-v2-hero,
+.orca-v2-cicm-podcast,
+.orca-v2-briefs,
+.orca-v2-more,
+.orca-v2-spotlight,
+.orca-v2-write {
+    font-family: 'Roboto', Arial, sans-serif;
+}
+.orca-v2-hero h1,
+.orca-v2-hero h2,
+.orca-v2-hero h3,
+.orca-v2-cicm-podcast h2,
+.orca-v2-cicm-podcast h3,
+.orca-v2-briefs h2,
+.orca-v2-briefs h3,
+.orca-v2-more h2,
+.orca-v2-more h3,
+.orca-v2-spotlight h2,
+.orca-v2-write h2,
+.orca-v2-latest-item strong,
+.orca-v2-cicm-feature strong,
+.orca-v2-podcast-track strong,
+.orca-v2-report-overlay strong {
+    font-family: 'Roboto Slab', Georgia, serif !important;
+}
+.orca-v2-hero p,
+.orca-v2-hero small,
+.orca-v2-hero .orca-v2-meta,
+.orca-v2-cicm-podcast p,
+.orca-v2-cicm-podcast em,
+.orca-v2-briefs p,
+.orca-v2-more time,
+.orca-v2-spotlight p,
+.orca-v2-write p {
+    font-family: 'Roboto', Arial, sans-serif;
+}
