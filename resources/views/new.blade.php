@@ -56,15 +56,22 @@
     </div>
 </section>
 
-<section class="orca-v2-cicm-strip">
+<section class="orca-v2-cicm-strip" aria-label="Latest seven CiCM publications">
     <strong>LATEST 7 · CICM</strong>
-    <div class="orca-v2-strip-track">
-        @forelse($latestCicmArticles as $article)
-            <a href="{{ $article->frontend_url }}"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
-        @empty
-            <span>No new CICM publications in the last seven days.</span>
-        @endforelse
-    </div>
+    @if($latestCicmArticles->isNotEmpty())
+        <div class="orca-v2-strip-viewport">
+            <div class="orca-v2-strip-track">
+                @foreach($latestCicmArticles as $article)
+                    <a href="{{ $article->frontend_url }}"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
+                @endforeach
+                @foreach($latestCicmArticles as $article)
+                    <a href="{{ $article->frontend_url }}" tabindex="-1" aria-hidden="true"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
+                @endforeach
+            </div>
+        </div>
+    @else
+        <div class="orca-v2-strip-viewport"><span>No CiCM publications available.</span></div>
+    @endif
     <a class="orca-v2-strip-more" href="{{ url('/pages/cicm') }}">All CICM ↗</a>
 </section>
 
