@@ -237,7 +237,7 @@ if (Auth::check()) {
                                             <span class="orca-stimson-kicker">Explore ORCA</span>
                                             <h2>Publications</h2>
                                             <p>Research, analysis and perspectives on China and Asia.</p>
-                                            <a href="{{ url('pages/publication') }}" class="orca-stimson-overview">Publication overview <i class="fa-solid fa-arrow-right"></i></a>
+                                            <a href="{{ url('pages/publication') }}" class="orca-stimson-overview">Overview <i class="fa-solid fa-arrow-right"></i></a>
                                         </div>
                                         <div class="orca-stimson-link-groups">
                                             <div class="orca-stimson-link-group">
