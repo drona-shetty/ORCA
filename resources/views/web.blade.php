@@ -232,37 +232,17 @@ if (Auth::check()) {
                             </a>
                             <div class="dropdown-menu megamenu animate fade-down orca-stimson-mega" role="menu">
                                 <div class="container">
-                                    <div class="orca-stimson-mega-inner">
-                                        <div class="orca-stimson-mega-intro">
-                                            <span class="orca-stimson-kicker">Explore ORCA</span>
-                                            <h2>Publications</h2>
-                                            <p>Research, analysis and perspectives on China and Asia.</p>
-                                            <a href="{{ url('pages/publication') }}" class="orca-stimson-overview">Overview <i class="fa-solid fa-arrow-right"></i></a>
-                                        </div>
-                                        <div class="orca-stimson-link-groups">
-                                            <div class="orca-stimson-link-group">
-                                                <span class="orca-stimson-group-title">Research &amp; analysis</span>
-                                                <ul class="nav-list list-unstyled">
-                                                    <li class="nav-item"><a href="{{ url('category/cicm') }}" class="nav-link parent"><span class="text">Conversations In Chinese Media</span></a></li>
-                                                    <li class="nav-item"><a href="{{ url('category/opinion-pieces') }}" class="nav-link parent"><span class="text">Opinion Pieces</span></a></li>
-                                                    <li class="nav-item"><a href="{{ url('category/issue-brief') }}" class="nav-link parent"><span class="text">Issue Brief</span></a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="orca-stimson-link-group">
-                                                <span class="orca-stimson-group-title">Reports &amp; explainers</span>
-                                                <ul class="nav-list list-unstyled">
-                                                    <li class="nav-item"><a href="{{ url('category/special-report') }}" class="nav-link parent"><span class="text">Special Reports &amp; Issues</span></a></li>
-                                                    <li class="nav-item"><a href="{{ url('category/backgrounders') }}" class="nav-link parent"><span class="text">Backgrounders</span></a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="orca-stimson-link-group">
-                                                <span class="orca-stimson-group-title">Culture &amp; language</span>
-                                                <ul class="nav-list list-unstyled">
-                                                    <li class="nav-item"><a href="{{ url('category/reviewing-chinese-culture') }}" class="nav-link parent"><span class="text">Reviewing Chinese Culture</span></a></li>
-                                                    <li class="nav-item"><a href="{{ url('category/orca-in-hatha') }}" class="nav-link parent"><span class="text">ORCA in हिन्दी</span></a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                    <div class="orca-stimson-mega-inner orca-compact-publications">
+                                        <ul class="orca-compact-publication-links">
+                                            <li><a href="{{ url('pages/publication') }}">Overview <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/cicm') }}">Conversations In Chinese Media <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/opinion-pieces') }}">Opinion Pieces <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/issue-brief') }}">Issue Brief <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/special-report') }}">Special Reports &amp; Issues <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/backgrounders') }}">Backgrounders <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/reviewing-chinese-culture') }}">Reviewing Chinese Culture <span aria-hidden="true">↗</span></a></li>
+                                            <li><a href="{{ url('category/orca-in-hatha') }}">ORCA in हिन्दी <span aria-hidden="true">↗</span></a></li>
+                                        </ul>
                                     </div>
                                 </div>
                             </div>
