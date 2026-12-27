@@ -493,3 +493,85 @@
     .orca-v2-hero { padding-top: 24px; padding-bottom: 30px; }
     .orca-v2-special > .orca-v2-section-head { padding-left: 0; padding-right: 0; }
 }
+
+
+/* Corrected content-width hierarchy: full inner width for the key editorial bands. */
+.orca-v2-hero-inner,
+.orca-v2-cicm-strip-inner,
+.orca-v2-special > .orca-v2-section-head,
+.orca-v2-report-carousel,
+.orca-v2-spotlight-inner {
+    width: calc(100% - 60px);
+    max-width: 1538px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* Keep More from ORCA and Issue Briefs aligned to the site header/footer container. */
+.orca-v2-more-inner,
+.orca-v2-briefs > .orca-v2-section-head,
+.orca-v2-briefs > .orca-v2-brief-grid {
+    width: 100%;
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* CiCM / ORCA Files remains a medium-width content section. */
+.orca-v2-cp-grid {
+    width: calc(100% - 60px);
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.orca-v2-cicm-strip-inner {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (max-width: 1399px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 1140px; }
+}
+@media (max-width: 1199px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 960px; }
+}
+@media (max-width: 991px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 720px; }
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-special > .orca-v2-section-head,
+    .orca-v2-report-carousel,
+    .orca-v2-spotlight-inner { width: calc(100% - 40px); }
+}
+@media (max-width: 767px) {
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-special > .orca-v2-section-head,
+    .orca-v2-report-carousel,
+    .orca-v2-spotlight-inner,
+    .orca-v2-cp-grid { width: calc(100% - 30px); }
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 540px; }
+    .orca-v2-cicm-strip-inner { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 575px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: none; }
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-special > .orca-v2-section-head,
+    .orca-v2-report-carousel,
+    .orca-v2-spotlight-inner,
+    .orca-v2-cp-grid { width: calc(100% - 28px); }
+}
