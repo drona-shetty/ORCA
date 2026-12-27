@@ -998,11 +998,3 @@
         gap: 0;
     }
 }
-@media (min-width: 992px) {
-    .shock-header .navbar .dropdown-menu.megamenu {
-        display: none;
-    }
-    .shock-header .navbar .nav-item.show > .dropdown-menu.megamenu {
-        display: block;
-    }
-}
