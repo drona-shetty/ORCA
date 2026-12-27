@@ -224,134 +224,44 @@ if (Auth::check()) {
                                 <span class="text">About</span>
                             </a>
                         </li>
-                        <li class="nav-item dropdown has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
+                        <li class="nav-item dropdown has-megamenu hover orca-mega-nav">
+                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span class="text">Publications</span><x-webp-image class="image-icon dropdown-icon"
                                     src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
                                     data-shock-icon="32" />
                             </a>
-                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
+                            <div class="dropdown-menu megamenu animate fade-down orca-stimson-mega" role="menu">
                                 <div class="container">
-                                    <div class="section-inner-expanded">
-                                        <div class="row">
-                                            <div class="col-12 col-md-6 col-lg-3">
-                                                <div class="row">
-                                                    <div class="col-12 col-md-6 col-lg-3">
-                                                        <div class="megamenu-item pt-15">
-                                                            <ul class="nav-list list-unstyled">
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('pages/publication') }}"
-                                                                        class="nav-link parent">
-                                                                        <span
-                                                                            class="text"><strong>Overview</strong></span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/cicm') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Conversations In Chinese
-                                                                            Media</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/opinion-pieces') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Opinion Pieces</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/issue-brief') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Issue Brief</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/special-report') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Special Reports & Issues</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/backgrounders') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Backgrounders</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/reviewing-chinese-culture') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">Reviewing Chinese Culture
-                                                                        </span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="nav-item">
-                                                                    <a href="{{ url('category/orca-in-hatha') }}"
-                                                                        class="nav-link parent">
-                                                                        <span class="text">ORCA in हिन्दी </span>
-                                                                    </a>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                    <div class="orca-stimson-mega-inner">
+                                        <div class="orca-stimson-mega-intro">
+                                            <span class="orca-stimson-kicker">Explore ORCA</span>
+                                            <h2>Publications</h2>
+                                            <p>Research, analysis and perspectives on China and Asia.</p>
+                                            <a href="{{ url('pages/publication') }}" class="orca-stimson-overview">Publication overview <i class="fa-solid fa-arrow-right"></i></a>
+                                        </div>
+                                        <div class="orca-stimson-link-groups">
+                                            <div class="orca-stimson-link-group">
+                                                <span class="orca-stimson-group-title">Research &amp; analysis</span>
+                                                <ul class="nav-list list-unstyled">
+                                                    <li class="nav-item"><a href="{{ url('category/cicm') }}" class="nav-link parent"><span class="text">Conversations In Chinese Media</span></a></li>
+                                                    <li class="nav-item"><a href="{{ url('category/opinion-pieces') }}" class="nav-link parent"><span class="text">Opinion Pieces</span></a></li>
+                                                    <li class="nav-item"><a href="{{ url('category/issue-brief') }}" class="nav-link parent"><span class="text">Issue Brief</span></a></li>
+                                                </ul>
                                             </div>
-                                            @foreach ($layout_latest_articles as $article)
-                                                @php
-                                                    $category = $article->categoryData;
-                                                    $author = $article->authorData;
-                                                @endphp
-                                                <div class="col-12 col-md-6 col-lg-3">
-                                                    <div class="megamenu-item">
-                                                        <div
-                                                            class="card has-full-image vh-50 small-shadow rounded parent">
-                                                            <!-- Image -->
-                                                            <div class="image-wrapper hover-up-down">
-                                                                <x-webp-image
-                                                                    src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
-                                                                    alt="{{ $article->title }}" class="image" />
-                                                            </div>
-                                                            <!-- Body -->
-                                                            <div class="card-body align-v-bottom">
-                                                                <div class="holder">
-                                                                    @if ($category)
-                                                                        <a href="{{ url('category/' . $category->slug) }}"
-                                                                            class="link">
-                                                                            <span
-                                                                                class="badge outline primary primary-hover">
-                                                                                <span
-                                                                                    class="badge-text white-75 white-hover">{{ $category->category }}</span>
-                                                                            </span>
-                                                                        </a>
-                                                                    @endif
-                                                                    <h3 class="megamenuimg title text-style-9 white">
-                                                                        <a href="{{ $article->frontend_url }}" class="link white">
-                                                                            {{ $article->title }}
-                                                                        </a>
-                                                                    </h3>
-                                                                    @if ($author)
-                                                                        <span
-                                                                            class="mt-1 badge outline gray-50 secondary-hover">
-                                                                            <span
-                                                                                class="badge-text gray white-hover">{{ $author->name }}</span>
-                                                                        </span>
-                                                                    @endif
-                                                                    <hr class="gray-25">
-                                                                    <!-- Metadata -->
-                                                                    <div class="card-metadata">
-                                                                        <div class="item">
-                                                                            <a href="{{ $article->frontend_url }}"
-                                                                                class="link gray primary-hover"><i
-                                                                                    class="fa-solid fa-calendar-days icon"></i>{{ optional($article->created_at)->format('F j, Y') }}</a>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <!-- Overlay -->
-                                                            <div class="overlay black"></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            @endforeach
+                                            <div class="orca-stimson-link-group">
+                                                <span class="orca-stimson-group-title">Reports &amp; explainers</span>
+                                                <ul class="nav-list list-unstyled">
+                                                    <li class="nav-item"><a href="{{ url('category/special-report') }}" class="nav-link parent"><span class="text">Special Reports &amp; Issues</span></a></li>
+                                                    <li class="nav-item"><a href="{{ url('category/backgrounders') }}" class="nav-link parent"><span class="text">Backgrounders</span></a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="orca-stimson-link-group">
+                                                <span class="orca-stimson-group-title">Culture &amp; language</span>
+                                                <ul class="nav-list list-unstyled">
+                                                    <li class="nav-item"><a href="{{ url('category/reviewing-chinese-culture') }}" class="nav-link parent"><span class="text">Reviewing Chinese Culture</span></a></li>
+                                                    <li class="nav-item"><a href="{{ url('category/orca-in-hatha') }}" class="nav-link parent"><span class="text">ORCA in हिन्दी</span></a></li>
+                                                </ul>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
