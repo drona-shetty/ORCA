@@ -450,3 +450,251 @@
     .orca-site-header .orca-feature-copy strong { font-size: 13px; }
     .orca-site-header .orca-about-links { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================
+   ORCA NAVIGATION — Publications and Projects mega menus
+   ========================================================== */
+.orca-site-header .orca-publications-panel {
+    padding-top: 34px !important;
+    padding-bottom: 38px !important;
+}
+.orca-site-header .orca-publications-panel .orca-mega-heading {
+    margin-bottom: 24px;
+}
+.orca-site-header .orca-publication-card {
+    display: flex;
+    height: 100%;
+    min-height: 230px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e8e5e3;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.orca-site-header .orca-publication-card:hover {
+    border-color: rgba(227,31,36,.55);
+    box-shadow: 0 10px 24px rgba(30,25,25,.08);
+    transform: translateY(-2px);
+}
+.orca-site-header .orca-publication-image {
+    display: block;
+    height: 126px;
+    overflow: hidden;
+    background: #f1eeec;
+}
+.orca-site-header .orca-publication-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+.orca-site-header .orca-publication-card:hover .orca-publication-image img {
+    transform: scale(1.045);
+}
+.orca-site-header .orca-publication-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 13px 14px 14px;
+}
+.orca-site-header .orca-publication-copy small {
+    margin-bottom: 7px;
+    color: #e31f24;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+.orca-site-header .orca-publication-copy strong {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #29272a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+.orca-site-header .orca-publication-copy em {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    color: #777174;
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 750;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.orca-site-header .orca-publication-card:hover .orca-publication-copy em {
+    color: #e31f24;
+}
+
+/* Projects tabs retain the reference site's three-part information architecture. */
+.orca-site-header .orca-project-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 0 0 13px;
+    border-bottom: 1px solid #e8e5e3;
+}
+.orca-site-header .orca-project-tabs .nav-link {
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 1px solid #e8e5e3;
+    border-radius: 0;
+    background: #f7f5f4;
+    color: #393538;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.orca-site-header .orca-project-tabs .nav-link:hover,
+.orca-site-header .orca-project-tabs .nav-link.active {
+    border-color: #e31f24;
+    background: #e31f24;
+    color: #fff;
+}
+.orca-site-header .orca-project-tab-content {
+    min-height: 190px;
+}
+.orca-site-header .orca-project-feature {
+    display: flex;
+    min-height: 178px;
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    border: 1px solid #e8e5e3;
+    background: linear-gradient(145deg, #fff 0%, #faf7f6 100%);
+    color: #29272a;
+    text-decoration: none;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.orca-site-header .orca-project-feature:hover {
+    border-color: rgba(227,31,36,.6);
+    box-shadow: 0 10px 24px rgba(30,25,25,.07);
+    transform: translateY(-2px);
+}
+.orca-site-header .orca-project-feature-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+    place-items: center;
+    background: #fff0ef;
+    color: #e31f24;
+    font-size: 17px;
+}
+.orca-site-header .orca-project-feature strong {
+    margin-bottom: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+.orca-site-header .orca-project-feature small {
+    color: #70696b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.orca-site-header .orca-project-feature em {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    color: #e31f24;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 750;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+.orca-site-header .orca-compendium-feature {
+    display: flex;
+    min-height: 155px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px 28px;
+    border-left: 3px solid #e31f24;
+    background: #f8f5f4;
+}
+.orca-site-header .orca-compendium-feature h3 {
+    margin: 0 0 6px;
+    color: #29272a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+}
+.orca-site-header .orca-compendium-feature p {
+    margin: 0;
+    color: #70696b;
+    font-size: 13px;
+}
+.orca-site-header .orca-more-panel {
+    padding-top: 30px !important;
+    padding-bottom: 32px !important;
+}
+.orca-site-header .orca-more-panel h2 {
+    margin: 0;
+    color: #29272a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+.orca-site-header .orca-more-panel p {
+    max-width: 310px;
+    margin: 10px 0 0;
+    color: #70696b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.orca-site-header .orca-more-panel .orca-about-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 25px;
+}
+@media (max-width: 991.98px) {
+    .orca-site-header .orca-publication-card {
+        min-height: 0;
+        flex-direction: row;
+    }
+    .orca-site-header .orca-publication-image {
+        flex: 0 0 35%;
+        height: auto;
+        min-height: 112px;
+    }
+    .orca-site-header .orca-publication-copy strong {
+        font-size: 13px;
+        -webkit-line-clamp: 3;
+    }
+    .orca-site-header .orca-project-tabs {
+        gap: 6px;
+        margin-bottom: 15px;
+    }
+    .orca-site-header .orca-project-tabs .nav-link {
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+    .orca-site-header .orca-project-feature {
+        min-height: 130px;
+    }
+    .orca-site-header .orca-compendium-feature {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    .orca-site-header .orca-more-panel .orca-about-links {
+        grid-template-columns: 1fr;
+    }
+}
