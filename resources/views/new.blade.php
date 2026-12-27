@@ -241,10 +241,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const dots = Array.from(pagination.children);
         function paint() {
             slides.forEach(function (slide, i) {
-                const isLeft = i === index - 1;
-                const isRight = i === index + 1;
-                slide.classList.toggle('is-active', i === index);
-                slide.classList.toggle('is-near', isLeft || isRight);
+                const distance = i - index;
+                const isLeft = distance < 0 && distance >= -2;
+                const isRight = distance > 0 && distance <= 2;
+                slide.classList.toggle('is-active', distance === 0);
+                slide.classList.toggle('is-near', Math.abs(distance) === 1);
+                slide.classList.toggle('is-fold', isLeft || isRight);
                 slide.classList.toggle('is-left', isLeft);
                 slide.classList.toggle('is-right', isRight);
             });
