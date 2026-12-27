@@ -399,3 +399,97 @@
 .orca-v2-video-demo .orca-v2-video-frame video{object-fit:cover}
 .orca-v2-video-demo-label{display:none}
 @media(max-width:900px){.orca-v2-video-stack{grid-template-rows:auto auto;gap:24px}.orca-v2-video-frame{aspect-ratio:16/9}}
+
+
+/* Shared inner-width system: section backgrounds remain full bleed. */
+.orca-v2-hero-inner,
+.orca-v2-cicm-strip-inner,
+.orca-v2-more-inner,
+.orca-v2-briefs > .orca-v2-section-head,
+.orca-v2-briefs > .orca-v2-brief-grid {
+    width: 100%;
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+}
+@media (max-width: 1399px) {
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 1140px; }
+}
+@media (max-width: 1199px) {
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 960px; }
+}
+@media (max-width: 991px) {
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: 720px; }
+}
+@media (max-width: 767px) {
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid {
+        max-width: 540px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+@media (max-width: 575px) {
+    .orca-v2-hero-inner,
+    .orca-v2-cicm-strip-inner,
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-briefs > .orca-v2-brief-grid { max-width: none; }
+}
+
+/* The ticker has no label: only the scrolling publication titles remain. */
+.orca-v2-cicm-strip { padding: 12px 0; }
+.orca-v2-cicm-strip-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 30px;
+}
+.orca-v2-cicm-strip-inner .orca-v2-strip-viewport { flex: 1 1 auto; }
+.orca-v2-cicm-strip-inner .orca-v2-strip-more { flex: 0 0 auto; }
+
+/* Main-width sections: inner content follows the shared header/footer container. */
+.orca-v2-hero { padding-top: 38px; padding-bottom: 42px; }
+.orca-v2-hero-inner { width: 100%; gap: 38px; }
+.orca-v2-more-inner { width: 100%; }
+.orca-v2-briefs > .orca-v2-section-head,
+.orca-v2-briefs > .orca-v2-brief-grid { width: 100%; }
+
+/* Supporting sections use a deliberately intermediate content width. */
+.orca-v2-special > .orca-v2-section-head,
+.orca-v2-report-carousel,
+.orca-v2-cp-grid,
+.orca-v2-spotlight-inner {
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.orca-v2-special > .orca-v2-section-head { padding-left: 12px; padding-right: 12px; box-sizing: border-box; }
+.orca-v2-report-carousel { max-width: 1140px; }
+.orca-v2-cp-grid { max-width: 1140px; }
+.orca-v2-spotlight-inner { max-width: 1140px; }
+@media (max-width: 767px) {
+    .orca-v2-cicm-strip { padding: 10px 0; }
+    .orca-v2-cicm-strip-inner { width: calc(100% - 30px); padding-left: 0; padding-right: 0; gap: 12px; }
+    .orca-v2-hero { padding-top: 24px; padding-bottom: 30px; }
+    .orca-v2-special > .orca-v2-section-head { padding-left: 0; padding-right: 0; }
+}
