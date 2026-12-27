@@ -180,14 +180,13 @@ class HomepageController extends Controller
             ->first();
 
         // ==========================================
-        // Latest CICM publications from the previous seven days.
+        // Seven latest approved CICM publications.
         $latestCicmArticles = Article::select($articleColumns)
             ->with(['articleCategory:id,category,slug'])
             ->where('status', 'approved')
             ->where('category', 20)
-            ->where('created_at', '>=', now()->subDays(7))
             ->latest('created_at')
-            ->take(6)
+            ->take(7)
             ->get();
 
         // 6. LATEST PODCAST
