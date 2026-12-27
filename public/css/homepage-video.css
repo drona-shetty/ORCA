@@ -712,3 +712,12 @@
     .orca-v2-section-head h2,.orca-v2-more-heading h2{font-size:clamp(26px,7vw,32px)}
     .orca-v2-heading-accent{padding-bottom:7px}
 }
+
+/* More from ORCA keeps the accent colour without the decorative underline. */
+.orca-v2-more-heading .orca-v2-heading-accent{
+    padding-bottom: 0;
+}
+.orca-v2-more-heading .orca-v2-heading-accent::before,
+.orca-v2-more-heading .orca-v2-heading-accent::after{
+    display: none;
+}
