@@ -174,16 +174,6 @@ if (Auth::check()) {
 <body class="shock-body publicationbody">
     <!-- ORCA editorial navigation -->
     <header id="header" class="shock-header hidden-print orca-site-header">
-        <div class="orca-header-topline">
-            <div class="container">
-                <span>Organisation for Research on China and Asia</span>
-                <div class="orca-header-utility">
-                    <a href="{{ url('pages/contact') }}">Contact</a>
-                    <a href="{{ url('pages/submission') }}">Write for ORCA</a>
-                    <a href="{{ url('pages/consultancy') }}">ORCA Consultancy</a>
-                </div>
-            </div>
-        </div>
         <nav id="navbar" class="navbar navbar-expand-lg orca-header-nav" aria-label="Main navigation">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}" aria-label="ORCA home">
@@ -201,38 +191,45 @@ if (Auth::check()) {
 
                 <div id="navbar-items" class="collapse navbar-collapse">
                     <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('pages/about') }}">About</a>
+                        </li>
+
                         <li class="nav-item dropdown orca-nav-dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Research</a>
-                            <div class="dropdown-menu orca-mega-panel">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Publications</a>
+                            <div class="dropdown-menu orca-mega-panel orca-publications-panel">
                                 <div class="container">
                                     <div class="orca-mega-heading">
-                                        <div><span class="orca-eyebrow">Explore our research</span><h2>Research &amp; Analysis</h2></div>
-                                        <a href="{{ url('pages/publication') }}" class="orca-mega-all">All publications <i class="fa-solid fa-arrow-right"></i></a>
+                                        <div><span class="orca-eyebrow">Research &amp; analysis</span><h2>Publications</h2></div>
+                                        <a href="{{ url('pages/publication') }}" class="orca-mega-all">Overview <i class="fa-solid fa-arrow-right"></i></a>
                                     </div>
                                     <div class="row g-4">
-                                        <div class="col-12 col-lg-4">
-                                            <h3 class="orca-mega-label">By publication</h3>
+                                        <div class="col-12 col-lg-3">
+                                            <h3 class="orca-mega-label">Explore publications</h3>
                                             <ul class="orca-mega-links">
+                                                <li><a href="{{ url('pages/publication') }}"><strong>Overview</strong></a></li>
                                                 <li><a href="{{ url('category/cicm') }}">Conversations in Chinese Media</a></li>
                                                 <li><a href="{{ url('category/opinion-pieces') }}">Opinion Pieces</a></li>
-                                                <li><a href="{{ url('category/issue-brief') }}">Issue Briefs</a></li>
+                                                <li><a href="{{ url('category/issue-brief') }}">Issue Brief</a></li>
                                                 <li><a href="{{ url('category/special-report') }}">Special Reports &amp; Issues</a></li>
                                                 <li><a href="{{ url('category/backgrounders') }}">Backgrounders</a></li>
                                                 <li><a href="{{ url('category/reviewing-chinese-culture') }}">Reviewing Chinese Culture</a></li>
                                                 <li><a href="{{ url('category/orca-in-hatha') }}">ORCA in हिन्दी</a></li>
                                             </ul>
                                         </div>
-                                        <div class="col-12 col-lg-8">
-                                            <h3 class="orca-mega-label">Latest from ORCA</h3>
+                                        <div class="col-12 col-lg-9">
+                                            <h3 class="orca-mega-label">Latest publications</h3>
                                             <div class="row g-3">
-                                                @foreach ($layout_latest_articles->take(2) as $article)
-                                                    <div class="col-12 col-md-6">
-                                                        <a class="orca-feature-link" href="{{ $article->frontend_url }}">
-                                                            <span class="orca-feature-image"><x-webp-image src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" /></span>
-                                                            <span class="orca-feature-copy">
+                                                @foreach ($layout_latest_articles->take(3) as $article)
+                                                    <div class="col-12 col-md-4">
+                                                        <a class="orca-publication-card" href="{{ $article->frontend_url }}">
+                                                            <span class="orca-publication-image">
+                                                                <x-webp-image src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" />
+                                                            </span>
+                                                            <span class="orca-publication-copy">
                                                                 <small>{{ optional($article->categoryData)->category ?? 'Research' }}</small>
                                                                 <strong>{{ $article->title }}</strong>
-                                                                <em>Read analysis <i class="fa-solid fa-arrow-right"></i></em>
+                                                                <em>Read publication <i class="fa-solid fa-arrow-right"></i></em>
                                                             </span>
                                                         </a>
                                                     </div>
@@ -246,28 +243,55 @@ if (Auth::check()) {
 
                         <li class="nav-item dropdown orca-nav-dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Projects</a>
-                            <div class="dropdown-menu orca-mega-panel">
+                            <div class="dropdown-menu orca-mega-panel orca-projects-panel">
                                 <div class="container">
                                     <div class="orca-mega-heading">
-                                        <div><span class="orca-eyebrow">Our initiatives</span><h2>Projects &amp; Platforms</h2></div>
+                                        <div><span class="orca-eyebrow">Our initiatives</span><h2>Projects</h2></div>
                                     </div>
-                                    <div class="row g-4">
-                                        <div class="col-12 col-md-4">
-                                            <h3 class="orca-mega-label">Research platforms</h3>
-                                            <ul class="orca-mega-links">
-                                                <li><a href="{{ url('category/special-report') }}">Special Reports &amp; Issues</a></li>
-                                                <li><a href="{{ url('category/mapping-china') }}">Mapping China</a></li>
-                                                <li><a href="{{ url('pages/dashboards') }}">Dashboards</a></li>
-                                                <li><a href="{{ url('pages/india-china-trade-dashboard') }}">India–China Trade Dashboard</a></li>
-                                                <li><a href="{{ url('pages/infographics') }}">Infographics</a></li>
-                                                <li><a href="{{ url('https://orcasia.org/episodesofexchanges') }}">Episodes of India–China Exchanges</a></li>
-                                            </ul>
+                                    <ul class="nav nav-tabs orca-project-tabs" id="orca-project-tabs" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" href="{{ url('category/special-report') }}">Special Reports &amp; Issues</a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="orca-digital-tab" data-bs-toggle="tab" data-bs-target="#orca-digital" type="button" role="tab" aria-controls="orca-digital" aria-selected="true">Digital Media</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="orca-compendium-tab" data-bs-toggle="tab" data-bs-target="#orca-compendium" type="button" role="tab" aria-controls="orca-compendium" aria-selected="false">Compendium</button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content orca-project-tab-content">
+                                        <div class="tab-pane fade show active" id="orca-digital" role="tabpanel" aria-labelledby="orca-digital-tab">
+                                            <div class="row g-3">
+                                                <div class="col-12 col-md-4">
+                                                    <a class="orca-project-feature" href="{{ url('pages/dashboards') }}">
+                                                        <span class="orca-project-feature-icon"><i class="fa-solid fa-chart-line"></i></span>
+                                                        <strong>Dashboards</strong>
+                                                        <small>Explore interactive data and research dashboards.</small>
+                                                        <em>Explore <i class="fa-solid fa-arrow-right"></i></em>
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-md-4">
+                                                    <a class="orca-project-feature" href="{{ url('category/mapping-china') }}">
+                                                        <span class="orca-project-feature-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+                                                        <strong>Mapping China</strong>
+                                                        <small>Explore China's provinces, leaders and institutions.</small>
+                                                        <em>Explore <i class="fa-solid fa-arrow-right"></i></em>
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-md-4">
+                                                    <a class="orca-project-feature" href="{{ url('pages/infographics') }}">
+                                                        <span class="orca-project-feature-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                                                        <strong>Infographics</strong>
+                                                        <small>Research and insights presented visually.</small>
+                                                        <em>Explore <i class="fa-solid fa-arrow-right"></i></em>
+                                                    </a>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="col-12 col-md-8">
-                                            <div class="orca-project-tiles">
-                                                <a href="{{ url('category/mapping-china') }}"><span class="orca-project-icon"><i class="fa-solid fa-map-location-dot"></i></span><strong>Mapping China</strong><small>Explore China's provinces, leaders and institutions.</small></a>
-                                                <a href="{{ url('pages/dashboards') }}"><span class="orca-project-icon"><i class="fa-solid fa-chart-line"></i></span><strong>Data &amp; Dashboards</strong><small>Explore data-driven research and visual analysis.</small></a>
-                                                <a href="{{ url('pages/infographics') }}"><span class="orca-project-icon"><i class="fa-solid fa-chart-pie"></i></span><strong>Infographics</strong><small>Research insights in visual form.</small></a>
+                                        <div class="tab-pane fade" id="orca-compendium" role="tabpanel" aria-labelledby="orca-compendium-tab">
+                                            <div class="orca-compendium-feature">
+                                                <div><span class="orca-eyebrow">Compendium</span><h3>Episodes of India–China Exchanges</h3><p>Modern Bridges and Resonant Connections.</p></div>
+                                                <a href="{{ url('episodesofexchanges') }}" class="orca-mega-all">Explore compendium <i class="fa-solid fa-arrow-right"></i></a>
                                             </div>
                                         </div>
                                     </div>
@@ -275,22 +299,24 @@ if (Auth::check()) {
                             </div>
                         </li>
 
-                        <li class="nav-item"><a class="nav-link" href="{{ url('pages/orcafiles') }}">Podcasts</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('pages/orcafiles') }}">Podcast</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ url('pages/gcns') }}">GCNS</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ url('pages/events') }}">Events</a></li>
+
                         <li class="nav-item dropdown orca-nav-dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">About</a>
-                            <div class="dropdown-menu orca-mega-panel orca-about-panel">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+                            <div class="dropdown-menu orca-mega-panel orca-more-panel">
                                 <div class="container">
                                     <div class="row g-4">
-                                        <div class="col-12 col-md-4"><span class="orca-eyebrow">Who we are</span><h2>About ORCA</h2><p>Independent research and perspectives on China and Asia.</p><a class="orca-mega-all" href="{{ url('pages/about') }}">Discover ORCA <i class="fa-solid fa-arrow-right"></i></a></div>
+                                        <div class="col-12 col-md-4">
+                                            <span class="orca-eyebrow">More from ORCA</span>
+                                            <h2>Connect with us</h2>
+                                            <p>Discover our people, opportunities and wider work.</p>
+                                        </div>
                                         <div class="col-12 col-md-8">
                                             <ul class="orca-mega-links orca-about-links">
-                                                <li><a href="{{ url('pages/about') }}">About ORCA</a></li>
-                                                <li><a href="{{ url('pages/team') }}">Our Team</a></li>
-                                                <li><a href="{{ url('pages/authors') }}">Contributors</a></li>
-                                                <li><a href="{{ url('pages/submission') }}">Write for Us</a></li>
                                                 <li><a href="{{ url('pages/contact') }}">Contact &amp; Vacancies</a></li>
+                                                <li><a href="{{ url('pages/authors') }}">Contributors</a></li>
                                                 <li><a href="{{ url('pages/consultancy') }}">ORCA Consultancy</a></li>
                                             </ul>
                                         </div>
@@ -302,7 +328,6 @@ if (Auth::check()) {
                     <ul class="navbar-nav orca-nav-actions">
                         <li class="nav-item"><a class="orca-search-button" href="#shock-search-bar" rel="nofollow" data-bs-toggle="offcanvas" data-bs-target="#shock-search-bar" aria-controls="shock-search-bar" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
                     </ul>
-                    <a href="{{ url('pages/submission') }}" class="orca-nav-cta">Write for ORCA <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
         </nav>
