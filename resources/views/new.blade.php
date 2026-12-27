@@ -11,17 +11,6 @@
 
 <section class="orca-v2-hero">
     <div class="orca-v2-hero-inner">
-        <div class="orca-v2-latest-list">
-            <span class="orca-v2-kicker">Latest research</span>
-            @forelse($latestCategoryArticles as $article)
-                <a class="orca-v2-latest-item" href="{{ $article->frontend_url }}">
-                    <span class="orca-v2-thumb"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></span>
-                    <span><strong>{{ $article->title }}</strong><small>{{ optional($article->created_at)->format('M d, Y') }}</small></span>
-                </a>
-            @empty
-                <p class="orca-v2-muted">Latest research and analysis from ORCA.</p>
-            @endforelse
-        </div>
         <div class="orca-v2-lead">
             @if($heroArticle)
                 <a class="orca-v2-lead-image" href="{{ $heroArticle->frontend_url }}"><img src="{{ orcaImage('images/article/' . $heroArticle->title_image, 'original') }}" alt="{{ $heroArticle->title }}"><i></i></a>
@@ -34,6 +23,17 @@
             @else
                 <div class="orca-v2-lead-empty"><span>ORCA</span><h1>Research and perspectives on China and Asia</h1></div>
             @endif
+        </div>
+        <div class="orca-v2-latest-list">
+            <span class="orca-v2-kicker">Latest research</span>
+            @forelse($latestCategoryArticles as $article)
+                <a class="orca-v2-latest-item" href="{{ $article->frontend_url }}">
+                    <span class="orca-v2-thumb"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></span>
+                    <span><strong>{{ $article->title }}</strong><small>{{ optional($article->created_at)->format('M d, Y') }}</small></span>
+                </a>
+            @empty
+                <p class="orca-v2-muted">Latest research and analysis from ORCA.</p>
+            @endforelse
         </div>
         <div class="orca-v2-video-stack">
             @forelse($homepageVideos as $video)
@@ -70,17 +70,104 @@
 
 <section class="orca-v2-special">
     <div class="orca-v2-section-head"><div><span class="orca-v2-eyebrow">Research collections</span><h2>Special reports</h2><p>In-depth research and special issues on China and Asia.</p></div><a href="{{ url('/category/special-reports') }}">Explore all reports ↗</a></div>
-    <div class="orca-v2-report-grid">
-        @forelse($carouselArticles as $article)
-            <article class="orca-v2-report-card">
-                <a class="orca-v2-report-copy" href="{{ $article->frontend_url }}"><span>Special report</span><h3>{{ $article->title }}</h3>@if($article->subtitle)<p>{{ $article->subtitle }}</p>@endif<time>{{ optional($article->created_at)->format('d M Y') }}</time></a>
-                <a class="orca-v2-report-image" href="{{ $article->frontend_url }}"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></a>
-            </article>
-        @empty
-            <p class="orca-v2-empty">Special reports will appear here.</p>
-        @endforelse
+    <div class="orca-v2-report-carousel" data-orca-report-carousel>
+        <button class="orca-v2-report-nav is-prev" type="button" aria-label="Previous special report">‹</button>
+        <div class="orca-v2-report-viewport">
+            <div class="orca-v2-report-track">
+                @forelse($carouselArticles as $article)
+                    <article class="orca-v2-report-slide">
+                        <a class="orca-v2-report-poster" href="{{ $article->frontend_url }}">
+                            <img src="{{ orcaImage('images/article/' . $article->title_image, 'original') }}" alt="{{ $article->title }}" loading="lazy">
+                            <span class="orca-v2-report-overlay">
+                                <small>Special report</small>
+                                <strong>{{ $article->title }}</strong>
+                                @if($article->subtitle)<em>{{ $article->subtitle }}</em>@endif
+                                <span class="orca-v2-report-open">Explore report <b>↗</b></span>
+                            </span>
+                        </a>
+                    </article>
+                @empty
+                    <p class="orca-v2-empty">Special reports will appear here.</p>
+                @endforelse
+            </div>
+        </div>
+        <button class="orca-v2-report-nav is-next" type="button" aria-label="Next special report">›</button>
+        <div class="orca-v2-report-pagination" aria-label="Special report slider pagination"></div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-orca-report-carousel]').forEach(function (carousel) {
+        const viewport = carousel.querySelector('.orca-v2-report-viewport');
+        const track = carousel.querySelector('.orca-v2-report-track');
+        if (!viewport || !track) return;
+        const originals = Array.from(track.children).filter(el => el.classList.contains('orca-v2-report-slide'));
+        if (!originals.length) return;
+        if (originals.length === 1) {
+            originals[0].classList.add('is-active');
+            return;
+        }
+        const firstClone = originals[0].cloneNode(true);
+        const lastClone = originals[originals.length - 1].cloneNode(true);
+        firstClone.setAttribute('aria-hidden', 'true');
+        lastClone.setAttribute('aria-hidden', 'true');
+        track.insertBefore(lastClone, originals[0]);
+        track.appendChild(firstClone);
+        let slides = Array.from(track.querySelectorAll('.orca-v2-report-slide'));
+        let index = 1;
+        let timer = null;
+        let moving = false;
+        const dots = carousel.querySelector('.orca-v2-report-pagination');
+        originals.forEach(function (_, i) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Go to special report ' + (i + 1));
+            dot.addEventListener('click', function () { go(i + 1); restart(); });
+            dots.appendChild(dot);
+        });
+        function paint(animate) {
+            const active = slides[index];
+            if (!active) return;
+            track.style.transition = animate ? 'transform .7s cubic-bezier(.22,.7,.25,1)' : 'none';
+            const offset = viewport.clientWidth / 2 - (active.offsetLeft + active.offsetWidth / 2);
+            track.style.transform = 'translate3d(' + offset + 'px,0,0)';
+            slides.forEach(function (slide, i) {
+                slide.classList.toggle('is-active', i === index);
+                slide.classList.toggle('is-near', Math.abs(i-index) === 1);
+            });
+            Array.from(dots.children).forEach(function (dot, i) {
+                dot.classList.toggle('is-active', i === ((index - 1 + originals.length) % originals.length));
+            });
+        }
+        function go(next) {
+            if (moving) return;
+            moving = true;
+            index = next;
+            paint(true);
+        }
+        function restart() {
+            window.clearInterval(timer);
+            timer = window.setInterval(function () { go(index + 1); }, 5200);
+        }
+        carousel.querySelector('.is-prev').addEventListener('click', function () { go(index - 1); restart(); });
+        carousel.querySelector('.is-next').addEventListener('click', function () { go(index + 1); restart(); });
+        track.addEventListener('transitionend', function () {
+            if (index === slides.length - 1) index = 1;
+            else if (index === 0) index = slides.length - 2;
+            paint(false);
+            moving = false;
+        });
+        carousel.addEventListener('mouseenter', function () { window.clearInterval(timer); });
+        carousel.addEventListener('mouseleave', restart);
+        carousel.addEventListener('focusin', function () { window.clearInterval(timer); });
+        carousel.addEventListener('focusout', restart);
+        window.addEventListener('resize', function () { paint(false); });
+        paint(false);
+        restart();
+    });
+});
+</script>
 
 <section class="orca-v2-dark-band">
     <div class="orca-v2-dark-grid">
