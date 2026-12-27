@@ -39,22 +39,30 @@
             @endforelse
         </div>
         <div class="orca-v2-video-stack">
-            @forelse($homepageVideos as $video)
-                <article class="orca-v2-video-card">
+            @for($videoSlot = 0; $videoSlot < 2; $videoSlot++)
+                @php
+                    $video = $homepageVideos[$videoSlot] ?? null;
+                    $hasConfiguredVideo = $video && !empty($video->video_src);
+                    $demoVideoUrl = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+                    $displayVideoTitle = $video->title ?? 'ORCA video preview';
+                @endphp
+                <article class="orca-v2-video-card {{ !$hasConfiguredVideo ? 'orca-v2-video-demo' : '' }}">
                     <div class="orca-v2-video-frame">
-                        @if($video->source_type === 'upload' && $video->video_src)
-                            <video controls preload="metadata" poster="{{ $video->thumbnail_src }}"><source src="{{ $video->video_src }}"></video>
-                        @elseif($video->video_src)
-                            <iframe src="{{ $video->video_src }}" title="{{ $video->title }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        @if($hasConfiguredVideo && $video->source_type === 'upload')
+                            <video controls playsinline preload="none" poster="{{ $video->thumbnail_src }}"><source src="{{ $video->video_src }}"></video>
+                        @elseif($hasConfiguredVideo)
+                            <iframe src="{{ $video->video_src }}" title="{{ $displayVideoTitle }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
                         @else
-                            <div class="orca-v2-video-placeholder">▶</div>
+                            <video controls playsinline preload="none" aria-label="Demo video preview">
+                                <source src="{{ $demoVideoUrl }}" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                            <span class="orca-v2-video-demo-label">DEMO PREVIEW</span>
                         @endif
                     </div>
-                    <h3>{{ $video->title }}</h3>
+                    <h3>{{ $hasConfiguredVideo ? $displayVideoTitle : 'ORCA video preview' }}</h3>
                 </article>
-            @empty
-                <div class="orca-v2-video-empty"><span>ORCA FILMS</span><p>Watch conversations, explainers and perspectives from ORCA.</p><a href="{{ url('/orcafiles') }}">Explore ORCA Files ↗</a></div>
-            @endforelse
+            @endfor
         </div>
     </div>
 </section>
