@@ -89,7 +89,6 @@
 <section class="orca-v2-special">
     <div class="orca-v2-section-head">
         <div><span class="orca-v2-eyebrow">Research · Publications</span><h2>Special Reports</h2></div>
-        <a href="{{ url('/publications') }}">All publications ↗</a>
     </div>
     <div class="orca-v2-report-carousel" data-orca-report-carousel>
         <button class="orca-v2-report-nav is-prev" type="button" aria-label="Previous report">‹</button>
@@ -169,7 +168,7 @@
 
 <section class="orca-v2-more">
     <div class="orca-v2-more-inner">
-        <div class="orca-v2-more-heading"><h2>More from ORCA</h2><a href="{{ url('/publications') }}">All publications</a></div>
+        <div class="orca-v2-more-heading"><h2>More from ORCA</h2></div>
         <div class="orca-v2-more-grid">
             @forelse($latestPublications->take(4) as $article)
                 <article class="orca-v2-more-card">
