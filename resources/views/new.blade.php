@@ -221,21 +221,30 @@ document.addEventListener('DOMContentLoaded', function () {
             if (next) next.hidden = true;
             return;
         }
-        const firstClone = originals[0].cloneNode(true);
-        const lastClone = originals[originals.length - 1].cloneNode(true);
-        firstClone.setAttribute('aria-hidden', 'true');
-        lastClone.setAttribute('aria-hidden', 'true');
-        track.appendChild(firstClone);
-        track.insertBefore(lastClone, originals[0]);
+        // Keep two real-looking cards available on either side of the active
+        // slide so the coverflow never runs out of cards at the loop boundary.
+        const beforeClones = originals.slice(-2).map(function (slide) {
+            const clone = slide.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            return clone;
+        });
+        const afterClones = originals.slice(0, 2).map(function (slide) {
+            const clone = slide.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            return clone;
+        });
+        beforeClones.forEach(function (clone) { track.insertBefore(clone, track.firstChild); });
+        afterClones.forEach(function (clone) { track.appendChild(clone); });
         const slides = Array.from(track.children);
-        let index = 1;
+        const cloneCount = beforeClones.length;
+        let index = cloneCount;
         let timer = null;
         let moving = false;
         originals.forEach(function (_, i) {
             const dot = document.createElement('button');
             dot.type = 'button';
             dot.setAttribute('aria-label', 'Go to report ' + (i + 1));
-            dot.addEventListener('click', function () { go(i + 1); restart(); });
+            dot.addEventListener('click', function () { go(i + cloneCount); restart(); });
             pagination.appendChild(dot);
         });
         const dots = Array.from(pagination.children);
@@ -250,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 slide.classList.toggle('is-left', isLeft);
                 slide.classList.toggle('is-right', isRight);
             });
-            const realIndex = (index - 1 + originals.length) % originals.length;
+            const realIndex = (index - cloneCount + originals.length) % originals.length;
             dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === realIndex); });
         }
         function position(animate) {
@@ -268,8 +277,8 @@ document.addEventListener('DOMContentLoaded', function () {
             position(true);
         }
         track.addEventListener('transitionend', function () {
-            if (index === 0) { index = originals.length; position(false); }
-            else if (index === slides.length - 1) { index = 1; position(false); }
+            if (index < cloneCount) { index += originals.length; position(false); }
+            else if (index >= cloneCount + originals.length) { index -= originals.length; position(false); }
             moving = false;
         });
         function restart() { clearInterval(timer); timer = setInterval(function () { if (!moving) go(index + 1); }, 5200); }
