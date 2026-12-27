@@ -88,7 +88,7 @@
 @if(isset($carouselArticles) && $carouselArticles->isNotEmpty())
 <section class="orca-v2-special">
     <div class="orca-v2-section-head">
-        <div><h2>Special Reports</h2></div>
+        <div><h2>Special <span class="orca-v2-heading-accent">Reports</span></h2></div>
     </div>
     <div class="orca-v2-report-carousel" data-orca-report-carousel>
         <button class="orca-v2-report-nav is-prev" type="button" aria-label="Previous report">‹</button>
@@ -155,7 +155,7 @@
 </section>
 
 <section class="orca-v2-briefs">
-    <div class="orca-v2-section-head"><div><h2>Issue Briefs</h2></div><a href="{{ url('/category/issue-briefs') }}">All Issue Briefs ↗</a></div>
+    <div class="orca-v2-section-head"><div><h2>Issue <span class="orca-v2-heading-accent">Briefs</span></h2></div><a href="{{ url('/category/issue-briefs') }}">All Issue Briefs ↗</a></div>
     @if($latestIssueBriefs->isNotEmpty())
         @php($briefFeature = $latestIssueBriefs->first())
         <div class="orca-v2-brief-grid">
@@ -168,7 +168,7 @@
 
 <section class="orca-v2-more">
     <div class="orca-v2-more-inner">
-        <div class="orca-v2-more-heading"><h2>More from ORCA</h2></div>
+        <div class="orca-v2-more-heading"><h2>More from <span class="orca-v2-heading-accent">ORCA</span></h2></div>
         <div class="orca-v2-more-grid">
             @forelse($latestPublications->take(4) as $article)
                 <article class="orca-v2-more-card">
