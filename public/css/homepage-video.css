@@ -260,7 +260,7 @@
 .orca-v2-cp-empty-copy{color:#d7cfd3}
 .orca-v2-more{background:#eee;padding:48px 24px}
 .orca-v2-more-inner{width:min(1390px,100%);margin:auto}
-.orca-v2-more-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:17px;margin-bottom:30px;border-bottom:2px solid #292329}
+.orca-v2-more-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:17px;margin-bottom:30px}
 .orca-v2-more-heading h2{font:700 34px/1 Georgia,serif;color:#292329;margin:0}
 .orca-v2-more-heading>a{font:15px Arial,sans-serif;color:#a52b34;text-decoration:underline;text-underline-offset:4px}
 .orca-v2-more-grid{display:grid;grid-template-columns:1fr 1fr 1.12fr;grid-template-rows:230px 230px;gap:24px}
@@ -713,19 +713,8 @@
     .orca-v2-heading-accent{padding-bottom:7px}
 }
 
-/* More from ORCA keeps the accent colour without the decorative underline. */
-.orca-v2-more-heading .orca-v2-heading-accent{
-    padding-bottom: 0;
-}
-.orca-v2-more-heading .orca-v2-heading-accent::before,
-.orca-v2-more-heading .orca-v2-heading-accent::after{
-    display: none;
-}
 
-/* More from ORCA: remove the full-width divider below the heading, retain the word accent rule. */
-.orca-v2-more-heading{
-    border-bottom: 0;
-}
+/* More from ORCA: remove the full-width divider; retain the word accent rule. */
 .orca-v2-more-heading .orca-v2-heading-accent{
     padding-bottom: 9px;
 }
