@@ -46,11 +46,12 @@
 .orca-v2-report-track{
     display: flex;
     align-items: center;
-    gap: -30px;
+    gap: 0;
     will-change: transform;
 }
 .orca-v2-report-slide{
     flex: 0 0 25%;
+    margin-left: -30px;
     min-width: 0;
     opacity: .38;
     filter: saturate(.7) brightness(.82);
@@ -58,19 +59,26 @@
     transform-origin: center;
     transition: opacity .65s ease, filter .65s ease, transform .7s cubic-bezier(.22,.7,.25,1);
 }
+.orca-v2-report-slide:first-child{ margin-left: 0; }
+.orca-v2-report-slide.is-fold{
+    opacity: .58;
+    filter: saturate(.82) brightness(.88);
+}
 .orca-v2-report-slide.is-near{
     opacity: .72;
     filter: saturate(.9) brightness(.93);
     transform: perspective(1100px) rotateY(12deg) scale(.91);
 }
-.orca-v2-report-slide.is-near.is-left{
+.orca-v2-report-slide.is-fold.is-left{
     transform-origin: right center;
-    transform: perspective(1100px) rotateY(12deg) scale(.91);
+    transform: perspective(1100px) rotateY(12deg) scale(.86);
 }
-.orca-v2-report-slide.is-near.is-right{
+.orca-v2-report-slide.is-fold.is-right{
     transform-origin: left center;
-    transform: perspective(1100px) rotateY(-12deg) scale(.91);
+    transform: perspective(1100px) rotateY(-12deg) scale(.86);
 }
+.orca-v2-report-slide.is-near.is-left,
+.orca-v2-report-slide.is-near.is-right{ scale: 1.035; }
 .orca-v2-report-slide.is-active{
     opacity: 1;
     filter: none;
@@ -180,7 +188,9 @@
     .orca-v2-video-frame{ min-height:0; height:auto; aspect-ratio:16/9; }
     .orca-v2-report-carousel{ padding:4px 20px 22px; }
     .orca-v2-report-viewport{ padding:20px 0 25px; }
-    .orca-v2-report-track{ gap:-12px; }
+    .orca-v2-report-track{ gap:0; }
+    .orca-v2-report-slide{ margin-left:-12px; }
+    .orca-v2-report-slide:first-child{ margin-left:0; }
     .orca-v2-report-slide{ flex-basis:78%; opacity:.48; transform:none; }
     .orca-v2-report-slide.is-near{ opacity:.7; transform:scale(.94); }
     .orca-v2-report-slide.is-active{ opacity:1; transform:scale(1); }
