@@ -4,6 +4,9 @@
 @section('meta_description', 'Research and perspectives on China and Asia from the Organisation for Research on China and Asia.')
 @section('content')
 <meta property="og:image" name="thumbnail" content="{{ asset('images/orcadesign.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/homepage-video.css') }}">
 @php
     $heroArticle = $featuredArticle ?? $latestCategoryArticles->first();
