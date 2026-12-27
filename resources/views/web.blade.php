@@ -173,151 +173,420 @@ if (Auth::check()) {
 
 <body class="shock-body publicationbody">
     <!-- ORCA editorial navigation -->
-    <header id="header" class="shock-header hidden-print orca-site-header">
-        <nav id="navbar" class="navbar navbar-expand-lg orca-header-nav" aria-label="Main navigation">
+    <header id="header" class="shock-header hidden-print">
+        <!-- Navbar -->
+        <nav id="navbar" class="navbar navbar-expand-lg hover-line-center scheme-1 primary">
             <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}" aria-label="ORCA home">
-                    <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA" class="logo main-logo" />
+                <!-- Brand -->
+                <a class="navbar-brand" href="{{ url('/') }}">
+                    <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
+                        class="logo main-logo" />
+                    <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
+                        class="logo sticky-logo" />
+                    <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
+                        class="logo mobile-logo" />
                 </a>
-
-                <div class="orca-header-mobile-actions">
-                    <a class="orca-mobile-search" href="#shock-search-bar" data-bs-toggle="offcanvas" data-bs-target="#shock-search-bar" aria-label="Search">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-items" aria-controls="navbar-items" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="orca-toggle-lines"><span></span><span></span><span></span></span>
-                    </button>
-                </div>
-
-                <div id="navbar-items" class="collapse navbar-collapse">
+                <!-- Responsive menu toggle -->
+                <button class="navbar-toggler" data-bs-target="#navbar-items" data-bs-toggle="collapse"
+                    aria-expanded="false">
+                    <span class="navbar-toggler-icon">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </span>
+                </button>
+                <!-- Navbar links -->
+                <div id="navbar-items" class="collapse navbar-collapse focus-trigger">
+                    <!-- Responsive search form -->
+                    <div class="search-bar navbar-collapse-form">
+                        <div class="form-area d-only-mobile d-none scheme-1">
+                            <form action="{{ url('search') }}" method="post" class="form-fields needs-validation"
+                                novalidate="novalidate">
+                                @csrf
+                                <div class="form-row row has-icon">
+                                    <div class="form-col mb-0 form-floating">
+                                        <button class="button overlay-button"><x-webp-image class="overlay-image-icon"
+                                                src="{{ asset('svg/send-outline.svg') }}" alt="Icon name"
+                                                data-shock-icon="32" /></button>
+                                        <input id="InputSearchMobile" class="form-control focus-trigger-field"
+                                            name="InputSearchMobile" placeholder="Type keywords..."
+                                            required="required">
+                                        <label for="InputSearchMobile" class="form-label">Type keywords...</label>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Link -->
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url('pages/about') }}">About</a>
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link" href="{{ url('pages/about') }}">
+                                <span class="text">About</span>
+                            </a>
                         </li>
-
-                        <li class="nav-item dropdown orca-nav-dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Publications</a>
-                            <div class="dropdown-menu orca-mega-panel orca-publications-panel">
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
+                                <span class="text">Publications</span><x-webp-image class="image-icon dropdown-icon"
+                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
+                                    data-shock-icon="32" />
+                            </a>
+                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
                                 <div class="container">
-                                    <div class="orca-mega-heading">
-                                        <div><span class="orca-eyebrow">Research &amp; analysis</span><h2>Publications</h2></div>
-                                        <a href="{{ url('pages/publication') }}" class="orca-mega-all">Overview <i class="fa-solid fa-arrow-right"></i></a>
-                                    </div>
-                                    <div class="row g-4">
-                                        <div class="col-12 col-lg-3">
-                                            <h3 class="orca-mega-label">Explore publications</h3>
-                                            <ul class="orca-mega-links">
-                                                <li><a href="{{ url('pages/publication') }}"><strong>Overview</strong></a></li>
-                                                <li><a href="{{ url('category/cicm') }}">Conversations in Chinese Media</a></li>
-                                                <li><a href="{{ url('category/opinion-pieces') }}">Opinion Pieces</a></li>
-                                                <li><a href="{{ url('category/issue-brief') }}">Issue Brief</a></li>
-                                                <li><a href="{{ url('category/special-report') }}">Special Reports &amp; Issues</a></li>
-                                                <li><a href="{{ url('category/backgrounders') }}">Backgrounders</a></li>
-                                                <li><a href="{{ url('category/reviewing-chinese-culture') }}">Reviewing Chinese Culture</a></li>
-                                                <li><a href="{{ url('category/orca-in-hatha') }}">ORCA in हिन्दी</a></li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-12 col-lg-9">
-                                            <h3 class="orca-mega-label">Latest publications</h3>
-                                            <div class="row g-3">
-                                                @foreach ($layout_latest_articles->take(3) as $article)
-                                                    <div class="col-12 col-md-4">
-                                                        <a class="orca-publication-card" href="{{ $article->frontend_url }}">
-                                                            <span class="orca-publication-image">
-                                                                <x-webp-image src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" />
-                                                            </span>
-                                                            <span class="orca-publication-copy">
-                                                                <small>{{ optional($article->categoryData)->category ?? 'Research' }}</small>
-                                                                <strong>{{ $article->title }}</strong>
-                                                                <em>Read publication <i class="fa-solid fa-arrow-right"></i></em>
-                                                            </span>
-                                                        </a>
+                                    <div class="section-inner-expanded">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6 col-lg-3">
+                                                <div class="row">
+                                                    <div class="col-12 col-md-6 col-lg-3">
+                                                        <div class="megamenu-item pt-15">
+                                                            <ul class="nav-list list-unstyled">
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('pages/publication') }}"
+                                                                        class="nav-link parent">
+                                                                        <span
+                                                                            class="text"><strong>Overview</strong></span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/cicm') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Conversations In Chinese
+                                                                            Media</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/opinion-pieces') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Opinion Pieces</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/issue-brief') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Issue Brief</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/special-report') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Special Reports & Issues</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/backgrounders') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Backgrounders</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/reviewing-chinese-culture') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">Reviewing Chinese Culture
+                                                                        </span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="{{ url('category/orca-in-hatha') }}"
+                                                                        class="nav-link parent">
+                                                                        <span class="text">ORCA in हिन्दी </span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
                                                     </div>
-                                                @endforeach
+                                                </div>
+                                            </div>
+                                            @foreach ($layout_latest_articles as $article)
+                                                @php
+                                                    $category = $article->categoryData;
+                                                    $author = $article->authorData;
+                                                @endphp
+                                                <div class="col-12 col-md-6 col-lg-3">
+                                                    <div class="megamenu-item">
+                                                        <div
+                                                            class="card has-full-image vh-50 small-shadow rounded parent">
+                                                            <!-- Image -->
+                                                            <div class="image-wrapper hover-up-down">
+                                                                <x-webp-image
+                                                                    src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}"
+                                                                    alt="{{ $article->title }}" class="image" />
+                                                            </div>
+                                                            <!-- Body -->
+                                                            <div class="card-body align-v-bottom">
+                                                                <div class="holder">
+                                                                    @if ($category)
+                                                                        <a href="{{ url('category/' . $category->slug) }}"
+                                                                            class="link">
+                                                                            <span
+                                                                                class="badge outline primary primary-hover">
+                                                                                <span
+                                                                                    class="badge-text white-75 white-hover">{{ $category->category }}</span>
+                                                                            </span>
+                                                                        </a>
+                                                                    @endif
+                                                                    <h3 class="megamenuimg title text-style-9 white">
+                                                                        <a href="{{ $article->frontend_url }}" class="link white">
+                                                                            {{ $article->title }}
+                                                                        </a>
+                                                                    </h3>
+                                                                    @if ($author)
+                                                                        <span
+                                                                            class="mt-1 badge outline gray-50 secondary-hover">
+                                                                            <span
+                                                                                class="badge-text gray white-hover">{{ $author->name }}</span>
+                                                                        </span>
+                                                                    @endif
+                                                                    <hr class="gray-25">
+                                                                    <!-- Metadata -->
+                                                                    <div class="card-metadata">
+                                                                        <div class="item">
+                                                                            <a href="{{ $article->frontend_url }}"
+                                                                                class="link gray primary-hover"><i
+                                                                                    class="fa-solid fa-calendar-days icon"></i>{{ optional($article->created_at)->format('F j, Y') }}</a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!-- Overlay -->
+                                                            <div class="overlay black"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
+                                <span class="text">Projects</span><x-webp-image class="image-icon dropdown-icon"
+                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
+                                    data-shock-icon="32" />
+                            </a>
+                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
+                                <div class="container">
+                                    <div class="section-inner-expanded">
+                                        <div class="horizontal-tab scheme-1 primary">
+                                            <!-- Projects navigation: keep only the three primary tabs -->
+                                            <ul id="projects-tab" class="nav nav-tabs js-tabs-event" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <a href="{{ url('category/special-report') }}" class="title nav-link">
+                                                        Special Reports & Issues
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button id="projects-digital-media-tab" class="title nav-link"
+                                                        aria-selected="false" aria-controls="projects-digital-media"
+                                                        data-bs-target="#projects-digital-media" data-bs-toggle="tab" role="tab">
+                                                        Digital Media
+                                                    </button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button id="projects-compendium-tab" class="title nav-link"
+                                                        aria-selected="false" aria-controls="projects-compendium"
+                                                        data-bs-target="#projects-compendium" data-bs-toggle="tab" role="tab">
+                                                        Compendium
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content">                                                
+                                                <div id="projects-digital-media" class="tab-pane fade" role="tabpanel"
+                                                    aria-labelledby="projects-digital-media-tab">
+                                                    @php
+                                                        // Latest Mapping China article
+                                                        $latest_mapping = App\Models\Article::select(
+                                                            'id',
+                                                            'category',
+                                                            'title',
+                                                            'slug',
+                                                            'title_image',
+                                                            'created_at'
+                                                        )
+                                                        ->where('category', 34)
+                                                        ->where('status', 'approved')
+                                                        ->latest('created_at')
+                                                        ->first();
+                                                        $mapping_category = $latest_mapping
+                                                            ? App\Models\Category::find($latest_mapping->category)
+                                                            : null;
+                                                        // Latest Infographic
+                                                        $latest_infographic = App\Models\Article::select(
+                                                            'id',
+                                                            'title',
+                                                            'slug',
+                                                            'subtitle',
+                                                            'title_image',
+                                                            'created_at'
+                                                        )
+                                                        ->where('category', 35)
+                                                        ->where('status', 'approved')
+                                                        ->latest('created_at')
+                                                        ->first();
+                                                    @endphp
+                                                    <div class="row g-4">
+                                                        {{-- DASHBOARDS --}}
+                                                        <div class="col-12 col-md-4">
+                                                            <div class="megamenu-item">
+                                                                <h6 class="title">
+                                                                    <a style="color: black;" href="{{ url('pages/dashboards') }}">
+                                                                        Dashboards
+                                                                    </a>
+                                                                </h6>
+                                                                <a href="{{ url('pages/india-china-trade-dashboard') }}">
+                                                                    <div class="card has-full-image small-shadow rounded parent">
+                                                                        <div class="image-wrapper hover-up-down">
+                                                                            <img
+                                                                                src="{{ orcaImage('images/jpg/dashboard1.png', 'card') }}"
+                                                                                alt="India-China Trade Dashboard"
+                                                                                class="image"
+                                                                            />
+                                                                        </div>
+                                                                        <div class="card-body align-v-bottom">
+                                                                            <div class="holder">
+                                                                                <h3 class="megamenuimg title text-style-9 white">
+                                                                                    INDIA-CHINA TRADE DASHBOARD
+                                                                                </h3>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="overlay black"></div>
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                        {{-- MAPPING CHINA --}}
+                                                        <div class="col-12 col-md-4">
+                                                            <div class="megamenu-item">
+                                                                <h6 class="title">
+                                                                    <a style="color: black;" href="{{ url('category/mapping-china') }}">
+                                                                        Mapping China
+                                                                    </a>
+                                                                </h6>
+                                                                @if($latest_mapping)
+                                                                    <a href="{{ url('article/'.$latest_mapping->id.'/'.$latest_mapping->slug) }}">
+                                                                        <div class="card has-full-image small-shadow rounded parent">
+                                                                            <div class="image-wrapper hover-up-down">
+                                                                                <img
+                                                                                    src="{{ orcaImage('images/article/' . $latest_mapping->title_image, 'card') }}"
+                                                                                    alt="{{ $latest_mapping->title }}"
+                                                                                    class="image"
+                                                                                />
+                                                                            </div>
+                                                                            <div class="card-body align-v-bottom">
+                                                                                <div class="holder">
+                                                                                    <h3 class="megamenuimg title text-style-9 white">
+                                                                                        {{ $latest_mapping->title }}
+                                                                                    </h3>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="overlay black"></div>
+                                                                        </div>
+                                                                    </a>
+                                                                @endif
+                                                            </div>
+                                                        </div>
+                                                        {{-- INFOGRAPHICS --}}
+                                                        <div class="col-12 col-md-4">
+                                                            <div class="megamenu-item">
+                                                                <h6 class="title">
+                                                                    <a style="color: black;" href="{{ url('pages/infographics') }}">
+                                                                        Infographics
+                                                                    </a>
+                                                                </h6>
+                                                                @if($latest_infographic)
+                                                                    <a href="{{ url('infographics/'.$latest_infographic->slug) }}">
+                                                                        <div class="card has-full-image small-shadow rounded parent">
+                                                                            <div class="image-wrapper hover-up-down">
+                                                                                <img
+                                                                                    src="{{ orcaImage('images/article/' . $latest_infographic->title_image, 'card') }}"
+                                                                                    alt="{{ $latest_infographic->title }}"
+                                                                                    class="image"
+                                                                                />
+                                                                            </div>
+                                                                            <div class="card-body align-v-bottom">
+                                                                                <div class="holder">
+                                                                                    <h3 class="megamenuimg title text-style-9 white">
+                                                                                        {{ $latest_infographic->title }}
+                                                                                    </h3>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="overlay black"></div>
+                                                                        </div>
+                                                                    </a>
+                                                                @endif
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="projects-compendium" class="tab-pane fade" role="tabpanel">
+                                                    <div class="row g-3">
+                                                        <div class="col-12 col-md-6 col-lg-4">
+                                                            <div class="megamenu-item">
+                                                                <h6 class="title">Compendium</h6>
+                                                                <ul class="nav-list list-unstyled">
+                                                                    <li class="nav-item">
+                                                                        <a href="{{ url('https://orcasia.org/episodesofexchanges') }}"
+                                                                            class="nav-link parent">
+                                                                            <span class="text">Episodes of
+                                                                                India-China Exchanges: Modern Bridges
+                                                                                and Resonant Connections</span>
+                                                                        </a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </li>
-
-                        <li class="nav-item dropdown orca-nav-dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Projects</a>
-                            <div class="dropdown-menu orca-mega-panel orca-projects-panel">
-                                <div class="container">
-                                    <div class="orca-mega-heading">
-                                        <div><span class="orca-eyebrow">Our initiatives</span><h2>Projects</h2></div>
-                                    </div>
-                                    <ul class="nav nav-tabs orca-project-tabs" id="orca-project-tabs" role="tablist">
-                                        <li class="nav-item" role="presentation">
-                                            <a class="nav-link" href="{{ url('category/special-report') }}">Special Reports &amp; Issues</a>
-                                        </li>
-                                        <li class="nav-item" role="presentation">
-                                            <button class="nav-link active" id="orca-digital-tab" data-bs-toggle="tab" data-bs-target="#orca-digital" type="button" role="tab" aria-controls="orca-digital" aria-selected="true">Digital Media</button>
-                                        </li>
-                                        <li class="nav-item" role="presentation">
-                                            <button class="nav-link" id="orca-compendium-tab" data-bs-toggle="tab" data-bs-target="#orca-compendium" type="button" role="tab" aria-controls="orca-compendium" aria-selected="false">Compendium</button>
-                                        </li>
-                                    </ul>
-                                    <div class="tab-content orca-project-tab-content">
-                                        <div class="tab-pane fade show active" id="orca-digital" role="tabpanel" aria-labelledby="orca-digital-tab">
-                                            <div class="row g-3">
-                                                <div class="col-12 col-md-4">
-                                                    <a class="orca-project-feature" href="{{ url('pages/dashboards') }}">
-                                                        <span class="orca-project-feature-icon"><i class="fa-solid fa-chart-line"></i></span>
-                                                        <strong>Dashboards</strong>
-                                                        <small>Explore interactive data and research dashboards.</small>
-                                                        <em>Explore <i class="fa-solid fa-arrow-right"></i></em>
-                                                    </a>
-                                                </div>
-                                                <div class="col-12 col-md-4">
-                                                    <a class="orca-project-feature" href="{{ url('category/mapping-china') }}">
-                                                        <span class="orca-project-feature-icon"><i class="fa-solid fa-map-location-dot"></i></span>
-                                                        <strong>Mapping China</strong>
-                                                        <small>Explore China's provinces, leaders and institutions.</small>
-                                                        <em>Explore <i class="fa-solid fa-arrow-right"></i></em>
-                                                    </a>
-                                                </div>
-                                                <div class="col-12 col-md-4">
-                                                    <a class="orca-project-feature" href="{{ url('pages/infographics') }}">
-                                                        <span class="orca-project-feature-icon"><i class="fa-solid fa-chart-pie"></i></span>
-                                                        <strong>Infographics</strong>
-                                                        <small>Research and insights presented visually.</small>
-                                                        <em>Explore <i class="fa-solid fa-arrow-right"></i></em>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane fade" id="orca-compendium" role="tabpanel" aria-labelledby="orca-compendium-tab">
-                                            <div class="orca-compendium-feature">
-                                                <div><span class="orca-eyebrow">Compendium</span><h3>Episodes of India–China Exchanges</h3><p>Modern Bridges and Resonant Connections.</p></div>
-                                                <a href="https://orcasia.org/episodesofexchanges" class="orca-mega-all">Explore compendium <i class="fa-solid fa-arrow-right"></i></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <li class="nav-item has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/orcafiles') }}">
+                                <span class="text"> <i style="color:black;"
+                                        class="fa-solid fa-headphones icon"></i> Podcast</span>
+                            </a>
                         </li>
-
-                        <li class="nav-item"><a class="nav-link" href="{{ url('pages/orcafiles') }}">Podcast</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ url('pages/gcns') }}">GCNS</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ url('pages/events') }}">Events</a></li>
-
-                        <li class="nav-item dropdown orca-nav-dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">More</a>
-                            <div class="dropdown-menu orca-mega-panel orca-more-panel">
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/gcns') }}">
+                                <span class="text">GCNS</span>
+                            </a>
+                        </li>
+                        <li class="nav-item has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/events') }}">
+                                <span class="text">Events</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown has-megamenu hover">
+                            <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
+                                <span class="text">More</span><x-webp-image class="image-icon dropdown-icon"
+                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
+                                    data-shock-icon="32" />
+                            </a>
+                            <div class="dropdown-menu megamenu animate fade-down" role="menu">
                                 <div class="container">
-                                    <div class="row g-4">
-                                        <div class="col-12 col-md-4">
-                                            <span class="orca-eyebrow">More from ORCA</span>
-                                            <h2>Connect with us</h2>
-                                            <p>Discover our people, opportunities and wider work.</p>
-                                        </div>
-                                        <div class="col-12 col-md-8">
-                                            <ul class="orca-mega-links orca-about-links">
-                                                <li><a href="{{ url('pages/contact') }}">Contact &amp; Vacancies</a></li>
-                                                <li><a href="{{ url('pages/authors') }}">Contributors</a></li>
-                                                <li><a href="{{ url('pages/consultancy') }}">ORCA Consultancy</a></li>
+                                    <div class="section-inner-expanded">
+                                        <div class="megamenu-item pt-0">
+                                            <ul class="nav-list list-unstyled text-end">
+                                                <li class="nav-item">
+                                                    <a href="{{ url('pages/contact') }}"
+                                                        target="_blank" class="nav-link parent">
+                                                        <span class="text">Contact & Vacancies</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a href="{{ url('pages/authors') }}"
+                                                        target="_blank" class="nav-link parent">
+                                                        <span class="text">Contributors</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a href="{{ url('pages/consultancy') }}"
+                                                        target="_blank" class="nav-link parent">
+                                                        <span class="text">ORCA Consultancy</span>
+                                                    </a>
+                                                </li>
                                             </ul>
                                         </div>
                                     </div>
@@ -325,8 +594,14 @@ if (Auth::check()) {
                             </div>
                         </li>
                     </ul>
-                    <ul class="navbar-nav orca-nav-actions">
-                        <li class="nav-item"><a class="orca-search-button" href="#shock-search-bar" rel="nofollow" data-bs-toggle="offcanvas" data-bs-target="#shock-search-bar" aria-controls="shock-search-bar" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                    <ul class="navbar-nav navbar-icons">
+                        <!-- Search icon -->
+                        <li class="search-bar nav-item d-only-desktop">
+                            <a href="#shock-search-bar" class="nav-link" rel="nofollow" data-bs-toggle="offcanvas"
+                                data-bs-target="#shock-search-bar" aria-controls="shock-search-bar">
+                                <i class="fa-solid fa-magnifying-glass icon"></i>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
