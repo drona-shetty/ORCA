@@ -998,3 +998,75 @@
         gap: 0;
     }
 }
+
+
+/* Compact, minimal Publications dropdown */
+.shock-header .dropdown-menu.orca-stimson-mega {
+    padding: 0 !important;
+}
+.shock-header .orca-stimson-mega-inner.orca-compact-publications {
+    display: block;
+    padding: 18px 0 20px;
+}
+.shock-header .orca-compact-publication-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.shock-header .orca-compact-publication-links li {
+    min-width: 0;
+    border-bottom: 1px solid #ececea;
+}
+.shock-header .orca-compact-publication-links li:nth-child(-n+4) {
+    border-top: 1px solid #ececea;
+}
+.shock-header .orca-compact-publication-links a {
+    display: flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 2px;
+    color: #29292d;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color .18s ease, padding .18s ease;
+}
+.shock-header .orca-compact-publication-links a span {
+    flex: 0 0 auto;
+    color: #c6c6c3;
+    font-size: 15px;
+    transition: color .18s ease, transform .18s ease;
+}
+.shock-header .orca-compact-publication-links a:hover {
+    padding-left: 7px;
+    color: #e31f24;
+}
+.shock-header .orca-compact-publication-links a:hover span {
+    color: #e31f24;
+    transform: translate(2px, -2px);
+}
+@media (max-width: 991.98px) {
+    .shock-header .orca-stimson-mega-inner.orca-compact-publications {
+        padding: 8px 0 12px;
+    }
+    .shock-header .orca-compact-publication-links {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .shock-header .orca-compact-publication-links li:nth-child(-n+4) {
+        border-top: 0;
+    }
+    .shock-header .orca-compact-publication-links li:first-child {
+        border-top: 1px solid #ececea;
+    }
+    .shock-header .orca-compact-publication-links a {
+        min-height: 43px;
+        font-size: 14px;
+    }
+}
