@@ -59,6 +59,54 @@
     </div>
 </section>
 
+@if(isset($latestCicmArticles) && $latestCicmArticles->isNotEmpty())
+<section class="orca-v2-cicm-strip" aria-label="Latest seven CiCM publications">
+    <strong>LATEST 7 · CICM</strong>
+    <div class="orca-v2-strip-viewport">
+        <div class="orca-v2-strip-track">
+            @foreach($latestCicmArticles as $article)
+                <a href="{{ $article->frontend_url }}"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
+            @endforeach
+            @foreach($latestCicmArticles as $article)
+                <a href="{{ $article->frontend_url }}" tabindex="-1" aria-hidden="true"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
+            @endforeach
+        </div>
+    </div>
+    <a class="orca-v2-strip-more" href="{{ url('/pages/cicm') }}">All CICM ↗</a>
+</section>
+@endif
+
+@if(isset($carouselArticles) && $carouselArticles->isNotEmpty())
+<section class="orca-v2-special">
+    <div class="orca-v2-section-head">
+        <div><span class="orca-v2-eyebrow">Research · Publications</span><h2>Special Reports</h2></div>
+        <a href="{{ url('/publications') }}">All publications ↗</a>
+    </div>
+    <div class="orca-v2-report-carousel" data-orca-report-carousel>
+        <button class="orca-v2-report-nav is-prev" type="button" aria-label="Previous report">‹</button>
+        <div class="orca-v2-report-viewport">
+            <div class="orca-v2-report-track">
+                @foreach($carouselArticles as $article)
+                    <div class="orca-v2-report-slide">
+                        <a class="orca-v2-report-poster" href="{{ $article->frontend_url }}">
+                            <img src="{{ orcaImage('images/article/' . $article->title_image, 'original') }}" alt="{{ $article->title }}" loading="lazy">
+                            <span class="orca-v2-report-overlay">
+                                <small>{{ optional($article->articleCategory)->category ?? 'ORCA Publication' }}</small>
+                                <strong>{{ $article->title }}</strong>
+                                @if($article->subtitle)<em>{{ $article->subtitle }}</em>@endif
+                                <span class="orca-v2-report-open">Explore report <b>↗</b></span>
+                            </span>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        <button class="orca-v2-report-nav is-next" type="button" aria-label="Next report">›</button>
+        <div class="orca-v2-report-pagination" aria-label="Choose a report"></div>
+    </div>
+</section>
+@endif
+
 <section class="orca-v2-cicm-podcast">
     <div class="orca-v2-cp-grid">
         <article class="orca-v2-cp-panel">
@@ -147,6 +195,79 @@
         </div>
     @endif
 </section>
-<section class="orca-v2-write"><div><span class="orca-v2-eyebrow">Contribute to the conversation</span><h2>Write for ORCA</h2><p>Join us in advancing knowledge and fostering meaningful discussions on China and Asia.</p></div><a href="{{ url('pages/submission') }}">Submission guidelines ↗</a></section>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-orca-report-carousel]').forEach(function (carousel) {
+        const viewport = carousel.querySelector('.orca-v2-report-viewport');
+        const track = carousel.querySelector('.orca-v2-report-track');
+        const prev = carousel.querySelector('.orca-v2-report-nav.is-prev');
+        const next = carousel.querySelector('.orca-v2-report-nav.is-next');
+        const pagination = carousel.querySelector('.orca-v2-report-pagination');
+        if (!viewport || !track) return;
+        const originals = Array.from(track.children);
+        if (originals.length < 2) {
+            if (prev) prev.hidden = true;
+            if (next) next.hidden = true;
+            return;
+        }
+        const firstClone = originals[0].cloneNode(true);
+        const lastClone = originals[originals.length - 1].cloneNode(true);
+        firstClone.setAttribute('aria-hidden', 'true');
+        lastClone.setAttribute('aria-hidden', 'true');
+        track.appendChild(firstClone);
+        track.insertBefore(lastClone, originals[0]);
+        const slides = Array.from(track.children);
+        let index = 1;
+        let timer = null;
+        let moving = false;
+        originals.forEach(function (_, i) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Go to report ' + (i + 1));
+            dot.addEventListener('click', function () { go(i + 1); restart(); });
+            pagination.appendChild(dot);
+        });
+        const dots = Array.from(pagination.children);
+        function paint() {
+            slides.forEach(function (slide, i) {
+                slide.classList.toggle('is-active', i === index);
+                slide.classList.toggle('is-near', Math.abs(i - index) === 1);
+            });
+            const realIndex = (index - 1 + originals.length) % originals.length;
+            dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === realIndex); });
+        }
+        function position(animate) {
+            const slide = slides[index];
+            if (!slide) return;
+            track.style.transition = animate ? 'transform .7s cubic-bezier(.22,.7,.25,1)' : 'none';
+            const offset = viewport.clientWidth / 2 - (slide.offsetLeft + slide.offsetWidth / 2);
+            track.style.transform = 'translate3d(' + offset + 'px,0,0)';
+            paint();
+        }
+        function go(nextIndex) {
+            if (moving) return;
+            moving = true;
+            index = nextIndex;
+            position(true);
+        }
+        track.addEventListener('transitionend', function () {
+            if (index === 0) { index = originals.length; position(false); }
+            else if (index === slides.length - 1) { index = 1; position(false); }
+            moving = false;
+        });
+        function restart() { clearInterval(timer); timer = setInterval(function () { if (!moving) go(index + 1); }, 5200); }
+        prev.addEventListener('click', function () { go(index - 1); restart(); });
+        next.addEventListener('click', function () { go(index + 1); restart(); });
+        carousel.addEventListener('mouseenter', function () { clearInterval(timer); });
+        carousel.addEventListener('mouseleave', restart);
+        window.addEventListener('resize', function () { position(false); });
+        position(false);
+        restart();
+    });
+});
+</script>
+
 <div class="orca-v2-top"><a href="#" aria-label="Back to top">↑</a></div>
 @endsection
