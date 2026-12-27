@@ -482,6 +482,145 @@
 }
 
 
+/* Mobile hero sequence: lead story, horizontal latest stories, then videos. */
+@media (max-width: 767px) {
+  .orca-v2-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+  }
+
+  .orca-v2-lead {
+    order: 1;
+    width: 100%;
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .orca-v2-lead-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .orca-v2-lead-copy {
+    padding-top: 17px;
+  }
+
+  .orca-v2-latest-list {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    grid-column: auto;
+    grid-row: auto;
+    padding: 0;
+    gap: 0;
+  }
+
+  .orca-v2-latest-list > .orca-v2-kicker {
+    display: block;
+    margin: 0 0 14px;
+    color: #f1848a;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .orca-v2-latest-item {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    gap: 14px;
+    margin: 0;
+    padding: 13px 0;
+    border-bottom: 1px solid #ffffff30;
+  }
+
+  .orca-v2-latest-item:first-of-type {
+    padding-top: 0;
+  }
+
+  .orca-v2-thumb {
+    display: block;
+    width: 112px;
+    height: 78px;
+    aspect-ratio: 1.44;
+  }
+
+  .orca-v2-latest-item strong {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .orca-v2-latest-item small {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .orca-v2-video-stack {
+    order: 3;
+    width: 100%;
+    grid-column: auto;
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 18px;
+  }
+
+  .orca-v2-video-card {
+    min-width: 0;
+  }
+
+  .orca-v2-video-frame {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .orca-v2-video-card h3 {
+    margin-top: 9px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 480px) {
+  .orca-v2-hero-inner {
+    gap: 23px;
+  }
+
+  .orca-v2-lead-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .orca-v2-latest-item {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .orca-v2-thumb {
+    width: 96px;
+    height: 68px;
+  }
+
+  .orca-v2-latest-item strong {
+    font-size: 14px;
+  }
+
+  .orca-v2-video-stack {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .orca-v2-video-card h3 {
+    font-size: 16px;
+  }
+}
+
 /* Mobile refinements: desktop layout and spacing are intentionally unchanged. */
 @media (max-width: 767px) {
   .orca-v2-hero-inner { gap: 22px; }
