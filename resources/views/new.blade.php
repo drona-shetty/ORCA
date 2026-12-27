@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
             clone.setAttribute('aria-hidden', 'true');
             return clone;
         });
-        beforeClones.forEach(function (clone) { track.insertBefore(clone, track.firstChild); });
+        beforeClones.slice().reverse().forEach(function (clone) { track.insertBefore(clone, track.firstChild); });
         afterClones.forEach(function (clone) { track.appendChild(clone); });
         const slides = Array.from(track.children);
         const cloneCount = beforeClones.length;
