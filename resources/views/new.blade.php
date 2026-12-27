@@ -202,8 +202,8 @@
                 <a class="orca-v2-spotlight-button" href="{{ $secondaryFeaturedArticle->frontend_url }}">Read the feature</a>
             </div>
         </div>
-    @endif
 </section>
+@endif
 
 
 <script>
