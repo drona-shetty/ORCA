@@ -312,3 +312,28 @@
  .orca-v2-more-card:nth-child(1),.orca-v2-more-card:nth-child(2){grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){.orca-v2-more-card img{transition:none}}
+
+/* Spotlight feature — follows More from ORCA */
+.orca-v2-spotlight{background:#211c21;color:#fff;padding:56px 30px 58px;border-bottom:1px solid #8c7967}
+.orca-v2-spotlight-inner{width:min(1740px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:58px;align-items:center}
+.orca-v2-spotlight-image{display:block;position:relative;padding:12px;border:1px solid #8d8177;min-width:0}
+.orca-v2-spotlight-image:before{content:"";position:absolute;inset:12px;border:1px solid #b79b62;pointer-events:none;z-index:1}
+.orca-v2-spotlight-image img{display:block;width:100%;aspect-ratio:1.34;object-fit:cover;background:#403a40}
+.orca-v2-spotlight-copy{padding:8px 0 0}
+.orca-v2-spotlight-copy>span{display:block;color:#c6a76b;font:700 21px/1.3 Arial,sans-serif;margin-bottom:30px}
+.orca-v2-spotlight-copy h2{font:700 clamp(32px,3.2vw,58px)/1.12 Georgia,serif;margin:0;padding-bottom:27px;border-bottom:1px solid #8b7967}
+.orca-v2-spotlight-copy h2 a{color:#fff;text-decoration:none}
+.orca-v2-spotlight-copy p{font:20px/1.55 Arial,sans-serif;color:#f0ecef;margin:27px 0 28px;max-width:850px}
+.orca-v2-spotlight-button{display:inline-flex;align-items:center;justify-content:center;min-height:70px;padding:0 32px;background:#c6a76b;color:#211c21;text-decoration:none;font:700 18px Arial,sans-serif;transition:background .2s,color .2s}
+.orca-v2-spotlight-button:hover{background:#e0c58c;color:#211c21}
+@media(max-width:767px){
+ .orca-v2-spotlight{padding:36px 18px 40px}
+ .orca-v2-spotlight-inner{grid-template-columns:1fr;gap:28px}
+ .orca-v2-spotlight-image{padding:8px}
+ .orca-v2-spotlight-image:before{inset:8px}
+ .orca-v2-spotlight-image img{aspect-ratio:1.25}
+ .orca-v2-spotlight-copy>span{font-size:16px;margin-bottom:17px}
+ .orca-v2-spotlight-copy h2{font-size:31px;padding-bottom:18px}
+ .orca-v2-spotlight-copy p{font-size:16px;margin:18px 0 22px}
+ .orca-v2-spotlight-button{min-height:56px;padding:0 23px;font-size:15px}
+}
