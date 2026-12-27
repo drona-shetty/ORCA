@@ -721,3 +721,18 @@
 .orca-v2-more-heading .orca-v2-heading-accent::after{
     display: none;
 }
+
+/* More from ORCA: remove the full-width divider below the heading, retain the word accent rule. */
+.orca-v2-more-heading{
+    border-bottom: 0;
+}
+.orca-v2-more-heading .orca-v2-heading-accent{
+    padding-bottom: 9px;
+}
+.orca-v2-more-heading .orca-v2-heading-accent::before,
+.orca-v2-more-heading .orca-v2-heading-accent::after{
+    display: block;
+}
+@media(max-width:767px){
+    .orca-v2-more-heading .orca-v2-heading-accent{padding-bottom:7px;}
+}
