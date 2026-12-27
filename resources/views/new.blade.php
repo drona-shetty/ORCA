@@ -69,7 +69,7 @@
 
 @if(isset($latestCicmArticles) && $latestCicmArticles->isNotEmpty())
 <section class="orca-v2-cicm-strip" aria-label="Latest seven CiCM publications">
-    <strong>LATEST 7 · CICM</strong>
+    <div class="orca-v2-cicm-strip-inner">
     <div class="orca-v2-strip-viewport">
         <div class="orca-v2-strip-track">
             @foreach($latestCicmArticles as $article)
@@ -81,6 +81,7 @@
         </div>
     </div>
     <a class="orca-v2-strip-more" href="{{ url('/pages/cicm') }}">All CICM ↗</a>
+    </div>
 </section>
 @endif
 
