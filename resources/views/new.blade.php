@@ -129,6 +129,21 @@
     </div>
 </section>
 
+<section class="orca-v2-spotlight">
+    @if($secondaryFeaturedArticle)
+        <div class="orca-v2-spotlight-inner">
+            <a class="orca-v2-spotlight-image" href="{{ $secondaryFeaturedArticle->frontend_url }}">
+                <img src="{{ orcaImage('images/article/' . $secondaryFeaturedArticle->title_image, 'original') }}" alt="{{ $secondaryFeaturedArticle->title }}" loading="lazy">
+            </a>
+            <div class="orca-v2-spotlight-copy">
+                <span>Spotlight: feature of the month</span>
+                <h2><a href="{{ $secondaryFeaturedArticle->frontend_url }}">{{ $secondaryFeaturedArticle->title }}</a></h2>
+                @if($secondaryFeaturedArticle->subtitle)<p>{{ $secondaryFeaturedArticle->subtitle }}</p>@endif
+                <a class="orca-v2-spotlight-button" href="{{ $secondaryFeaturedArticle->frontend_url }}">Read the feature</a>
+            </div>
+        </div>
+    @endif
+</section>
 <section class="orca-v2-write"><div><span class="orca-v2-eyebrow">Contribute to the conversation</span><h2>Write for ORCA</h2><p>Join us in advancing knowledge and fostering meaningful discussions on China and Asia.</p></div><a href="{{ url('pages/submission') }}">Submission guidelines ↗</a></section>
 <div class="orca-v2-top"><a href="#" aria-label="Back to top">↑</a></div>
 @endsection
