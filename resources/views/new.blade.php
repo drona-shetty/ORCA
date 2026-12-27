@@ -57,7 +57,7 @@
 </section>
 
 <section class="orca-v2-cicm-strip">
-    <strong>CICM · LAST 7 DAYS</strong>
+    <strong>LATEST 7 · CICM</strong>
     <div class="orca-v2-strip-track">
         @forelse($latestCicmArticles as $article)
             <a href="{{ $article->frontend_url }}"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
