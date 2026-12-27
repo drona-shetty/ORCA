@@ -291,7 +291,7 @@ if (Auth::check()) {
                                         <div class="tab-pane fade" id="orca-compendium" role="tabpanel" aria-labelledby="orca-compendium-tab">
                                             <div class="orca-compendium-feature">
                                                 <div><span class="orca-eyebrow">Compendium</span><h3>Episodes of India–China Exchanges</h3><p>Modern Bridges and Resonant Connections.</p></div>
-                                                <a href="{{ url('episodesofexchanges') }}" class="orca-mega-all">Explore compendium <i class="fa-solid fa-arrow-right"></i></a>
+                                                <a href="https://orcasia.org/episodesofexchanges" class="orca-mega-all">Explore compendium <i class="fa-solid fa-arrow-right"></i></a>
                                             </div>
                                         </div>
                                     </div>
