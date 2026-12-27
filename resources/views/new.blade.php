@@ -44,23 +44,23 @@
                     $video = $homepageVideos[$videoSlot] ?? null;
                     $hasConfiguredVideo = $video && !empty($video->video_src);
                     $demoVideoUrl = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-                    $displayVideoTitle = $video->title ?? 'ORCA video preview';
+                    $displayVideoTitle = $hasConfiguredVideo ? $video->title : 'ORCA video preview';
+                    $displayVideoUrl = $hasConfiguredVideo ? $video->video_src : $demoVideoUrl;
+                    $isUpload = !$hasConfiguredVideo || $video->source_type === 'upload';
                 @endphp
                 <article class="orca-v2-video-card {{ !$hasConfiguredVideo ? 'orca-v2-video-demo' : '' }}">
-                    <div class="orca-v2-video-frame">
-                        @if($hasConfiguredVideo && $video->source_type === 'upload')
-                            <video controls playsinline preload="none" poster="{{ $video->thumbnail_src }}"><source src="{{ $video->video_src }}"></video>
-                        @elseif($hasConfiguredVideo)
-                            <iframe src="{{ $video->video_src }}" title="{{ $displayVideoTitle }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        @else
-                            <video controls playsinline preload="none" aria-label="Demo video preview">
-                                <source src="{{ $demoVideoUrl }}" type="video/mp4">
-                                Your browser does not support HTML5 video.
+                    <div class="orca-v2-video-frame" data-orca-video-frame>
+                        @if($isUpload)
+                            <video playsinline preload="none" poster="{{ $hasConfiguredVideo ? $video->thumbnail_src : '' }}">
+                                <source src="{{ $displayVideoUrl }}" type="video/mp4">
                             </video>
-                            <span class="orca-v2-video-demo-label">DEMO PREVIEW</span>
+                            <button class="orca-v2-video-play" type="button" aria-label="Play {{ $displayVideoTitle }}"><span>▶</span></button>
+                        @else
+                            <iframe src="{{ $displayVideoUrl }}" title="{{ $displayVideoTitle }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
                         @endif
                     </div>
-                    <h3>{{ $hasConfiguredVideo ? $displayVideoTitle : 'ORCA video preview' }}</h3>
+                    <h3>{{ $displayVideoTitle }}</h3>
+                    <p class="orca-v2-video-meta">Watch{{ $video->duration ?? ($videoSlot === 0 ? ', 4 min' : ', 6 min') }}</p>
                 </article>
             @endfor
         </div>
@@ -277,5 +277,17 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+document.addEventListener('click', function (event) {
+    const playButton = event.target.closest('.orca-v2-video-play');
+    if (!playButton) return;
+    const frame = playButton.closest('[data-orca-video-frame]');
+    const video = frame ? frame.querySelector('video') : null;
+    if (!video) return;
+    playButton.remove();
+    video.setAttribute('controls', 'controls');
+    video.play().catch(function () {});
+});
+</script>
 <div class="orca-v2-top"><a href="#" aria-label="Back to top">↑</a></div>
 @endsection
