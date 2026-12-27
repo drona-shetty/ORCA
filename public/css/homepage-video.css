@@ -672,3 +672,43 @@
   .orca-v2-brief-small > a img { height: 90px; }
   .orca-v2-more-grid { grid-template-columns: 1fr; grid-template-rows: 290px 250px 170px 170px; }
 }
+
+
+/* Editorial section-title treatment: ORCA red with a restrained gold rule. */
+.orca-v2-section-head h2,
+.orca-v2-more-heading h2{
+    font-family: "Roboto Slab", Georgia, serif;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+.orca-v2-heading-accent{
+    color: var(--orca-red, #e31f24);
+    display: inline-block;
+    position: relative;
+    padding-bottom: 9px;
+}
+.orca-v2-heading-accent::after{
+    content: "";
+    position: absolute;
+    left: 1px;
+    bottom: 0;
+    width: 34px;
+    height: 3px;
+    background: var(--orca-red, #e31f24);
+}
+.orca-v2-heading-accent::before{
+    content: "";
+    position: absolute;
+    left: 39px;
+    bottom: 0;
+    width: 13px;
+    height: 3px;
+    background: #b9975b;
+}
+.orca-v2-section-head h2{font-size:clamp(29px,3vw,39px);line-height:1.16}
+.orca-v2-more-heading h2{font-size:clamp(29px,3vw,38px);line-height:1.16}
+@media(max-width:767px){
+    .orca-v2-section-head{align-items:center;margin-bottom:22px}
+    .orca-v2-section-head h2,.orca-v2-more-heading h2{font-size:clamp(26px,7vw,32px)}
+    .orca-v2-heading-accent{padding-bottom:7px}
+}
