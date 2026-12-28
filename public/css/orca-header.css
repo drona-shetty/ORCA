@@ -1401,3 +1401,138 @@
         bottom: 17px;
     }
 }
+
+/* ==========================================================
+   ORCA MEGA MENUS — Minimal floating-panel direction (Option 4)
+   Visual-only overrides: preserve all existing menu content,
+   link destinations, and source order.
+   ========================================================== */
+@media (min-width: 992px) {
+    .orca-site-header .navbar .navbar-nav > .nav-item.has-megamenu {
+        position: static;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu {
+        top: calc(100% + 10px) !important;
+        right: auto !important;
+        left: 50% !important;
+        width: min(900px, calc(100vw - 48px)) !important;
+        max-width: 900px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden;
+        border: 1px solid #e9e7e5 !important;
+        border-top: 3px solid #e31f24 !important;
+        border-radius: 7px !important;
+        background: #fff !important;
+        box-shadow: 0 18px 46px rgba(25, 27, 31, .15) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu > .container {
+        width: 100%;
+        max-width: none;
+        padding: 25px 28px 27px;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu .section-inner-expanded {
+        padding: 0;
+    }
+
+    /* Publications keeps its eight existing links in their current order. */
+    .orca-site-header .orca-stimson-mega-inner.orca-compact-publications {
+        padding: 0;
+    }
+
+    .orca-site-header .orca-compact-publication-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px 12px;
+    }
+
+    .orca-site-header .orca-compact-publication-links li,
+    .orca-site-header .orca-compact-publication-links li:nth-child(-n+4) {
+        border: 0;
+    }
+
+    .orca-site-header .orca-compact-publication-links a {
+        min-height: 48px;
+        padding: 11px 14px;
+        border-radius: 3px;
+        background: #f7f7f6;
+        color: #29292d;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .orca-site-header .orca-compact-publication-links a:hover {
+        padding-left: 18px;
+        background: #f1efee;
+        color: #e31f24;
+    }
+
+    /* Existing Projects imagery becomes the visual focus of its panel. */
+    .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs {
+        margin-bottom: 20px;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image,
+    .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image .image-wrapper {
+        min-height: 154px;
+        height: 154px;
+        overflow: hidden;
+        border-radius: 4px !important;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image .megamenuimg {
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    /* More retains its three existing links, presented as matching tiles. */
+    .orca-site-header .navbar .dropdown-menu.megamenu .text-end {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-item {
+        border: 0;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link {
+        min-height: 58px;
+        padding: 12px 14px !important;
+        border-radius: 3px;
+        background: #f7f7f6;
+        font-size: 13px;
+        font-weight: 650;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .orca-site-header .navbar .dropdown-menu.megamenu {
+        border-radius: 0 !important;
+        border-top: 1px solid #e9e7e5 !important;
+        box-shadow: none !important;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu > .container {
+        padding: 14px 0 18px;
+    }
+
+    .orca-site-header .orca-compact-publication-links {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .orca-site-header .orca-compact-publication-links a {
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 3px;
+        background: #f7f7f6;
+    }
+
+    .orca-site-header .navbar .dropdown-menu.megamenu .text-end {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}
