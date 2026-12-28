@@ -141,10 +141,17 @@
         <article class="orca-v2-cp-panel">
             <div class="orca-v2-cp-heading"><h2>ORCA Files Podcast</h2><span></span></div>
             @if($latestPodcast)
-                <div class="orca-v2-podcast-feature">
-                    <div class="orca-v2-podcast-cover"><span>ORCA<br>FILES</span></div>
-                    <div class="orca-v2-podcast-track"><strong>{{ $latestPodcast->title }}</strong><small>The ORCA China and Asia Files</small></div>
-                    <a class="orca-v2-podcast-play" href="{{ $latestPodcast->embed_code }}" target="_blank" rel="noopener" aria-label="Play latest ORCA Files podcast">▶</a>
+                <div class="orca-v2-podcast-embed">
+                    <iframe
+                        src="{{ $latestPodcast->embed_code }}"
+                        title="{{ $latestPodcast->title }}"
+                        width="100%"
+                        height="152"
+                        style="border:0; border-radius:12px;"
+                        loading="lazy"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
                 </div>
                 <small class="orca-v2-cp-label">Latest episode</small>
                 <h3 class="orca-v2-cp-episode">{{ $latestPodcast->title }}</h3>

@@ -559,6 +559,20 @@
     padding: 16px;
     background: #a42d00;
 }
+
+.orca-v2-podcast-embed {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #282828;
+}
+.orca-v2-podcast-embed iframe {
+    display: block;
+    width: 100%;
+    min-height: 152px;
+    border: 0;
+}
 .orca-v2-podcast-cover {
     height: 136px;
     display: grid;
@@ -980,6 +994,7 @@
 .orca-v2-more-card-link { display:flex; flex-direction:column; width:100%; height:100%; color:inherit; text-decoration:none; }
 .orca-v2-more-artwork { position:relative; display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:center; overflow:hidden; }
 .orca-v2-report-art { align-items:center; padding:22px; background:#211c21; }
+.orca-v2-more-report-art { align-items: center; }
 .orca-v2-report-cover { position:relative; width:68%; height:78%; display:flex; flex-direction:column; justify-content:space-between; padding:18px 16px; transform:rotate(-4deg); border-left:9px solid #e31f24; background:#f5f4f2; box-shadow:10px 10px 0 rgba(255,255,255,.16); color:#211c21; }
 .orca-v2-report-cover small { font:700 11px/1.2 "Roboto",Arial,sans-serif; }
 .orca-v2-report-cover strong { display:-webkit-box; overflow:hidden; font:700 clamp(14px,1.35vw,20px)/1.2 "Roboto Slab",Georgia,serif; -webkit-line-clamp:3; -webkit-box-orient:vertical; }
