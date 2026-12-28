@@ -641,18 +641,31 @@
 .orca-v2-cp-description { margin: 0; color: #d7cfd3; font: 12px/1.5 "Roboto", Arial, sans-serif; }
 .orca-v2-cp-empty { display: grid; place-items: center; color: #4c4549; font: 20px "Roboto", Arial, sans-serif; }
 .orca-v2-cp-empty-copy { color: #d7cfd3; font-size: 13px; }
+/* CiCM and podcast descriptions: two-line preview with native expand/collapse */
 .orca-v2-description-toggle {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    width: 100%;
+    min-width: 0;
     gap: 5px;
 }
-.orca-v2-description-toggle > p { order: 1; margin: 0; }
-.orca-v2-description-toggle:not([open]) > p {
+.orca-v2-description-toggle > p {
+    order: 1;
     display: -webkit-box;
+    width: 100%;
+    max-height: 3em;
+    margin: 0;
     overflow: hidden;
+    color: #d7cfd3;
+    font: 12px/1.5 "Roboto", Arial, sans-serif;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+}
+.orca-v2-description-toggle[open] > p {
+    display: block;
+    max-height: none;
+    overflow: visible;
 }
 .orca-v2-description-toggle > summary {
     order: 2;
@@ -665,6 +678,7 @@
     text-underline-offset: 3px;
 }
 .orca-v2-description-toggle > summary::-webkit-details-marker { display: none; }
+.orca-v2-description-toggle > summary::marker { content: ""; }
 .orca-v2-description-toggle > summary::after { content: "Read more"; }
 .orca-v2-description-toggle[open] > summary::after { content: "Read less"; }
 .orca-v2-podcast-description { margin-top: 8px; }
