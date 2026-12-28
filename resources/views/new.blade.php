@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/homepage-video.css') }}">
+<link rel="stylesheet" href="{{ asset('css/homepage-refinements.css') }}">
 @php
     $heroArticle = $featuredArticle ?? $latestCategoryArticles->first();
 @endphp
@@ -21,7 +22,7 @@
                     <span class="orca-v2-kicker">{{ optional($heroArticle->articleCategory)->category ?? 'ORCA Analysis' }}</span>
                     <h1><a href="{{ $heroArticle->frontend_url }}">{{ $heroArticle->title }}</a></h1>
                     @if($heroArticle->subtitle)<p>{{ $heroArticle->subtitle }}</p>@endif
-                    <div class="orca-v2-meta"><time>{{ optional($heroArticle->created_at)->format('M d, Y') }}</time>@if($heroArticle->read_time)<span>{{ $heroArticle->read_time }} min read</span>@endif</div>
+                    <div class="orca-v2-meta">@if($heroArticle->authors && $heroArticle->authors->isNotEmpty())<span class="orca-v2-author">{{ $heroArticle->authors->pluck('name')->filter()->implode(', ') }}</span><span class="orca-v2-meta-separator">·</span>@endif<time>{{ optional($heroArticle->created_at)->format('M d, Y') }}</time>@if($heroArticle->read_time)<span>{{ $heroArticle->read_time }} min read</span>@endif</div>
                 </div>
             @else
                 <div class="orca-v2-lead-empty"><span>ORCA</span><h1>Research and perspectives on China and Asia</h1></div>
@@ -32,7 +33,7 @@
             @forelse($latestCategoryArticles as $article)
                 <a class="orca-v2-latest-item" href="{{ $article->frontend_url }}">
                     <span class="orca-v2-thumb"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></span>
-                    <span><strong>{{ $article->title }}</strong><small>{{ optional($article->created_at)->format('M d, Y') }}</small></span>
+                    <span><strong>{{ $article->title }}</strong><small>@if($article->authors && $article->authors->isNotEmpty())<span class="orca-v2-author">{{ $article->authors->pluck('name')->filter()->implode(', ') }}</span><span class="orca-v2-meta-separator">·</span>@endif{{ optional($article->created_at)->format('M d, Y') }}</small></span>
                 </a>
             @empty
                 <p class="orca-v2-muted">Latest research and analysis from ORCA.</p>
