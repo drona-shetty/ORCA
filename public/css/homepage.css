@@ -532,7 +532,7 @@
 }
 .orca-v2-cp-copy strong {
     color: #fff;
-    font: 700 18px/1.25 "Roboto Slab", Georgia, serif;
+    font: 700 20px/1.25 "Roboto Slab", Georgia, serif;
 }
 .orca-v2-cp-copy strong a { color: inherit; text-decoration: none; }
 .orca-v2-cp-copy strong a:hover { color: #ffbfc2; }
@@ -606,7 +606,7 @@
 .orca-v2-podcast-play:hover { background: #f0eeee; color: var(--orca-ink); }
 .orca-v2-cp-label { display: block; margin-top: 15px; }
 .orca-v2-cp-episode { margin: 7px 0; color: #fff; font: 700 18px/1.25 "Roboto Slab", Georgia, serif; }
-.orca-v2-cp-description { margin: 0; color: #d7cfd3; font: 12px/1.5 "Roboto Slab", Georgia, serif; }
+.orca-v2-cp-description { margin: 0; color: #d7cfd3; font: 14px/1.5 "Roboto Slab", Georgia, serif; }
 .orca-v2-cp-empty { display: grid; place-items: center; color: #4c4549; font: 20px "Roboto Slab", Georgia, serif; }
 .orca-v2-cp-empty-copy { color: #d7cfd3; font-size: 13px; }
 /* CiCM and podcast descriptions: two-line preview with native expand/collapse */
@@ -625,7 +625,7 @@
     margin: 0;
     overflow: hidden;
     color: #d7cfd3;
-    font: 12px/1.5 "Roboto Slab", Georgia, serif;
+    font: 14px/1.5 "Roboto Slab", Georgia, serif;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }
