@@ -70,6 +70,7 @@
     border: 0;
     background: var(--orca-ink);
     color: #fff;
+    border-top: 4px var(--orca-red) solid;
 }
 .orca-v2-hero-inner {
     width: min(var(--orca-container), calc(100% - 60px));
@@ -127,7 +128,7 @@
 .orca-v2-lead-copy h1 {
     margin: 0 0 13px;
     color: #fff;
-    font-size: clamp(25px, 2.4vw, 38px);
+    font-size: clamp(25px, 2vw, 38px);
     font-weight: 700;
     line-height: 1.18;
 }
@@ -136,7 +137,7 @@
 .orca-v2-lead-copy p {
     margin: 0 0 14px;
     color: #d0c9ce;
-    font: 15px/1.55 "Roboto", Arial, sans-serif;
+    font: 13px/1.55 "Roboto", Arial, sans-serif;
 }
 .orca-v2-meta {
     display: flex;
@@ -170,7 +171,7 @@
     min-width: 0;
     display: grid;
     grid-template-columns: 118px minmax(0, 1fr);
-    align-items: center;
+    align-items: start;
     gap: 17px;
     margin: 0 0 18px;
     padding: 0 0 18px;
@@ -199,7 +200,7 @@
     display: -webkit-box;
     overflow: hidden;
     color: #fff;
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.28;
     -webkit-line-clamp: 3;
@@ -275,7 +276,7 @@
 .orca-v2-video-card h3 {
     margin: 11px 0 6px;
     color: #fff;
-    font: 700 clamp(16px, 1.25vw, 20px)/1.3 "Roboto Slab", Georgia, serif;
+    font: 700 clamp(12px, 14px, 16px)/1.3 "Roboto Slab", Georgia, serif;
 }
 .orca-v2-video-meta {
     margin: 0;
@@ -564,6 +565,7 @@
     overflow: hidden;
     background: #d5d7d8;
 }
+.orca-v2-cicm-art { border-radius: 12px; }
 .orca-v2-cicm-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .orca-v2-cp-copy { display: flex; flex-direction: column; gap: 6px; padding-top: 15px; }
 .orca-v2-cp-copy small,
@@ -575,7 +577,7 @@
 }
 .orca-v2-cp-copy strong {
     color: #fff;
-    font: 700 20px/1.25 "Roboto Slab", Georgia, serif;
+    font: 700 18px/1.25 "Roboto Slab", Georgia, serif;
 }
 .orca-v2-cp-copy strong a { color: inherit; text-decoration: none; }
 .orca-v2-cp-copy strong a:hover { color: #ffbfc2; }
@@ -589,7 +591,7 @@
     align-items: center;
     gap: 12px;
     margin-top: 22px;
-    padding: 12px 18px;
+    padding: 10px 14px;
     background: var(--orca-red);
     color: #fff;
     font: 700 13px/1.3 "Roboto", Arial, sans-serif;
@@ -634,7 +636,7 @@
 }
 .orca-v2-podcast-play:hover { background: #f0eeee; color: var(--orca-ink); }
 .orca-v2-cp-label { display: block; margin-top: 15px; }
-.orca-v2-cp-episode { margin: 7px 0; color: #fff; font: 700 20px/1.25 "Roboto Slab", Georgia, serif; }
+.orca-v2-cp-episode { margin: 7px 0; color: #fff; font: 700 18px/1.25 "Roboto Slab", Georgia, serif; }
 .orca-v2-cp-description { margin: 0; color: #d7cfd3; font: 12px/1.5 "Roboto", Arial, sans-serif; }
 .orca-v2-cp-empty { display: grid; place-items: center; color: #4c4549; font: 20px "Roboto", Arial, sans-serif; }
 .orca-v2-cp-empty-copy { color: #d7cfd3; font-size: 13px; }
@@ -755,7 +757,7 @@
     gap: 20px;
     margin: 0 0 28px;
 }
-.orca-v2-more-heading h2 { color: #292329; font-size: clamp(29px, 3vw, 38px); }
+.orca-v2-more-heading h2 { color: #292329; font-size: clamp(23px, 3vw, 28px); }
 .orca-v2-more-heading .orca-v2-heading-accent { padding-bottom: 9px; }
 .orca-v2-more-grid {
     display: grid;
