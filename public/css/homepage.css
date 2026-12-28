@@ -1134,3 +1134,34 @@
         animation-iteration-count: 1 !important;
     }
 }
+
+/* Homepage header surface and primary navigation contrast.
+   Detailed header layout and responsive behaviour live in orca-header.css. */
+.shock-header,
+.shock-header .navbar,
+.shock-header .navbar.primary,
+.shock-header .navbar > .container,
+.shock-header .navbar .container,
+.shock-header .navbar .navbar-collapse {
+    background-color: #fff !important;
+}
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .text,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link i,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link svg,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .icon,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .image-icon {
+    color: #171719 !important;
+    fill: #171719 !important;
+}
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .image-icon,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link img.dropdown-icon {
+    filter: brightness(0) saturate(100%) !important;
+    opacity: .9;
+}
+.shock-header .navbar .navbar-toggler,
+.shock-header .navbar .navbar-toggler-icon,
+.shock-header .navbar .navbar-toggler-icon .line {
+    color: #171719 !important;
+}
+.shock-header .navbar .navbar-toggler-icon .line { background-color: #171719 !important; }
