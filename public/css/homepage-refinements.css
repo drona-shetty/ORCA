@@ -149,3 +149,91 @@
     .orca-v2-cicm-podcast .orca-v2-cp-description { font-size: 12px; }
     .orca-v2-cicm-podcast .orca-v2-cp-button { font-size: 12px; }
 }
+
+/* Final homepage polish: consistent rhythm, contrast and alignment. */
+:root {
+    --orca-red: #e31f24;
+    --orca-ink: #242326;
+    --orca-muted: #68666a;
+}
+
+/* White navigation with high-contrast labels and monochrome icons. */
+.shock-header,
+.shock-header .navbar,
+.shock-header .navbar.primary,
+.shock-header .navbar .container {
+    background-color: #fff !important;
+}
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .text,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link i,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link svg,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .icon,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .image-icon {
+    color: #171719 !important;
+    fill: #171719 !important;
+}
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link .image-icon,
+.shock-header .navbar .navbar-nav > .nav-item > .nav-link img.dropdown-icon {
+    filter: brightness(0) saturate(100%) !important;
+    opacity: .9;
+}
+.shock-header .navbar .navbar-toggler,
+.shock-header .navbar .navbar-toggler-icon,
+.shock-header .navbar .navbar-toggler-icon .line {
+    color: #171719 !important;
+}
+.shock-header .navbar .navbar-toggler-icon .line { background-color: #171719 !important; }
+
+/* The desktop navigation has a 94px minimum bar; give the hero the same clear offset. */
+.orca-v2-hero {
+    padding-top: 94px !important;
+    padding-bottom: 34px !important;
+}
+@media (max-width: 767px) {
+    .orca-v2-hero {
+        padding-top: 76px !important;
+        padding-bottom: 25px !important;
+    }
+}
+
+/* Wider report slider, aligned with the main editorial container. */
+.orca-v2-report-carousel {
+    width: calc(100% - 60px) !important;
+    max-width: 1538px !important;
+}
+.orca-v2-special > .orca-v2-section-head {
+    width: calc(100% - 60px) !important;
+    max-width: 1538px !important;
+}
+@media (max-width: 991px) {
+    .orca-v2-report-carousel,
+    .orca-v2-special > .orca-v2-section-head {
+        width: calc(100% - 40px) !important;
+    }
+}
+@media (max-width: 575px) {
+    .orca-v2-report-carousel,
+    .orca-v2-special > .orca-v2-section-head {
+        width: calc(100% - 28px) !important;
+    }
+}
+
+/* Reduce oversized vertical gaps while retaining enough breathing room. */
+.orca-v2-special { padding-top: 34px !important; padding-bottom: 34px !important; }
+.orca-v2-cicm-podcast { padding-top: 34px !important; padding-bottom: 36px !important; }
+.orca-v2-briefs { padding-top: 38px !important; padding-bottom: 38px !important; }
+.orca-v2-more { padding-top: 38px !important; padding-bottom: 40px !important; }
+.orca-v2-spotlight { padding-top: 42px !important; padding-bottom: 44px !important; }
+.orca-v2-section-head { margin-bottom: 24px !important; }
+.orca-v2-cp-grid { gap: 34px !important; }
+.orca-v2-brief-grid { gap: 22px !important; }
+@media (max-width: 767px) {
+    .orca-v2-special { padding-top: 25px !important; padding-bottom: 26px !important; }
+    .orca-v2-cicm-podcast { padding-top: 26px !important; padding-bottom: 28px !important; }
+    .orca-v2-briefs { padding-top: 28px !important; padding-bottom: 28px !important; }
+    .orca-v2-more { padding-top: 28px !important; padding-bottom: 30px !important; }
+    .orca-v2-spotlight { padding-top: 30px !important; padding-bottom: 32px !important; }
+    .orca-v2-section-head { margin-bottom: 18px !important; }
+    .orca-v2-cp-grid { gap: 28px !important; }
+}
