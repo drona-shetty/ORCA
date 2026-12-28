@@ -146,7 +146,7 @@
                         src="{{ $latestPodcast->embed_code }}"
                         title="{{ $latestPodcast->title }}"
                         width="100%"
-                        height="152"
+                        height="170"
                         style="border:0; border-radius:12px;"
                         loading="lazy"
                         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
