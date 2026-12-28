@@ -4595,14 +4595,16 @@
 }
 .shock-header .navbar .navbar-toggler-icon .line { background-color: #171719 !important; }
 
-/* The desktop navigation has a 94px minimum bar; give the hero the same clear offset. */
+/* The hero sits directly beneath the header; do not add a compensating top gap. */
 .orca-v2-hero {
-    padding-top: 94px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
     padding-bottom: 34px !important;
 }
 @media (max-width: 767px) {
     .orca-v2-hero {
-        padding-top: 76px !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
         padding-bottom: 25px !important;
     }
 }
