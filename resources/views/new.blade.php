@@ -97,13 +97,13 @@
                 @foreach($carouselArticles as $article)
                     <div class="orca-v2-report-slide">
                         <a class="orca-v2-report-poster" href="{{ $article->frontend_url }}">
-                            <img src="{{ orcaImage('images/article/' . $article->title_image, 'original') }}" alt="{{ $article->title }}" loading="lazy">
-                            <span class="orca-v2-report-overlay">
-                                <small>{{ optional($article->articleCategory)->category ?? 'ORCA Publication' }}</small>
+                            <span class="orca-v2-report-info">
+                                <small>{{ optional($article->articleCategory)->category ?? 'Special Report' }}</small>
                                 <strong>{{ $article->title }}</strong>
                                 @if($article->subtitle)<em>{{ $article->subtitle }}</em>@endif
-                                <span class="orca-v2-report-open">Explore report <b>↗</b></span>
+                                <time>{{ optional($article->created_at)->format('d M Y') }}</time>
                             </span>
+                            <span class="orca-v2-report-image"><img src="{{ orcaImage('images/article/' . $article->title_image, 'original') }}" alt="{{ $article->title }}" loading="lazy"></span>
                         </a>
                     </div>
                 @endforeach
@@ -170,28 +170,49 @@
 <section class="orca-v2-briefs">
     <div class="orca-v2-section-head"><div><h2>Issue <span class="orca-v2-heading-accent">Briefs</span></h2></div><a href="{{ url('/category/issue-briefs') }}">All Issue Briefs ↗</a></div>
     @if($latestIssueBriefs->isNotEmpty())
-        @php($briefFeature = $latestIssueBriefs->first())
         <div class="orca-v2-brief-grid">
-            <div class="orca-v2-brief-side">@foreach($latestIssueBriefs->slice(1, 2) as $article)<article class="orca-v2-brief-small"><a href="{{ $article->frontend_url }}"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></a><div><small>Issue brief</small><h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3><time>{{ optional($article->created_at)->format('d M Y') }}</time></div></article>@endforeach</div>
-            <article class="orca-v2-brief-feature"><a href="{{ $briefFeature->frontend_url }}"><img src="{{ orcaImage('images/article/' . $briefFeature->title_image, 'original') }}" alt="{{ $briefFeature->title }}" loading="lazy"></a><div><small>Issue brief</small><h3><a href="{{ $briefFeature->frontend_url }}">{{ $briefFeature->title }}</a></h3>@if($briefFeature->subtitle)<p>{{ $briefFeature->subtitle }}</p>@endif<time>{{ optional($briefFeature->created_at)->format('d M Y') }}</time></div></article>
-            <div class="orca-v2-brief-side">@foreach($latestIssueBriefs->slice(3, 2) as $article)<article class="orca-v2-brief-small"><a href="{{ $article->frontend_url }}"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></a><div><small>Issue brief</small><h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3><time>{{ optional($article->created_at)->format('d M Y') }}</time></div></article>@endforeach</div>
+            @foreach($latestIssueBriefs->take(5) as $article)
+                <article class="orca-v2-brief-card {{ $loop->index === 2 ? 'is-featured' : '' }}">
+                    <a class="orca-v2-brief-card-image" href="{{ $article->frontend_url }}">
+                        <img src="{{ orcaImage('images/article/' . $article->title_image, $loop->index === 2 ? 'original' : 'card') }}" alt="{{ $article->title }}" loading="lazy">
+                    </a>
+                    <div class="orca-v2-brief-card-copy">
+                        <small>Issue brief</small>
+                        <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
+                        @if($loop->index === 2 && $article->subtitle)<p>{{ $article->subtitle }}</p>@endif
+                        <time>{{ optional($article->created_at)->format('d M Y') }}@if($article->authors && $article->authors->isNotEmpty()) · {{ $article->authors->pluck('name')->filter()->implode(', ') }}@endif</time>
+                    </div>
+                </article>
+            @endforeach
         </div>
     @else<p class="orca-v2-empty">Issue Briefs will appear here.</p>@endif
 </section>
 
 <section class="orca-v2-more">
     <div class="orca-v2-more-inner">
-        <div class="orca-v2-more-heading"><h2>More from <span class="orca-v2-heading-accent">ORCA</span></h2></div>
+        <div class="orca-v2-more-heading">
+            <h2>More from <span class="orca-v2-heading-accent">ORCA</span></h2>
+            <a href="{{ url('/publications') }}">All publications ↗</a>
+        </div>
         <div class="orca-v2-more-grid">
             @forelse($latestPublications->take(4) as $article)
-                <article class="orca-v2-more-card">
+                <article class="orca-v2-more-card more-card-{{ $loop->index + 1 }}">
                     <a class="orca-v2-more-card-link" href="{{ $article->frontend_url }}">
-                        <span class="orca-v2-more-card-image"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></span>
-                        <span class="orca-v2-more-card-copy">
-                            <small>{{ optional($article->articleCategory)->category ?? 'ORCA Publication' }}</small>
-                            <strong>{{ $article->title }}</strong>
-                            <time>{{ optional($article->created_at)->format('M Y') }}</time>
-                        </span>
+                        @if($loop->index === 0)
+                            <span class="orca-v2-more-artwork orca-v2-more-report-art">
+                                <span class="orca-v2-report-cover"><small>ORCA Report</small><strong>{{ $article->title }}</strong></span>
+                            </span>
+                        @elseif($loop->index === 1)
+                            <span class="orca-v2-more-artwork orca-v2-more-special-art">
+                                <strong>SPECIAL ISSUE</strong>
+                                <span>{{ $article->title }}</span>
+                            </span>
+                        @elseif($loop->index === 2)
+                            <span class="orca-v2-more-artwork orca-v2-more-quote-art"><b>“</b><small>{{ optional($article->articleCategory)->category ?? 'Commentary' }}</small><strong>{{ $article->title }}</strong></span>
+                        @else
+                            <span class="orca-v2-more-artwork orca-v2-more-infographic-art"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="" loading="lazy"><small>{{ optional($article->articleCategory)->category ?? 'Infographic' }}</small><strong>{{ $article->title }}</strong></span>
+                        @endif
+                        <span class="orca-v2-more-card-meta">{{ optional($article->created_at)->format('M Y') }}</span>
                     </a>
                 </article>
             @empty
