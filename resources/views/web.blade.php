@@ -173,9 +173,9 @@ if (Auth::check()) {
 
 <body class="shock-body publicationbody">
     <!-- ORCA editorial navigation -->
-    <header id="header" class="shock-header hidden-print">
+    <header id="header" class="shock-header orca-site-header hidden-print">
         <!-- Navbar -->
-        <nav id="navbar" class="navbar navbar-expand-lg hover-line-center scheme-1 primary">
+        <nav id="navbar" class="navbar navbar-expand-lg hover-line-center scheme-1 primary orca-header-nav">
             <div class="container">
                 <!-- Brand -->
                 <a class="navbar-brand" href="{{ url('/') }}">
