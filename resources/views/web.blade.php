@@ -180,10 +180,6 @@ if (Auth::check()) {
                 <!-- Brand -->
                 <a class="navbar-brand" href="{{ url('/') }}">
                     <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
-                        class="logo main-logo" />
-                    <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
-                        class="logo sticky-logo" />
-                    <x-webp-image src="{{ asset('images/ORCA Website Banner Logo PNG.png') }}" alt="ORCA"
                         class="logo mobile-logo" />
                 </a>
                 <!-- Responsive menu toggle -->
