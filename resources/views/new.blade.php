@@ -125,10 +125,10 @@
                         <small>China-India Centre for Management</small>
                         <strong><a href="{{ $cicmArticle->frontend_url }}">{{ $cicmArticle->title }}</a></strong>
                         @if($cicmArticle->subtitle)
-                            <details class="orca-v2-description-toggle">
-                                <summary aria-label="Read more about this CiCM item"></summary>
+                            <div class="orca-v2-description-toggle">
                                 <p>{{ $cicmArticle->subtitle }}</p>
-                            </details>
+                                <a href="{{ $cicmArticle->frontend_url }}">Read more</a>
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -156,17 +156,17 @@
                 <small class="orca-v2-cp-label">Latest episode</small>
                 <h3 class="orca-v2-cp-episode">{{ $latestPodcast->title }}</h3>
                 @if($latestPodcast->description)
-                    <details class="orca-v2-description-toggle orca-v2-podcast-description">
-                        <summary aria-label="Read more about this podcast episode"></summary>
+                    <div class="orca-v2-description-toggle orca-v2-podcast-description">
                         <p class="orca-v2-cp-description">{{ $latestPodcast->description }}</p>
-                    </details>
+                        <a href="{{ url('/orcafiles') }}">Read more</a>
+                    </div>
                 @endif
             @else
                 <div class="orca-v2-podcast-feature"><div class="orca-v2-podcast-cover"><span>ORCA<br>FILES</span></div><div class="orca-v2-podcast-track"><strong>ORCA Files Podcast</strong><small>Conversations on China and Asia</small></div></div>
-                <details class="orca-v2-description-toggle orca-v2-podcast-description">
-                    <summary aria-label="Read more about the ORCA Files podcast"></summary>
+                <div class="orca-v2-description-toggle orca-v2-podcast-description">
                     <p class="orca-v2-cp-description">Listen to conversations on China and Asia in the ORCA Files podcast.</p>
-                </details>
+                    <a href="{{ url('/orcafiles') }}">Read more</a>
+                </div>
             @endif
             <a class="orca-v2-cp-button" href="{{ url('/orcafiles') }}">Explore all episodes <b>→</b></a>
         </article>
