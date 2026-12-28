@@ -1377,3 +1377,27 @@
         height: 112px;
     }
 }
+/* Desktop navbar compact height: 70px */
+@media (min-width: 992px) {
+    .shock-header.orca-site-header {
+        min-height: 70px;
+    }
+
+    .orca-site-header .navbar.orca-header-nav,
+    .orca-site-header .navbar.orca-header-nav > .container {
+        min-height: 70px;
+        height: 70px;
+    }
+
+    .orca-site-header .navbar-brand .logo {
+        max-height: 54px;
+    }
+
+    .orca-site-header .navbar-nav > .nav-item > .nav-link {
+        min-height: 70px;
+    }
+
+    .orca-site-header .navbar-nav > .nav-item > .nav-link:before {
+        bottom: 17px;
+    }
+}
