@@ -70,17 +70,16 @@
 @if(isset($latestCicmArticles) && $latestCicmArticles->isNotEmpty())
 <section class="orca-v2-cicm-strip" aria-label="Latest seven CiCM publications">
     <div class="orca-v2-cicm-strip-inner">
-    <div class="orca-v2-strip-viewport">
-        <div class="orca-v2-strip-track">
-            @foreach($latestCicmArticles as $article)
-                <a href="{{ $article->frontend_url }}"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
-            @endforeach
-            @foreach($latestCicmArticles as $article)
-                <a href="{{ $article->frontend_url }}" tabindex="-1" aria-hidden="true"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
-            @endforeach
+        <div class="orca-v2-strip-viewport">
+            <div class="orca-v2-strip-track">
+                @foreach($latestCicmArticles as $article)
+                    <a href="{{ $article->frontend_url }}"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
+                @endforeach
+                @foreach($latestCicmArticles as $article)
+                    <a href="{{ $article->frontend_url }}" tabindex="-1" aria-hidden="true"><time>{{ optional($article->created_at)->format('d M') }}</time>{{ $article->title }}</a>
+                @endforeach
+            </div>
         </div>
-    </div>
-    <a class="orca-v2-strip-more" href="{{ url('/pages/cicm') }}">All CICM ↗</a>
     </div>
 </section>
 @endif
