@@ -617,7 +617,7 @@
     width: 100%;
     min-width: 0;
     gap: 5px;
-    margin-bottom: 5px;
+    margin-bottom: 15px;
 }
 .orca-v2-description-toggle > p {
     display: -webkit-box;
