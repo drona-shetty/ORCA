@@ -1,0 +1,56 @@
+/* ORCA homepage refinements — dev branch */
+:root { --orca-red: #e31f24; }
+
+/* Keep the navigation surface clean and white. */
+.shock-header,
+.shock-header .navbar,
+.shock-header .navbar > .container,
+.shock-header .navbar .navbar-collapse {
+    background-color: #fff !important;
+}
+
+/* Clear separation from the header and matching red hero edge treatment. */
+.orca-v2-hero {
+    border-top: 7px solid var(--orca-red);
+    padding-top: 38px;
+}
+
+/* A more compact editorial rhythm for the Latest Op-Ed list. */
+.orca-v2-latest-item strong {
+    font-size: 16px;
+    line-height: 1.28;
+}
+.orca-v2-latest-item small {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 7px;
+}
+.orca-v2-latest-item .orca-v2-author {
+    color: #e6dfe3;
+    font-weight: 600;
+}
+.orca-v2-latest-item .orca-v2-meta-separator {
+    padding: 0 5px;
+    color: #91868c;
+}
+
+/* Featured article metadata follows the same author-first order. */
+.orca-v2-meta {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 11px;
+}
+.orca-v2-meta .orca-v2-author {
+    color: #fff;
+    font-weight: 600;
+}
+.orca-v2-meta .orca-v2-meta-separator {
+    color: #91868c;
+}
+
+@media (max-width: 767px) {
+    .orca-v2-hero { padding-top: 24px; }
+    .orca-v2-latest-item strong { font-size: 15px; }
+    .orca-v2-latest-item small { font-size: 10px; }
+}
