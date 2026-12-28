@@ -121,14 +121,19 @@
         <article class="orca-v2-cp-panel">
             <div class="orca-v2-cp-heading"><h2>CiCM</h2><span></span></div>
             @if($cicmArticle)
-                <a class="orca-v2-cicm-feature" href="{{ $cicmArticle->frontend_url }}">
-                    <span class="orca-v2-cicm-art"><img src="{{ orcaImage('images/article/' . $cicmArticle->title_image, 'original') }}" alt="{{ $cicmArticle->title }}" loading="lazy"></span>
-                    <span class="orca-v2-cp-copy">
+                <div class="orca-v2-cicm-feature">
+                    <a class="orca-v2-cicm-art" href="{{ $cicmArticle->frontend_url }}"><img src="{{ orcaImage('images/article/' . $cicmArticle->title_image, 'original') }}" alt="{{ $cicmArticle->title }}" loading="lazy"></a>
+                    <div class="orca-v2-cp-copy">
                         <small>China-India Centre for Management</small>
-                        <strong>{{ $cicmArticle->title }}</strong>
-                        @if($cicmArticle->subtitle)<em>{{ $cicmArticle->subtitle }}</em>@endif
-                    </span>
-                </a>
+                        <strong><a href="{{ $cicmArticle->frontend_url }}">{{ $cicmArticle->title }}</a></strong>
+                        @if($cicmArticle->subtitle)
+                            <details class="orca-v2-description-toggle">
+                                <summary aria-label="Read more about this CiCM item"></summary>
+                                <p>{{ $cicmArticle->subtitle }}</p>
+                            </details>
+                        @endif
+                    </div>
+                </div>
             @else
                 <div class="orca-v2-cicm-art orca-v2-cp-empty">CiCM newsletter</div>
                 <p class="orca-v2-cp-empty-copy">Latest updates from the China-India Centre for Management.</p>
@@ -145,10 +150,18 @@
                 </div>
                 <small class="orca-v2-cp-label">Latest episode</small>
                 <h3 class="orca-v2-cp-episode">{{ $latestPodcast->title }}</h3>
-                @if($latestPodcast->description)<p class="orca-v2-cp-description">{{ $latestPodcast->description }}</p>@endif
+                @if($latestPodcast->description)
+                    <details class="orca-v2-description-toggle orca-v2-podcast-description">
+                        <summary aria-label="Read more about this podcast episode"></summary>
+                        <p class="orca-v2-cp-description">{{ $latestPodcast->description }}</p>
+                    </details>
+                @endif
             @else
                 <div class="orca-v2-podcast-feature"><div class="orca-v2-podcast-cover"><span>ORCA<br>FILES</span></div><div class="orca-v2-podcast-track"><strong>ORCA Files Podcast</strong><small>Conversations on China and Asia</small></div></div>
-                <p class="orca-v2-cp-description">Listen to conversations on China and Asia in the ORCA Files podcast.</p>
+                <details class="orca-v2-description-toggle orca-v2-podcast-description">
+                    <summary aria-label="Read more about the ORCA Files podcast"></summary>
+                    <p class="orca-v2-cp-description">Listen to conversations on China and Asia in the ORCA Files podcast.</p>
+                </details>
             @endif
             <a class="orca-v2-cp-button" href="{{ url('/orcafiles') }}">Explore all episodes <b>→</b></a>
         </article>
