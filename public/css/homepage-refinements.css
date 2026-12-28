@@ -54,3 +54,98 @@
     .orca-v2-latest-item strong { font-size: 15px; }
     .orca-v2-latest-item small { font-size: 10px; }
 }
+
+
+/* CiCM and ORCA Files: compact typography and expandable two-line descriptions. */
+.orca-v2-cicm-podcast .orca-v2-cp-heading h2 {
+    font-size: 25px;
+}
+.orca-v2-cicm-podcast .orca-v2-cicm-art {
+    height: 170px;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-copy {
+    gap: 6px;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-copy small,
+.orca-v2-cicm-podcast .orca-v2-cp-label {
+    font-size: 10px;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-copy strong {
+    font-size: 20px;
+    line-height: 1.25;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-copy strong a {
+    color: inherit;
+    text-decoration: none;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-copy em,
+.orca-v2-cicm-podcast .orca-v2-cp-description {
+    font-size: 13px;
+    line-height: 1.5;
+}
+.orca-v2-cicm-podcast .orca-v2-podcast-track strong {
+    font-size: 15px;
+    line-height: 1.3;
+}
+.orca-v2-cicm-podcast .orca-v2-podcast-track small {
+    font-size: 11px;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-episode {
+    font-size: 20px;
+    line-height: 1.25;
+}
+.orca-v2-cicm-podcast .orca-v2-cp-button {
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 12px 18px;
+    font-size: 13px;
+}
+.orca-v2-description-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+.orca-v2-description-toggle > p {
+    order: 1;
+    margin: 0;
+}
+.orca-v2-description-toggle:not([open]) > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.orca-v2-description-toggle > summary {
+    order: 2;
+    display: inline-block;
+    cursor: pointer;
+    color: #f1848a;
+    font: 700 11px/1.4 'Roboto', Arial, sans-serif;
+    list-style: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.orca-v2-description-toggle > summary::-webkit-details-marker {
+    display: none;
+}
+.orca-v2-description-toggle > summary::after {
+    content: "Read more";
+}
+.orca-v2-description-toggle[open] > summary::after {
+    content: "Read less";
+}
+.orca-v2-cicm-feature .orca-v2-description-toggle {
+    margin-top: 1px;
+}
+.orca-v2-podcast-description {
+    margin-top: 8px;
+}
+@media (max-width: 767px) {
+    .orca-v2-cicm-podcast .orca-v2-cp-heading h2 { font-size: 22px; }
+    .orca-v2-cicm-podcast .orca-v2-cp-copy strong,
+    .orca-v2-cicm-podcast .orca-v2-cp-episode { font-size: 18px; }
+    .orca-v2-cicm-podcast .orca-v2-cp-copy em,
+    .orca-v2-cicm-podcast .orca-v2-cp-description { font-size: 12px; }
+    .orca-v2-cicm-podcast .orca-v2-cp-button { font-size: 12px; }
+}
