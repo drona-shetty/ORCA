@@ -36,7 +36,7 @@
 .orca-site-header .orca-header-utility a:hover { color: #e31f24; }
 
 .orca-site-header .navbar.orca-header-nav {
-    position: relative !important;
+    position: static !important;
     z-index: 1051;
     width: 100%;
     min-height: 94px;
@@ -48,6 +48,7 @@
     transition: transform .24s ease, box-shadow .24s ease;
 }
 .orca-site-header .navbar.orca-header-nav > .container {
+    position: relative;
     display: flex;
     min-height: 94px;
     align-items: center;
@@ -233,23 +234,33 @@
 .orca-site-header .orca-compact-publication-links li,
 .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-item { min-width: 0; margin: 0; border: 0; }
 .orca-site-header .orca-compact-publication-links a,
-.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link {
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:visited {
     position: relative;
     display: flex;
     min-height: 44px;
     align-items: center;
     justify-content: flex-start;
+    width: 100%;
+    margin: 0;
     padding: 10px 4px !important;
     border: 0 !important;
     border-bottom: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
     color: #e8e7e9 !important;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.4;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
     text-decoration: none;
+    box-shadow: none !important;
     transition: color .18s ease, padding-left .18s ease;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link .text {
+    color: inherit !important;
+    font: inherit;
 }
 .orca-site-header .orca-compact-publication-links a:before,
 .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:before {
@@ -264,11 +275,13 @@
     transition: height .18s ease;
 }
 .orca-site-header .orca-compact-publication-links a:hover,
-.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover {
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:focus {
     padding-left: 12px !important;
     border: 0 !important;
     background: transparent !important;
     color: #fff !important;
+    box-shadow: none !important;
 }
 .orca-site-header .orca-compact-publication-links a:hover:before,
 .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover:before { height: 18px; }
