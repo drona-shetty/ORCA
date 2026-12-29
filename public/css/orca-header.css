@@ -699,3 +699,293 @@
         min-height: 185px !important;
     }
 }
+
+
+/* Final navbar details and redesigned search overlay */
+.orca-site-header .navbar-nav.navbar-icons {
+    padding-left: 0;
+    border-left: 0 !important;
+}
+
+.orca-site-header .navbar-nav.navbar-icons .nav-link {
+    width: 38px;
+}
+
+/* Direct page links must never inherit a dropdown caret from the theme. */
+.orca-site-header .navbar-nav > .nav-item > .nav-link:not(.dropdown-toggle) .dropdown-icon,
+.orca-site-header .navbar-nav > .nav-item > .nav-link:not(.dropdown-toggle):after {
+    display: none !important;
+}
+
+/* Search opens as a focused white panel beneath the navbar. */
+#shock-search-bar.offcanvas.offcanvas-top {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1065;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(82vh, 680px);
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: #292b30;
+    background: #fff !important;
+    border: 0;
+    border-top: 3px solid #e31f24;
+    border-radius: 0;
+    box-shadow: 0 24px 65px rgba(16, 20, 28, .2);
+}
+
+#shock-search-bar .offcanvas-dialog,
+#shock-search-bar .offcanvas-content,
+#shock-search-bar .megamenu {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: #292b30;
+    background: #fff !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#shock-search-bar .container {
+    width: 100%;
+    max-width: 1180px;
+    padding: 58px 34px 48px;
+}
+
+#shock-search-bar .section-inner-expanded {
+    position: relative;
+    padding: 0;
+}
+
+#shock-search-bar .close-button {
+    position: absolute;
+    top: -31px;
+    right: 0;
+    z-index: 3;
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    color: #555860 !important;
+    font-size: 19px;
+    cursor: pointer;
+    background: #f2f2f3;
+    border: 0;
+    border-radius: 50%;
+    transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+
+#shock-search-bar .close-button:hover {
+    color: #fff !important;
+    background: #e31f24;
+    transform: rotate(90deg);
+}
+
+#shock-search-bar .row {
+    --bs-gutter-x: clamp(28px, 5vw, 72px);
+    --bs-gutter-y: 30px;
+    align-items: start;
+}
+
+#shock-search-bar .megamenu-item {
+    margin: 0;
+    padding: 0;
+}
+
+#shock-search-bar .megamenu-item > .title {
+    display: block;
+    margin: 0 0 19px;
+    padding: 0;
+    color: #25272c !important;
+    font-size: 12px !important;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 0;
+}
+
+#shock-search-bar .megamenu-item > .title mark {
+    padding: 0;
+    color: inherit;
+    background: transparent;
+}
+
+#shock-search-bar .megamenu-item > .title mark:after {
+    display: none;
+}
+
+#shock-search-bar .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+#shock-search-bar .tag-cloud a {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    margin: 0;
+    padding: 7px 12px;
+    color: #50535b !important;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.3;
+    text-decoration: none;
+    background: #f3f4f5;
+    border: 1px solid #e9eaec;
+    border-radius: 2px;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+#shock-search-bar .tag-cloud a .badge-text {
+    padding: 0;
+    color: inherit !important;
+    font-size: inherit;
+    font-weight: inherit;
+    background: transparent !important;
+    border: 0;
+    border-radius: 0;
+}
+
+#shock-search-bar .tag-cloud a:hover {
+    color: #fff !important;
+    background: #e31f24;
+    border-color: #e31f24;
+}
+
+#shock-search-bar .form-area,
+#shock-search-bar .form-fields,
+#shock-search-bar .form-row,
+#shock-search-bar .form-col {
+    margin: 0;
+    padding: 0;
+}
+
+#shock-search-bar .form-row.has-icon {
+    position: relative;
+}
+
+#shock-search-bar .form-col.form-floating {
+    display: flex;
+    min-height: 66px;
+    align-items: stretch;
+    padding: 0;
+    border: 1px solid #dfe1e4;
+    border-radius: 3px;
+    background: #fff;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+#shock-search-bar .form-col.form-floating:focus-within {
+    border-color: #e31f24;
+    box-shadow: 0 0 0 3px rgba(227, 31, 36, .09);
+}
+
+#shock-search-bar input[type="search"] {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 64px;
+    margin: 0;
+    padding: 0 20px;
+    color: #25272c;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 450;
+    line-height: 1.4;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    outline: 0;
+}
+
+#shock-search-bar input[type="search"]::placeholder {
+    color: #92959c;
+    opacity: 1;
+}
+
+#shock-search-bar .form-col .overlay-button {
+    position: relative;
+    inset: auto;
+    display: inline-flex;
+    flex: 0 0 58px;
+    width: 58px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    background: #e31f24 !important;
+    border: 0;
+    border-radius: 0 2px 2px 0;
+    box-shadow: none;
+    transition: background .18s ease;
+}
+
+#shock-search-bar .form-col .overlay-button:hover {
+    background: #bd171c !important;
+}
+
+#shock-search-bar .form-col .overlay-button .overlay-image-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+#shock-search-bar .form-col .form-label {
+    display: none;
+}
+
+#shock-search-bar .form-col .form-control:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 767.98px) {
+    #shock-search-bar.offcanvas.offcanvas-top {
+        max-height: 88vh;
+    }
+
+    #shock-search-bar .container {
+        padding: 56px 20px 30px;
+    }
+
+    #shock-search-bar .row {
+        --bs-gutter-y: 28px;
+    }
+
+    #shock-search-bar .close-button {
+        top: -35px;
+        right: 0;
+    }
+
+    #shock-search-bar .form-col.form-floating,
+    #shock-search-bar .form-col .overlay-button {
+        min-height: 58px;
+        height: 58px;
+    }
+
+    #shock-search-bar input[type="search"] {
+        height: 56px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    #shock-search-bar .form-col .overlay-button {
+        flex-basis: 54px;
+        width: 54px;
+    }
+}
