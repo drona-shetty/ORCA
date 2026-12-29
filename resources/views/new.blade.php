@@ -70,6 +70,7 @@
 @if(isset($latestCicmArticles) && $latestCicmArticles->isNotEmpty())
 <section class="orca-v2-cicm-strip" aria-label="Latest seven CiCM publications">
     <div class="orca-v2-cicm-strip-inner">
+        <div class="orca-v2-strip-label">Explore Our Works On</div>
         <div class="orca-v2-strip-viewport">
             <div class="orca-v2-strip-track">
                 @foreach($latestCicmArticles as $article)
@@ -87,7 +88,10 @@
 @if(isset($carouselArticles) && $carouselArticles->isNotEmpty())
 <section class="orca-v2-special">
     <div class="orca-v2-section-head">
-        <div><h2>Special <span class="orca-v2-heading-accent">Reports</span></h2></div>
+        <div>
+            <h2>Special <span class="orca-v2-heading-accent">Reports</span></h2>
+            <p class="orca-v2-section-subtitle">In-depth research reports, conference proceedings and edited special issues on China and Asia.</p>
+        </div>
     </div>
     <div class="orca-v2-report-carousel" data-orca-report-carousel>
         <button class="orca-v2-report-nav is-prev" type="button" aria-label="Previous report">‹</button>
@@ -174,7 +178,13 @@
 </section>
 
 <section class="orca-v2-briefs">
-    <div class="orca-v2-section-head"><div><h2>Issue <span class="orca-v2-heading-accent">Briefs</span></h2></div><a href="{{ url('/category/issue-briefs') }}">All Issue Briefs ↗</a></div>
+    <div class="orca-v2-section-head">
+        <div>
+            <h2>Issue <span class="orca-v2-heading-accent">Briefs</span></h2>
+            <p class="orca-v2-section-subtitle">In-depth analysis examining the significance, scope and implications of key issues across Asia.</p>
+        </div>
+        <a href="{{ url('/category/issue-briefs') }}">All Issue Briefs ↗</a>
+    </div>
     @if($latestIssueBriefs->isNotEmpty())
         <div class="orca-v2-brief-grid">
             @foreach($latestIssueBriefs->take(5) as $article)
@@ -186,7 +196,10 @@
                         <small>Issue brief</small>
                         <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
                         @if($loop->index === 2 && $article->subtitle)<p>{{ $article->subtitle }}</p>@endif
-                        <time>{{ optional($article->created_at)->format('d M Y') }}@if($article->authors && $article->authors->isNotEmpty()) · {{ $article->authors->pluck('name')->filter()->implode(', ') }}@endif</time>
+                        <time>{{ optional($article->created_at)->format('d M Y') }}</time>
+                        @if($article->authors && $article->authors->isNotEmpty())
+                            <span class="orca-v2-brief-author">{{ $article->authors->pluck('name')->filter()->implode(', ') }}</span>
+                        @endif
                     </div>
                 </article>
             @endforeach
