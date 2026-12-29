@@ -720,14 +720,14 @@
 /* Search opens as a focused white panel beneath the navbar. */
 #shock-search-bar.offcanvas.offcanvas-top {
     position: fixed;
-    top: 0;
+    top: 86px;
     right: 0;
     left: 0;
     z-index: 1065;
     display: block;
     width: 100%;
     height: auto;
-    max-height: min(82vh, 680px);
+    max-height: min(calc(100vh - 86px), 680px);
     padding: 0;
     overflow-x: hidden;
     overflow-y: auto;
@@ -956,7 +956,8 @@
 
 @media (max-width: 767.98px) {
     #shock-search-bar.offcanvas.offcanvas-top {
-        max-height: 88vh;
+        top: 72px;
+        max-height: calc(100vh - 72px);
     }
 
     #shock-search-bar .container {
