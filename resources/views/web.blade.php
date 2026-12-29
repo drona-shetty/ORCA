@@ -85,7 +85,7 @@ if (Auth::check()) {
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/core.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-mega-width-unified-links">
+    <link rel="stylesheet" href="{{ asset('css/undefined') }}?v=20261229-mega-width-unified-links">
 
     <!-- Apple Enhancements -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -260,8 +260,8 @@ if (Auth::check()) {
                                                     </a>
                                                 </li>
                                                 <li class="nav-item" role="presentation">
-                                                    <button id="projects-digital-media-tab" class="title nav-link"
-                                                        aria-selected="false" aria-controls="projects-digital-media"
+                                                    <button id="projects-digital-media-tab" class="title nav-link active"
+                                                        aria-selected="true" aria-controls="projects-digital-media"
                                                         data-bs-target="#projects-digital-media" data-bs-toggle="tab" role="tab">
                                                         Digital Media
                                                     </button>
@@ -275,7 +275,7 @@ if (Auth::check()) {
                                                 </li>
                                             </ul>
                                             <div class="tab-content">                                                
-                                                <div id="projects-digital-media" class="tab-pane fade" role="tabpanel"
+                                                <div id="projects-digital-media" class="tab-pane fade show active" role="tabpanel"
                                                     aria-labelledby="projects-digital-media-tab">
                                                     @php
                                                         // Latest Mapping China article
@@ -792,3 +792,4 @@ if (Auth::check()) {
 </body>
 
 </html>
+?v=20261229-mega-rebuild
