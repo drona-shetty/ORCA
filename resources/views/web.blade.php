@@ -406,18 +406,18 @@ if (Auth::check()) {
                             </div>
                         </li>
                         <li class="nav-item has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/orcafiles') }}">
+                            <a class="nav-link" href="{{ url('pages/orcafiles') }}">
                                 <span class="text"> <i style="color:black;"
                                         class="fa-solid fa-headphones icon"></i> Podcast</span>
                             </a>
                         </li>
-                        <li class="nav-item dropdown has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/gcns') }}">
+                        <li class="nav-item has-megamenu hover">
+                            <a class="nav-link" href="{{ url('pages/gcns') }}">
                                 <span class="text">GCNS</span>
                             </a>
                         </li>
                         <li class="nav-item has-megamenu hover">
-                            <a class="nav-link dropdown-toggle has-icon" href="{{ url('pages/events') }}">
+                            <a class="nav-link" href="{{ url('pages/events') }}">
                                 <span class="text">Events</span>
                             </a>
                         </li>
@@ -529,18 +529,17 @@ if (Auth::check()) {
                                                                 class="overlay-image-icon"
                                                                 src="{{ asset('svg/send-outline.svg') }}"
                                                                 alt="Icon name" data-shock-icon="32" /></button>
-                                                        <input type="search" name="s"
+                                                        <input id="InputSearchNavbar" type="search" name="s"
                                                             class="form-control focus-trigger-field"
-                                                            placeholder="Type keywords..." required="required"
-                                                            autocomplete="off">
+                                                            placeholder="Search research, analysis and publications..."
+                                                            required="required" autocomplete="off">
                                                         <input type="hidden" name="url"
                                                             value="{{ url('search/ajax') }}">
                                                         <input type="hidden" name="img_url"
                                                             value="{{ asset('images/article') }}">
                                                         <input type="hidden" name="article_url"
                                                             value="{{ url('article') }}">
-                                                        <label for="InputSearchNavbar" class="form-label">Type
-                                                            keywords...</label>
+                                                        <label for="InputSearchNavbar" class="form-label visually-hidden">Search ORCA</label>
                                                     </div>
                                                 </div>
                                             </form>
