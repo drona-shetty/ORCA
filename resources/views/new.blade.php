@@ -256,6 +256,27 @@
 </section>
 @endif
 
+{{-- Write for ORCA: adapted from the original homepage banner --}}
+<section class="orca-v2-write" aria-labelledby="orca-v2-write-title">
+    <div class="orca-v2-write-inner">
+        <div class="orca-v2-write-art" aria-hidden="true">
+            <span class="orca-v2-write-art-kicker">Ideas. Research. Perspectives.</span>
+            <span class="orca-v2-write-art-word">ORCA</span>
+            <span class="orca-v2-write-art-line"></span>
+            <span class="orca-v2-write-art-note">A platform for informed conversations on China and Asia</span>
+        </div>
+        <div class="orca-v2-write-copy">
+            <span class="orca-v2-write-eyebrow">Contribute to the conversation</span>
+            <h2 id="orca-v2-write-title">Write for <span>ORCA</span></h2>
+            <p>Join us in advancing knowledge and fostering meaningful discussions on China and Asia. Explore ORCA's submission guidelines and share your work with our community.</p>
+            <a class="orca-v2-write-button" href="{{ url('pages/submission') }}">
+                <span>Get started</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
