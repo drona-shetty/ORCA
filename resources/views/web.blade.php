@@ -85,7 +85,7 @@ if (Auth::check()) {
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/core.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/undefined') }}?v=20261229-mega-width-unified-links">
+    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-mega-rebuild">
 
     <!-- Apple Enhancements -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -792,4 +792,3 @@ if (Auth::check()) {
 </body>
 
 </html>
-?v=20261229-mega-rebuild
