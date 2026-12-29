@@ -1002,3 +1002,19 @@
     height: 9px;
     margin: 0;
 }
+
+
+/* Lightweight CSS caret replaces the removed SVG navigation icons. */
+.orca-site-header .navbar-nav > .nav-item > .nav-link.dropdown-toggle:after {
+    display: inline-block !important;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 3px;
+    content: "";
+    vertical-align: middle;
+    border: 0;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    opacity: .75;
+}
