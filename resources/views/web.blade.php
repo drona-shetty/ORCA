@@ -73,7 +73,6 @@ if (Auth::check()) {
     <!-- Vendor CSS -->
     <link rel="stylesheet" href="{{ asset('css/vendor/font-family.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/font-awesome.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/vendor/menu-engine.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/menu-grid.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/vendor/swiper.min.css') }}">
