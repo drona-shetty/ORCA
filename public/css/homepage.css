@@ -297,8 +297,7 @@
     align-items: center;
     gap: 18px;
 }
-.orca-v2-strip-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; }
-.orca-v2-strip-track {
+.orca-v2-strip-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; }.orca-v2-strip-track {
     display: flex;
     align-items: center;
     gap: 28px;
@@ -498,8 +497,6 @@
     align-items: center;
     gap: 18px;
     margin-bottom: 17px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid rgba(255,255,255,.3);
 }
 .orca-v2-cp-heading h2 {
     margin: 0;
@@ -597,8 +594,7 @@
     display: grid;
     place-items: center;
     padding-left: 4px;
-    border-radius: 50%;
-    background: #fff;
+    border-radius: 50%;    background: #fff;
     color: var(--orca-ink);
     font: 22px/1 Arial, sans-serif;
     text-decoration: none;
@@ -897,8 +893,7 @@
     .orca-v2-spotlight-image::before { inset: 8px; }
     .orca-v2-spotlight-image img { aspect-ratio: 1.25; }
     .orca-v2-spotlight-copy > span { margin-bottom: 14px; font-size: 11px; }
-    .orca-v2-spotlight-copy h2 { padding-bottom: 16px; font-size: 29px; }
-    .orca-v2-spotlight-copy p { margin: 16px 0 20px; font-size: 14px; }
+    .orca-v2-spotlight-copy h2 { padding-bottom: 16px; font-size: 29px; }    .orca-v2-spotlight-copy p { margin: 16px 0 20px; font-size: 14px; }
     .orca-v2-spotlight-button { min-height: 50px; padding: 0 22px; font-size: 13px; }
 }
 @media (max-width: 480px) {
