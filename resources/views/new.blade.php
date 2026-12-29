@@ -196,10 +196,12 @@
                         <small>Issue brief</small>
                         <h3><a href="{{ $article->frontend_url }}">{{ $article->title }}</a></h3>
                         @if($loop->index === 2 && $article->subtitle)<p>{{ $article->subtitle }}</p>@endif
-                        <time>{{ optional($article->created_at)->format('d M Y') }}</time>
-                        @if($article->authors && $article->authors->isNotEmpty())
-                            <span class="orca-v2-brief-author">{{ $article->authors->pluck('name')->filter()->implode(', ') }}</span>
-                        @endif
+                        <div class="orca-v2-brief-meta">
+                            <time>{{ optional($article->created_at)->format('d M Y') }}</time>
+                            @if($article->authors && $article->authors->isNotEmpty())
+                                <span class="orca-v2-brief-author">{{ $article->authors->pluck('name')->filter()->implode(', ') }}</span>
+                            @endif
+                        </div>
                     </div>
                 </article>
             @endforeach
