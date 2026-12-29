@@ -698,3 +698,23 @@
         --bs-gutter-y: 14px;
     }
 }
+
+
+/* Align desktop mega menus with the navigation content: from About to the search icon. */
+@media (min-width: 992px) {
+    .orca-site-header .navbar.orca-header-nav > .container {
+        position: relative;
+    }
+    .orca-site-header .navbar .dropdown-menu.megamenu {
+        left: 244px !important;
+        right: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        transform: none !important;
+    }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .orca-site-header .navbar .dropdown-menu.megamenu {
+        left: 224px !important;
+    }
+}
