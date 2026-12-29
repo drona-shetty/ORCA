@@ -85,7 +85,7 @@ if (Auth::check()) {
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/core.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-original-header
+    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-white-nav-rebuild">
 
     <!-- Apple Enhancements -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -117,25 +117,7 @@ if (Auth::check()) {
     }
     </script>
 
-    <!-- Custom Style -->
-    <style>
-        .shock-header .navbar.navbar-sticky {
-            box-shadow: 0 8px 15px -5px rgba(0, 0, 0, 0.15);
-        }
-        /* Keep the navigation typography compact while the site heading font is updated. */
-        .shock-header .navbar-nav > .nav-item > .nav-link,
-        .shock-header .navbar-nav > .nav-item > .nav-link .text {
-            font-size: 14px !important;
-        }
-        .shock-header .megamenu .nav-list .nav-link,
-        .shock-header .megamenu .nav-list .nav-link .text {
-            font-size: 14px !important;
-        }
-        .shock-header .megamenu .megamenu-item > .title,
-        .shock-header .megamenu .megamenu-item > a > .title {
-            font-size: 15px !important;
-        }
-    </style>
+    <!-- ORCA navbar and mega menu styles are maintained in orca-header.css. -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 
@@ -164,10 +146,6 @@ if (Auth::check()) {
             /* Hide logos during print */
         }
     }    
-    /* Digital Media mega menu - equal image heights */
-    #projects-digital-media .card {
-        height: 180px !important;
-    }
 </style>
 
 <body class="shock-body publicationbody">
