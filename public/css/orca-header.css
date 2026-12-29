@@ -162,7 +162,7 @@
     position: absolute !important;
     z-index: 1052;
     top: 100% !important;
-    right: 48px !important;
+    right: 0 !important;
     left: 220px !important;
     width: auto !important;
     max-width: none !important;
@@ -548,7 +548,7 @@
 
     .orca-site-header .navbar .dropdown-menu.megamenu {
         left: 190px !important;
-        right: 44px !important;
+        right: 0 !important;
     }
 
     .orca-site-header .navbar .dropdown-menu.megamenu > .container {
