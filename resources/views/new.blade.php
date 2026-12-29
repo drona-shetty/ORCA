@@ -32,7 +32,7 @@
             @forelse($latestCategoryArticles as $article)
                 <a class="orca-v2-latest-item" href="{{ $article->frontend_url }}">
                     <span class="orca-v2-thumb"><img src="{{ orcaImage('images/article/' . $article->title_image, 'card') }}" alt="{{ $article->title }}" loading="lazy"></span>
-                    <span><strong>{{ $article->title }}</strong><small>@if($article->authors && $article->authors->isNotEmpty())<span class="orca-v2-author">{{ $article->authors->pluck('name')->filter()->implode(', ') }}</span><span class="orca-v2-meta-separator">·</span>@endif{{ optional($article->created_at)->format('M d, Y') }}</small></span>
+                    <span><strong>{{ $article->title }}</strong><small><time>{{ optional($article->created_at)->format('M d, Y') }}</time>@if($article->authors && $article->authors->isNotEmpty())<span class="orca-v2-author">{{ $article->authors->pluck('name')->filter()->implode(', ') }}</span>@endif</small></span>
                 </a>
             @empty
                 <p class="orca-v2-muted">Latest research and analysis from ORCA.</p>
