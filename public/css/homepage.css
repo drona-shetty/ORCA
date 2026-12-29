@@ -1425,8 +1425,8 @@
 /* Homepage footer — visual redesign only; preserve all existing content and links */
 #footer.shock-footer{position:relative;overflow:hidden;margin:0;border-top:4px solid #e31f24;background:#211c21!important;color:#fff}
 #footer.shock-footer .footer-content{padding:58px 0 46px;background:#211c21!important}
-#footer.shock-footer .footer-content>.container{max-width:1320px}
-#footer.shock-footer .footer-content .row{--bs-gutter-x:clamp(28px,5vw,76px);--bs-gutter-y:34px}
+#footer.shock-footer .footer-content>.container{width:100%;max-width:var(--bs-container-width,1320px)}
+#footer.shock-footer .footer-content .row{--bs-gutter-x:24px;--bs-gutter-y:34px}
 #footer.shock-footer .footer-item{margin-bottom:18px}
 #footer.shock-footer .footer-brand{display:inline-flex;align-items:center;max-width:290px;margin-bottom:13px}
 #footer.shock-footer .footer-brand .main-logo{display:block;width:auto;max-width:260px;max-height:76px;object-fit:contain;object-position:left center}
@@ -1448,7 +1448,7 @@
 #footer.shock-footer .nav-list .nav-link:hover{transform:translateX(3px);color:#fff!important}
 #footer.shock-footer .bottom-bar{display:flex;min-height:58px;align-items:center;justify-content:center;padding:15px 20px;border-top:1px solid rgba(255,255,255,.12);background:#191519!important;text-align:center}
 #footer.shock-footer .bottom-bar .text{color:#aaa1a7!important;font:400 11px/1.5 "Roboto",Arial,sans-serif;letter-spacing:.025em}
-@media(max-width:767.98px){#footer.shock-footer .footer-content{padding:38px 0 25px}#footer.shock-footer .footer-content .row{--bs-gutter-y:18px}#footer.shock-footer .footer-brand .main-logo{max-width:225px;max-height:66px}#footer.shock-footer .footer-item{margin-bottom:12px}#footer.shock-footer .footer-item .title{margin-bottom:17px}#footer.shock-footer .nav-list{gap:10px}#footer.shock-footer .bottom-bar{min-height:52px}}
+@media(max-width:767.98px){#footer.shock-footer .footer-content{padding:38px 0 25px}#footer.shock-footer .footer-content .row{--bs-gutter-x:24px;--bs-gutter-y:18px}#footer.shock-footer .footer-brand .main-logo{max-width:225px;max-height:66px}#footer.shock-footer .footer-item{margin-bottom:12px}#footer.shock-footer .footer-item .title{margin-bottom:17px}#footer.shock-footer .nav-list{gap:10px}#footer.shock-footer .bottom-bar{min-height:52px}}
 @media(prefers-reduced-motion:reduce){#footer.shock-footer .icon-h-list .link,#footer.shock-footer .footer-item .button,#footer.shock-footer .nav-list .nav-link{transition:none}}
 
 /* India–China / wider Asia cartographic accent — decorative only */
