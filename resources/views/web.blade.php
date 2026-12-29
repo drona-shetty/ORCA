@@ -85,7 +85,7 @@ if (Auth::check()) {
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/core.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-mega-rebuild">
+    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-original-header
 
     <!-- Apple Enhancements -->
     <meta name="apple-mobile-web-app-capable" content="yes">
