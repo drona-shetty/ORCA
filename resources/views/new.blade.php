@@ -143,7 +143,7 @@
             <a class="orca-v2-cp-button" href="{{ url('/pages/cicm') }}">Explore CiCM <b>→</b></a>
         </article>
         <article class="orca-v2-cp-panel">
-            <div class="orca-v2-cp-heading"><h2>2. The ORCA China & Asia Files</h2><span></span></div>
+            <div class="orca-v2-cp-heading"><h2>The ORCA China & Asia Files</h2><span></span></div>
             @if($latestPodcast)
                 <div class="orca-v2-podcast-embed">
                     <iframe
