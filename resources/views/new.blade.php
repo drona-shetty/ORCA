@@ -126,7 +126,6 @@
                 <div class="orca-v2-cicm-feature">
                     <a class="orca-v2-cicm-art" href="{{ $cicmArticle->frontend_url }}"><img src="{{ orcaImage('images/article/' . $cicmArticle->title_image, 'original') }}" alt="{{ $cicmArticle->title }}" loading="lazy"></a>
                     <div class="orca-v2-cp-copy">
-                        <small>China-India Centre for Management</small>
                         <strong><a href="{{ $cicmArticle->frontend_url }}">{{ $cicmArticle->title }}</a></strong>
                         @if($cicmArticle->subtitle)
                             <div class="orca-v2-description-toggle">
@@ -157,22 +156,21 @@
                         allowfullscreen>
                     </iframe>
                 </div>
-                <small class="orca-v2-cp-label">Latest episode</small>
                 <h3 class="orca-v2-cp-episode">{{ $latestPodcast->title }}</h3>
                 @if($latestPodcast->description)
                     <div class="orca-v2-description-toggle orca-v2-podcast-description">
                         <p class="orca-v2-cp-description">{{ $latestPodcast->description }}</p>
-                        <a href="{{ url('/orcafiles') }}">Read more</a>
+                        <a href="{{ url('pages/orcafiles') }}">Read more</a>
                     </div>
                 @endif
             @else
                 <div class="orca-v2-podcast-feature"><div class="orca-v2-podcast-cover"><span>ORCA<br>FILES</span></div><div class="orca-v2-podcast-track"><strong>ORCA Files Podcast</strong><small>Conversations on China and Asia</small></div></div>
                 <div class="orca-v2-description-toggle orca-v2-podcast-description">
                     <p class="orca-v2-cp-description">Listen to conversations on China and Asia in the ORCA Files podcast.</p>
-                    <a href="{{ url('/orcafiles') }}">Read more</a>
+                    <a href="{{ url('pages/orcafiles') }}">Read more</a>
                 </div>
             @endif
-            <a class="orca-v2-cp-button" href="{{ url('/orcafiles') }}">Explore all episodes <b>→</b></a>
+            <a class="orca-v2-cp-button" href="{{ url('pages/orcafiles') }}">Explore all episodes <b>→</b></a>
         </article>
     </div>
 </section>
