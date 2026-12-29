@@ -584,6 +584,15 @@
     max-height: 170px;
     border: 0;
 }
+
+/* Keep the compact Spotify embed height on mobile; desktop remains 170px. */
+@media (max-width: 767px) {
+    .orca-v2-podcast-embed iframe {
+        height: 152px !important;
+        min-height: 152px;
+        max-height: 152px;
+    }
+}
 .orca-v2-podcast-cover {
     height: 136px;
     display: grid;
