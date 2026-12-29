@@ -1425,7 +1425,7 @@
 /* Homepage footer — visual redesign only; preserve all existing content and links */
 #footer.shock-footer{position:relative;overflow:hidden;margin:0;border-top:4px solid #e31f24;background:#211c21!important;color:#fff}
 #footer.shock-footer .footer-content{padding:58px 0 46px;background:#211c21!important}
-#footer.shock-footer .footer-content>.container{width:100%;max-width:var(--bs-container-width,1320px)}
+#footer.shock-footer .footer-content>.container{width:100%}
 #footer.shock-footer .footer-content .row{--bs-gutter-x:24px;--bs-gutter-y:34px}
 #footer.shock-footer .footer-item{margin-bottom:18px}
 #footer.shock-footer .footer-brand{display:inline-flex;align-items:center;max-width:290px;margin-bottom:13px}
