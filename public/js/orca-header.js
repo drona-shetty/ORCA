@@ -5,6 +5,7 @@
         var header = document.querySelector('.orca-site-header');
         var nav = document.querySelector('.orca-header-nav');
         if (!header || !nav) return;
+        initOrcaSearchDismiss();
 
         var mobile = window.matchMedia('(max-width: 991.98px)');
         var lastY = window.pageYOffset || 0;
