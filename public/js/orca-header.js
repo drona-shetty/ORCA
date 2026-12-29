@@ -48,6 +48,28 @@
         });
         update();
     }
+
+    /* Close the compact search panel when the user clicks anywhere outside it. */
+    function initOrcaSearchDismiss() {
+        var panel = document.getElementById('shock-search-bar');
+        if (!panel) return;
+
+        document.addEventListener('click', function (event) {
+            if (!panel.classList.contains('show')) return;
+
+            var target = event.target;
+            if (panel.contains(target)) return;
+            if (target.closest && target.closest('[data-bs-target="#shock-search-bar"], [href="#shock-search-bar"]')) return;
+
+            if (window.bootstrap && window.bootstrap.Offcanvas) {
+                window.bootstrap.Offcanvas.getOrCreateInstance(panel).hide();
+            } else {
+                panel.classList.remove('show');
+                panel.setAttribute('aria-hidden', 'true');
+            }
+        });
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initOrcaHeader);
     } else {
