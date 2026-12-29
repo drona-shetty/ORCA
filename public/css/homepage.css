@@ -1450,3 +1450,36 @@
 #footer.shock-footer .bottom-bar .text{color:#aaa1a7!important;font:400 11px/1.5 "Roboto",Arial,sans-serif;letter-spacing:.025em}
 @media(max-width:767.98px){#footer.shock-footer .footer-content{padding:38px 0 25px}#footer.shock-footer .footer-content .row{--bs-gutter-y:18px}#footer.shock-footer .footer-brand .main-logo{max-width:225px;max-height:66px}#footer.shock-footer .footer-item{margin-bottom:12px}#footer.shock-footer .footer-item .title{margin-bottom:17px}#footer.shock-footer .nav-list{gap:10px}#footer.shock-footer .bottom-bar{min-height:52px}}
 @media(prefers-reduced-motion:reduce){#footer.shock-footer .icon-h-list .link,#footer.shock-footer .footer-item .button,#footer.shock-footer .nav-list .nav-link{transition:none}}
+
+/* India–China / wider Asia cartographic accent — decorative only */
+#footer.shock-footer .footer-content{position:relative;isolation:isolate}
+#footer.shock-footer .footer-content:before{
+    position:absolute;
+    z-index:-1;
+    top:8px;
+    right:max(1.5%,calc((100vw - 1320px)/2 - 10px));
+    width:min(48vw,610px);
+    height:calc(100% - 16px);
+    min-height:260px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 420' fill='none'%3E%3Cg stroke='%23ffffff' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' opacity='.72'%3E%3Cpath d='M68 120 95 91 130 82 153 55 191 62 211 43 247 56 270 42 306 59 330 49 360 72 395 65 419 88 454 80 481 105 515 98 548 124 581 132 606 163 642 174 663 203 645 232 614 240 595 269 565 276 548 306 520 319 493 345 458 341 437 365 408 358 389 332 360 328 344 301 315 294 298 267 269 258 247 235 220 224 202 197 174 190 151 164 122 158 99 137Z'/%3E%3Cpath d='M245 236 266 249 281 273 278 299 262 323 252 352 230 372 213 349 218 322 207 300 216 276 225 253Z'/%3E%3Cpath d='M286 269 310 278 327 300 342 322 334 345 317 356 302 337 291 315 276 296Z'/%3E%3Cpath d='M382 155 415 142 450 149 475 166 470 190 447 202 423 197 405 181Z'/%3E%3Cpath d='M354 214 380 204 405 213 420 235 410 258 386 267 365 252 350 232Z'/%3E%3C/g%3E%3Cpath d='M382 155 415 142 450 149 475 166 470 190 447 202 423 197 405 181Z' fill='%23e31f24' fill-opacity='.34' stroke='%23e31f24' stroke-width='2'/%3E%3Cpath d='M354 214 380 204 405 213 420 235 410 258 386 267 365 252 350 232Z' fill='%23e31f24' fill-opacity='.3' stroke='%23e31f24' stroke-width='2'/%3E%3Cg stroke='%23e31f24' stroke-width='1.5' opacity='.8'%3E%3Cpath d='M390 220Q420 178 450 177' stroke-dasharray='4 7'/%3E%3Ccircle cx='390' cy='220' r='4' fill='%23e31f24'/%3E%3Ccircle cx='450' cy='177' r='4' fill='%23e31f24'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:center right;
+    background-size:contain;
+    opacity:.19;
+    content:"";
+    pointer-events:none;
+}
+#footer.shock-footer .footer-content>.container{position:relative;z-index:1}
+@media(max-width:767.98px){
+    #footer.shock-footer .footer-content:before{
+        top:auto;
+        right:-18%;
+        bottom:0;
+        width:92%;
+        height:42%;
+        min-height:150px;
+        background-position:center right;
+        opacity:.11;
+    }
+}
+
