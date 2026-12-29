@@ -1012,3 +1012,121 @@
         bottom: 17px;
     }
 }
+
+
+/* Stimson-inspired full-width mega menus. Existing menu labels, destinations,
+   and link order remain unchanged. */
+@media (min-width: 992px) {
+ .orca-site-header .navbar .navbar-nav > .nav-item.has-megamenu { position:static!important; }
+ .orca-site-header .navbar .dropdown-menu.megamenu {
+  position:absolute!important; top:100%!important; left:50%!important; right:auto!important;
+  width:100vw!important; max-width:100vw!important; margin:0!important; padding:0!important;
+  overflow:visible; border:0!important; border-top:3px solid #e31f24!important;
+  border-bottom:1px solid #e8e5e3!important; border-radius:0!important; background:#fff!important;
+  box-shadow:0 20px 38px rgba(25,27,31,.14)!important; transform:translateX(-50%)!important;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu > .container {
+  width:100%; max-width:1320px; padding:34px 24px 38px;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .section-inner-expanded { padding:0; }
+
+ /* Publications: four-column editorial link grid, same sequence. */
+ .orca-site-header .orca-stimson-mega-inner.orca-compact-publications { position:relative; padding-top:34px; }
+ .orca-site-header .orca-stimson-mega-inner.orca-compact-publications:before {
+  position:absolute; top:0; left:0; content:"Explore our publications";
+  color:#29272a; font:700 23px/1.25 Georgia,"Times New Roman",serif;
+ }
+ .orca-site-header .orca-compact-publication-links {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 12px;
+  margin:0; padding:0; list-style:none;
+ }
+ .orca-site-header .orca-compact-publication-links li { min-width:0; border:0; }
+ .orca-site-header .orca-compact-publication-links a {
+  display:flex; min-height:68px; align-items:center; justify-content:space-between; gap:10px;
+  padding:14px 16px; border-left:2px solid transparent; background:#f6f6f4;
+  color:#29272a; font-size:14px; font-weight:650; line-height:1.35; text-decoration:none;
+  transition:background .18s,border-color .18s,color .18s;
+ }
+ .orca-site-header .orca-compact-publication-links a:after { content:"↗"; color:#aaa4a3; }
+ .orca-site-header .orca-compact-publication-links a:hover {
+  border-left-color:#e31f24; background:#f0eeec; color:#c91d25;
+ }
+
+ /* Projects: vertical category rail beside the existing tab content. */
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab {
+  display:grid; grid-template-columns:245px minmax(0,1fr); gap:34px; align-items:start;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab:before {
+  grid-column:1/-1; margin-bottom:-18px; content:"Explore our projects";
+  color:#29272a; font:700 23px/1.25 Georgia,"Times New Roman",serif;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs {
+  display:flex; flex-direction:column; gap:5px; margin:0; padding:0; border:0;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-item { width:100%; margin:0; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link {
+  display:flex; width:100%; min-height:54px; align-items:center; justify-content:space-between;
+  padding:12px 15px!important; border:0!important; border-left:2px solid transparent!important;
+  border-radius:0!important; background:#f6f6f4!important; color:#353236!important;
+  font-size:13px; font-weight:650; text-align:left;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link:after {
+  content:"→"; color:#aaa4a3;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link.active,
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link:hover {
+  border-left-color:#e31f24!important; background:#f0eeec!important; color:#c91d25!important;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .tab-content { min-width:0; padding-top:1px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .tab-content .row { --bs-gutter-x:18px; --bs-gutter-y:18px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .megamenu-item > .title {
+  min-height:32px; margin-bottom:11px; padding-bottom:9px; border-bottom:1px solid #e7e4e2;
+  color:#29272a; font-size:12px; font-weight:750; letter-spacing:.035em; text-transform:uppercase;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image,
+ .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image .image-wrapper {
+  height:190px; min-height:190px; overflow:hidden; border-radius:0!important;
+ }
+
+ /* More: three existing destinations displayed as editorial feature links. */
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; text-align:left!important;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end:before {
+  grid-column:1/-1; margin-bottom:5px; content:"More from ORCA";
+  color:#29272a; font:700 23px/1.25 Georgia,"Times New Roman",serif;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-item { min-width:0; border:0; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link {
+  display:flex; min-height:92px; align-items:center; padding:18px 20px!important;
+  border-left:2px solid transparent; background:#f6f6f4; color:#29272a!important;
+  font-size:15px; font-weight:650; text-align:left;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover {
+  border-left-color:#e31f24; background:#f0eeec!important; color:#c91d25!important;
+ }
+}
+@media (max-width:991.98px) {
+ .orca-site-header .navbar .dropdown-menu.megamenu { max-width:100%; overflow:visible; background:#fff!important; }
+ .orca-site-header .navbar .dropdown-menu.megamenu > .container { padding:16px 0 20px; }
+ .orca-site-header .orca-stimson-mega-inner.orca-compact-publications { padding-top:28px; }
+ .orca-site-header .orca-stimson-mega-inner.orca-compact-publications:before,
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab:before,
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end:before { font-size:18px; }
+ .orca-site-header .orca-compact-publication-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+ .orca-site-header .orca-compact-publication-links a { min-height:56px; padding:11px 12px; font-size:12px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab { display:block; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab:before { display:block; margin:0 0 14px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs {
+  display:grid; grid-template-columns:1fr; gap:6px; margin:0 0 16px;
+ }
+ .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link { min-height:46px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image,
+ .orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image .image-wrapper { height:150px; min-height:150px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end { grid-template-columns:1fr; gap:7px; }
+ .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link { min-height:48px; padding:12px 14px!important; font-size:13px; }
+}
+@media (max-width:575.98px) {
+ .orca-site-header .orca-compact-publication-links { grid-template-columns:1fr; }
+ .orca-site-header .orca-compact-publication-links a { min-height:46px; font-size:13px; }
+}
