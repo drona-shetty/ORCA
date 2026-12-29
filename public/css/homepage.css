@@ -211,14 +211,15 @@
 }
 .orca-v2-latest-item:hover strong { color: #ffbfc2; }
 .orca-v2-latest-item small {
-    display: block;
-    margin-top: auto;
-    padding-top: 8px;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 8px;
     color: #c5bbc0;
     font: 11px/1.4 "Roboto Slab", Georgia, serif;
 }
-.orca-v2-latest-item .orca-v2-author { color: #e6dfe3; font-weight: 600; }
-.orca-v2-latest-item .orca-v2-meta-separator { padding: 0 4px; }
+.orca-v2-latest-item .orca-v2-author { margin-top: auto; padding-top: 6px; color: #e6dfe3; font-weight: 600; }
 
 /* Hero video column */
 .orca-v2-video-stack {
