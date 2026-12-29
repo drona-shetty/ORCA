@@ -85,7 +85,7 @@ if (Auth::check()) {
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/core.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-menu-hover">
+    <link rel="stylesheet" href="{{ asset('css/orca-header.css') }}?v=20261229-responsive">
 
     <!-- Apple Enhancements -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -453,7 +453,7 @@ if (Auth::check()) {
                     </ul>
                     <ul class="navbar-nav navbar-icons">
                         <!-- Search icon -->
-                        <li class="search-bar nav-item d-only-desktop">
+                        <li class="search-bar nav-item">
                             <a href="#shock-search-bar" class="nav-link" rel="nofollow" data-bs-toggle="offcanvas"
                                 data-bs-target="#shock-search-bar" aria-controls="shock-search-bar">
                                 <i class="fa-solid fa-magnifying-glass icon"></i>
@@ -757,7 +757,7 @@ if (Auth::check()) {
 
         });
     </script>
-    <script src="{{ asset('js/orca-header.js') }}?v=20261229-outside-dismiss"></script>
+    <script src="{{ asset('js/orca-header.js') }}?v=20261229-responsive"></script>
     @yield('scripts')
     @include('frontend.partials.maintenance-modal')
 </body>
