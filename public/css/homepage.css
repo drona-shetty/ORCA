@@ -1114,9 +1114,16 @@
 }
 .orca-v2-strip-viewport { position:relative; z-index:1; min-width:0; }
 
+.orca-v2-brief-meta {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:4px 12px;
+    margin-top:2px;
+}
 .orca-v2-brief-author {
-    display:block;
-    margin-top:7px;
+    display:inline;
+    margin:0;
     color:#82777b;
     font:600 12px/1.4 "Roboto",Arial,sans-serif;
 }
