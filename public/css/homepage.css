@@ -1246,53 +1246,18 @@
     align-items: stretch;
     gap: clamp(28px, 5vw, 76px);
 }
-.orca-v2-write-art {
-    position: relative;
+.orca-v2-write-image {
     min-height: 300px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(26px, 4vw, 52px);
-    background: #292329;
-    color: #fff;
+    background: #eee9e6;
 }
-.orca-v2-write-art::before {
-    content: "";
-    position: absolute;
-    width: 310px;
-    height: 310px;
-    right: -105px;
-    top: -130px;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 50%;
-    box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
-}
-.orca-v2-write-art-kicker,
-.orca-v2-write-art-note {
-    position: relative;
-    z-index: 1;
-    color: rgba(255,255,255,.76);
-    font: 600 12px/1.5 "Roboto",Arial,sans-serif;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-}
-.orca-v2-write-art-word {
-    position: relative;
-    z-index: 1;
+.orca-v2-write-image img {
     display: block;
-    margin: 18px 0;
-    color: #fff;
-    font: 800 clamp(68px, 10vw, 142px)/.9 "Roboto",Arial,sans-serif;
-    letter-spacing: -.085em;
-}
-.orca-v2-write-art-line {
-    position: relative;
-    z-index: 1;
-    width: 76px;
-    height: 5px;
-    margin-bottom: 18px;
-    background: #e31f24;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    object-position: center;
 }
 .orca-v2-write-art-note {
     max-width: 330px;
@@ -1357,9 +1322,8 @@
         grid-template-columns: 1fr;
         gap: 18px;
     }
-    .orca-v2-write-art { min-height: 205px; padding: 22px; }
-    .orca-v2-write-art-word { margin: 13px 0; font-size: clamp(66px, 20vw, 104px); }
-    .orca-v2-write-art-note { font-size: 12px; }
+    .orca-v2-write-image { min-height: 205px; }
+    .orca-v2-write-image img { min-height: 205px; }
     .orca-v2-write-copy { padding: 8px 0 0; }
     .orca-v2-write-eyebrow { margin-bottom: 10px; }
     .orca-v2-write-copy h2 { margin-bottom: 12px; font-size: clamp(32px, 9vw, 42px); }
