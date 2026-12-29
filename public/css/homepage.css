@@ -1007,7 +1007,12 @@
 
 /* Issue Briefs: one large centre feature with four compact outer cards */
 .orca-v2-briefs { padding:38px 0 40px; background:#faf5f3; }
-.orca-v2-briefs > .orca-v2-section-head { width:min(var(--orca-container),calc(100% - 60px)); margin:0 auto 20px; }
+.orca-v2-briefs > .orca-v2-section-head {
+    width:min(var(--orca-container),calc(100% - 60px));
+    margin:0 auto 25px;
+    padding:0 0 12px;
+    border-bottom:2px solid #292329;
+}
 .orca-v2-brief-grid { width:min(var(--orca-container),calc(100% - 60px)); margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:18px 24px; align-items:stretch; }
 .orca-v2-brief-card { min-width:0; display:flex; flex-direction:column; }
 .orca-v2-brief-card:nth-child(1) { grid-column:1; grid-row:1; }
