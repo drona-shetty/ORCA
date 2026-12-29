@@ -1181,3 +1181,51 @@
     .orca-v2-briefs > .orca-v2-section-head,
     .orca-v2-brief-grid { max-width: none; }
 }
+
+
+/* Mobile horizontal-overflow containment.
+   The report coverflow intentionally uses a wider translated track; its viewport
+   clips that track. Keep the page itself from inheriting any child overflow. */
+@media (max-width: 767.98px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .orca-site-header,
+    .orca-v2-hero,
+    .orca-v2-cicm-strip,
+    .orca-v2-special,
+    .orca-v2-cicm-podcast,
+    .orca-v2-briefs,
+    .orca-v2-more,
+    .orca-v2-spotlight {
+        max-width: 100%;
+    }
+
+    .orca-v2-hero-inner,
+    .orca-v2-cp-grid,
+    .orca-v2-section-head,
+    .orca-v2-brief-grid,
+    .orca-v2-more-inner,
+    .orca-v2-spotlight-inner {
+        min-width: 0;
+    }
+
+    .orca-v2-cp-panel,
+    .orca-v2-cp-heading,
+    .orca-v2-cp-heading h2,
+    .orca-v2-brief-card,
+    .orca-v2-more-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .orca-v2-report-carousel,
+    .orca-v2-report-viewport {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
