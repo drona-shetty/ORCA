@@ -1118,6 +1118,7 @@
 /* Keep the featured Issue Brief author on a dedicated baseline below its copy */
 .orca-v2-brief-card.is-featured .orca-v2-brief-card-copy {
     display:flex;
+    flex:1 1 auto;
     flex-direction:column;
     min-height:0;
 }
