@@ -1015,7 +1015,7 @@
 .orca-v2-brief-card:nth-child(3) { grid-column:2; grid-row:1 / 3; }
 .orca-v2-brief-card:nth-child(4) { grid-column:3; grid-row:1; }
 .orca-v2-brief-card:nth-child(5) { grid-column:3; grid-row:2; }
-.orca-v2-brief-card-image { display:block; overflow:hidden; width:100%; aspect-ratio:1.85; background:#d5d8d8; }
+.orca-v2-brief-card-image { display:block; overflow:hidden; width:100%; aspect-ratio:1.95; background:#d5d8d8; }
 .orca-v2-brief-card-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
 .orca-v2-brief-card-image:hover img { transform:scale(1.04); }
 .orca-v2-brief-card-copy { padding-top:10px; }
