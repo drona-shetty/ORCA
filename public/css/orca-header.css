@@ -393,3 +393,84 @@
 @media (max-width: 575.98px) {
     .orca-site-header .navbar .dropdown-menu.megamenu:before { opacity: .4; }
 }
+
+
+/* Option 4 visual correction: override the legacy theme's light scheme
+   across the complete dropdown, not just the outer panel and link tiles. */
+.orca-site-header .navbar .dropdown-menu.megamenu,
+.orca-site-header .navbar .dropdown-menu.megamenu.scheme-1,
+.orca-site-header .navbar .dropdown-menu.megamenu.scheme-1.primary {
+    background: #202126 !important;
+    background-color: #202126 !important;
+    color: #f4f2ef !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .container,
+.orca-site-header .navbar .dropdown-menu.megamenu .section-inner-expanded,
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab,
+.orca-site-header .navbar .dropdown-menu.megamenu .tab-content,
+.orca-site-header .navbar .dropdown-menu.megamenu .tab-pane,
+.orca-site-header .navbar .dropdown-menu.megamenu .row,
+.orca-site-header .navbar .dropdown-menu.megamenu [class*="col-"] {
+    background-color: transparent !important;
+    color: #f4f2ef !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,em,label),
+.orca-site-header .navbar .dropdown-menu.megamenu .title,
+.orca-site-header .navbar .dropdown-menu.megamenu .title a,
+.orca-site-header .navbar .dropdown-menu.megamenu .nav-link,
+.orca-site-header .navbar .dropdown-menu.megamenu .nav-link .text {
+    color: #eeedf0 !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu a:not(.card):not(.image-wrapper):hover,
+.orca-site-header .navbar .dropdown-menu.megamenu button:hover {
+    color: #ff777a !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .megamenu-item > .title,
+.orca-site-header .navbar .dropdown-menu.megamenu .megamenu-item > .title a {
+    background: transparent !important;
+    border-color: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .card,
+.orca-site-header .navbar .dropdown-menu.megamenu .card-body {
+    background-color: #292a30 !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image,
+.orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image .image-wrapper {
+    background-color: #292a30 !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .overlay.black {
+    background: linear-gradient(180deg,rgba(15,16,20,.08),rgba(15,16,20,.82)) !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .nav-list .nav-link,
+.orca-site-header .navbar .dropdown-menu.megamenu .nav-list .nav-link:hover {
+    background: transparent !important;
+    border-color: rgba(255,255,255,.15) !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link,
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links a,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link {
+    background: rgba(255,255,255,.055) !important;
+    color: #f1eff2 !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link.active,
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link:hover {
+    background: rgba(227,31,36,.2) !important;
+    border-color: #e31f24 !important;
+    color: #fff !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links a:hover,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover {
+    background: rgba(227,31,36,.18) !important;
+    border-color: rgba(227,31,36,.75) !important;
+    color: #fff !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .graycolor { color: #b5b5bb !important; }
+.orca-site-header .navbar .dropdown-menu.megamenu .white { color: #fff !important; }
+@media (min-width: 992px) {
+    .orca-site-header .navbar .dropdown-menu.megamenu {
+        width: min(1040px,calc(100vw - 64px)) !important;
+        max-width: 1040px !important;
+        border-radius: 0 !important;
+    }
+}
