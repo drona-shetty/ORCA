@@ -21,7 +21,7 @@
                     <span class="orca-v2-kicker">{{ optional($heroArticle->articleCategory)->category ?? 'ORCA Analysis' }}</span>
                     <h1><a href="{{ $heroArticle->frontend_url }}">{{ $heroArticle->title }}</a></h1>
                     @if($heroArticle->subtitle)<p>{{ $heroArticle->subtitle }}</p>@endif
-                    <div class="orca-v2-meta">@if($heroArticle->authors && $heroArticle->authors->isNotEmpty())<span class="orca-v2-author">{{ $heroArticle->authors->pluck('name')->filter()->implode(', ') }}</span><span class="orca-v2-meta-separator">·</span>@endif<time>{{ optional($heroArticle->created_at)->format('M d, Y') }}</time>@if($heroArticle->read_time)<span>{{ $heroArticle->read_time }} min read</span>@endif</div>
+                    <div class="orca-v2-meta">@if($heroArticle->authors && $heroArticle->authors->isNotEmpty())<span class="orca-v2-author">{{ $heroArticle->authors->pluck('name')->filter()->implode(', ') }}</span><span class="orca-v2-meta-separator">·</span>@endif<time>{{ optional($heroArticle->created_at)->format('M d, Y') }}</time></div>
                 </div>
             @else
                 <div class="orca-v2-lead-empty"><span>ORCA</span><h1>Research and perspectives on China and Asia</h1></div>
@@ -117,7 +117,7 @@
 <section class="orca-v2-cicm-podcast">
     <div class="orca-v2-cp-grid">
         <article class="orca-v2-cp-panel">
-            <div class="orca-v2-cp-heading"><h2>CiCM</h2><span></span></div>
+            <div class="orca-v2-cp-heading"><h2>Conversation In Chinese Media (CiCM)</h2><span></span></div>
             @if($cicmArticle)
                 <div class="orca-v2-cicm-feature">
                     <a class="orca-v2-cicm-art" href="{{ $cicmArticle->frontend_url }}"><img src="{{ orcaImage('images/article/' . $cicmArticle->title_image, 'original') }}" alt="{{ $cicmArticle->title }}" loading="lazy"></a>
@@ -139,7 +139,7 @@
             <a class="orca-v2-cp-button" href="{{ url('/pages/cicm') }}">Explore CiCM <b>→</b></a>
         </article>
         <article class="orca-v2-cp-panel">
-            <div class="orca-v2-cp-heading"><h2>ORCA Files Podcast</h2><span></span></div>
+            <div class="orca-v2-cp-heading"><h2>2. The ORCA China & Asia Files</h2><span></span></div>
             @if($latestPodcast)
                 <div class="orca-v2-podcast-embed">
                     <iframe
@@ -198,7 +198,6 @@
     <div class="orca-v2-more-inner">
         <div class="orca-v2-more-heading">
             <h2>More from <span class="orca-v2-heading-accent">ORCA</span></h2>
-            <a href="{{ url('/publications') }}">All publications ↗</a>
         </div>
         <div class="orca-v2-more-grid">
             @forelse($latestPublications->take(4) as $article)
@@ -231,12 +230,12 @@
 @if($secondaryFeaturedArticle)
 <section class="orca-v2-spotlight">
         <div class="orca-v2-spotlight-inner">
-            <a class="orca-v2-spotlight-image" href="{{ $secondaryFeaturedArticle->frontend_url }}">
+            <div class="orca-v2-spotlight-image">
                 <img src="{{ orcaImage('images/article/' . $secondaryFeaturedArticle->title_image, 'original') }}" alt="{{ $secondaryFeaturedArticle->title }}" loading="lazy">
-            </a>
+            </div>
             <div class="orca-v2-spotlight-copy">
                 <span>Spotlight: feature of the month</span>
-                <h2><a href="{{ $secondaryFeaturedArticle->frontend_url }}">{{ $secondaryFeaturedArticle->title }}</a></h2>
+                <h2><span>{{ $secondaryFeaturedArticle->title }}</span></h2>
                 @if($secondaryFeaturedArticle->subtitle)<p>{{ $secondaryFeaturedArticle->subtitle }}</p>@endif
                 <a class="orca-v2-spotlight-button" href="{{ $secondaryFeaturedArticle->frontend_url }}">Read the feature</a>
             </div>
