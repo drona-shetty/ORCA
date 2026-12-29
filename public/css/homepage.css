@@ -1132,3 +1132,42 @@
     .orca-v2-section-subtitle { max-width:100%; margin-top:7px; font-size:13px; }
     .orca-v2-strip-label { margin:-10px 0; padding-right:15px; font-size:11px; }
 }
+
+/* Match only More from ORCA and Issue Briefs to the site's Bootstrap container */
+.orca-v2-more-inner,
+.orca-v2-briefs > .orca-v2-section-head,
+.orca-v2-brief-grid {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1320px;
+    padding-right: 12px;
+    padding-left: 12px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (max-width: 1399.98px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-brief-grid { max-width: 1140px; }
+}
+@media (max-width: 1199.98px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-brief-grid { max-width: 960px; }
+}
+@media (max-width: 991.98px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-brief-grid { max-width: 720px; }
+}
+@media (max-width: 767.98px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-brief-grid { max-width: 540px; }
+}
+@media (max-width: 575.98px) {
+    .orca-v2-more-inner,
+    .orca-v2-briefs > .orca-v2-section-head,
+    .orca-v2-brief-grid { max-width: none; }
+}
