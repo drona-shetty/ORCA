@@ -990,3 +990,15 @@
         width: 54px;
     }
 }
+
+
+/* Keep dropdown labels visually close to their caret icons. */
+.orca-site-header .navbar-nav > .nav-item > .nav-link.dropdown-toggle {
+    gap: 2px;
+}
+
+.orca-site-header .navbar-nav > .nav-item > .nav-link .dropdown-icon {
+    width: 9px;
+    height: 9px;
+    margin: 0;
+}
