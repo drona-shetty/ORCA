@@ -251,7 +251,7 @@
 .orca-site-header .orca-compact-publication-links a,
 .orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link {
     display: flex;
-    min-height: 48px;
+    min-height: 35px;
     width: 100%;
     align-items: center;
     justify-content: space-between;
