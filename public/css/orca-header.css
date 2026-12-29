@@ -538,3 +538,103 @@
     margin: 0 !important;
     color: #fff !important;
 }
+
+
+/* Refined flat navigation: remove the boxed-button treatment from menu links. */
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end {
+    gap: 0 24px;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links a,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link {
+    position: relative;
+    min-height: 40px;
+    justify-content: flex-start;
+    padding: 9px 4px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.13) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #e8e7e9 !important;
+    transform: none !important;
+    transition: color .18s ease, padding-left .18s ease, border-color .18s ease;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links a:before,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 2px;
+    height: 0;
+    content: "";
+    background: #e31f24;
+    transform: translateY(-50%);
+    transition: height .18s ease;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links a:hover,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover {
+    padding-left: 12px !important;
+    border-bottom-color: rgba(227,31,36,.5) !important;
+    background: transparent !important;
+    color: #fff !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links a:hover:before,
+.orca-site-header .navbar .dropdown-menu.megamenu .text-end .nav-link:hover:before {
+    height: 18px;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs {
+    gap: 22px;
+    padding-bottom: 0;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link {
+    position: relative;
+    min-height: 38px;
+    justify-content: flex-start;
+    padding: 7px 2px 11px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #bdbcc2 !important;
+    text-align: left;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link:before {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: #e31f24;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .18s ease;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link:hover,
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link.active {
+    border: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link:hover:before,
+.orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link.active:before {
+    transform: scaleX(1);
+}
+.orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image,
+.orca-site-header .navbar .dropdown-menu.megamenu .card.has-full-image .image-wrapper {
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+@media (max-width: 991.98px) {
+    .orca-site-header .navbar .dropdown-menu.megamenu .orca-compact-publication-links,
+    .orca-site-header .navbar .dropdown-menu.megamenu .text-end {
+        gap: 0;
+    }
+    .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs {
+        gap: 0;
+    }
+    .orca-site-header .navbar .dropdown-menu.megamenu .horizontal-tab > .nav-tabs .nav-link {
+        min-height: 40px;
+        padding: 9px 2px !important;
+    }
+}
