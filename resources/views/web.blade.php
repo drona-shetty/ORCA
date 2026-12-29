@@ -199,9 +199,7 @@ if (Auth::check()) {
                         </li>
                         <li class="nav-item dropdown has-megamenu hover orca-mega-nav">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-                                <span class="text">Publications</span><x-webp-image class="image-icon dropdown-icon"
-                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
-                                    data-shock-icon="32" />
+                                <span class="text">Publications</span>
                             </a>
                             <div class="dropdown-menu megamenu animate fade-down orca-stimson-mega" role="menu">
                                 <div class="container">
@@ -222,9 +220,7 @@ if (Auth::check()) {
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
-                                <span class="text">Projects</span><x-webp-image class="image-icon dropdown-icon"
-                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
-                                    data-shock-icon="32" />
+                                <span class="text">Projects</span>
                             </a>
                             <div class="dropdown-menu megamenu animate fade-down" role="menu">
                                 <div class="container">
@@ -423,9 +419,7 @@ if (Auth::check()) {
                         </li>
                         <li class="nav-item dropdown has-megamenu hover">
                             <a class="nav-link dropdown-toggle has-icon" href="#" data-bs-toggle="dropdown">
-                                <span class="text">More</span><x-webp-image class="image-icon dropdown-icon"
-                                    src="{{ asset('svg/chevron-down-outline.svg') }}" alt="Icon name"
-                                    data-shock-icon="32" />
+                                <span class="text">More</span>
                             </a>
                             <div class="dropdown-menu megamenu animate fade-down" role="menu">
                                 <div class="container">
