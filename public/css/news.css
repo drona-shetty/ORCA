@@ -76,15 +76,15 @@ a:hover {
     z-index: 99;
 }
 #page {
-    margin-top: 125px;
+    margin-top: 24px;
 }
 
 .margintopspace {
-    padding-top: 5.5rem !important;
+    padding-top: 1.5rem !important;
 }
 
 .margintopspacetwo {
-    padding-top: 2.5rem !important;
+    padding-top: 1rem !important;
 }
 
 .marginbottomspace {
@@ -1236,7 +1236,7 @@ input[type="search"] {
 }
 @media (max-width: 991.98px) {
     #page {
-        margin-top: 80px;
+        margin-top: 16px;
     }
     .yn__extra-header {
         display: none;
