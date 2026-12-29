@@ -259,11 +259,10 @@
 {{-- Write for ORCA: adapted from the original homepage banner --}}
 <section class="orca-v2-write" aria-labelledby="orca-v2-write-title">
     <div class="orca-v2-write-inner">
-        <div class="orca-v2-write-art" aria-hidden="true">
-            <span class="orca-v2-write-art-kicker">Ideas. Research. Perspectives.</span>
-            <span class="orca-v2-write-art-word">ORCA</span>
-            <span class="orca-v2-write-art-line"></span>
-            <span class="orca-v2-write-art-note">A platform for informed conversations on China and Asia</span>
+        <div class="orca-v2-write-image">
+            <img src="{{ URL::asset('/images/AdobeStock_165506040.jpg') }}"
+                 alt="Write for ORCA — contribute research and perspectives on China and Asia"
+                 loading="lazy">
         </div>
         <div class="orca-v2-write-copy">
             <span class="orca-v2-write-eyebrow">Contribute to the conversation</span>
