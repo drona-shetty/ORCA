@@ -757,7 +757,7 @@ if (Auth::check()) {
 
         });
     </script>
-    <script src="{{ asset('js/orca-header.js') }}"></script>
+    <script src="{{ asset('js/orca-header.js') }}?v=20261229-outside-dismiss"></script>
     @yield('scripts')
     @include('frontend.partials.maintenance-modal')
 </body>
