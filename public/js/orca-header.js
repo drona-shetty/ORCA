@@ -15,6 +15,7 @@
 
         function reset() {
             nav.classList.remove('orca-mobile-header-fixed', 'orca-mobile-header-visible');
+            header.classList.remove('orca-mobile-header-scrolling');
             lastY = window.pageYOffset || 0;
         }
         function update() {
@@ -26,8 +27,10 @@
             }
             if (y <= threshold) {
                 nav.classList.remove('orca-mobile-header-fixed', 'orca-mobile-header-visible');
+                header.classList.remove('orca-mobile-header-scrolling');
             } else {
                 nav.classList.add('orca-mobile-header-fixed');
+                header.classList.add('orca-mobile-header-scrolling');
                 if (y < lastY - delta) {
                     nav.classList.add('orca-mobile-header-visible');
                 } else if (y > lastY + delta) {
