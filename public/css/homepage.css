@@ -1102,21 +1102,13 @@
     display:flex;
     align-items:center;
     margin:-10px 0;
-    padding:0 25px 0 0;
-    background:#fff;
-    color:#292329;
-    font:800 13px/1.2 "Roboto",Arial,sans-serif;
+    padding:0 18px 0 14px;
+    border-left:3px solid #e31f24;
+    background:#292329;
+    color:#fff;
+    font:800 12px/1.2 "Roboto",Arial,sans-serif;
+    letter-spacing:.035em;
     white-space:nowrap;
-}
-.orca-v2-strip-label::after {
-    position:absolute;
-    top:0;
-    right:-18px;
-    width:36px;
-    height:100%;
-    content:"";
-    background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,0) 100%);
-    pointer-events:none;
 }
 .orca-v2-strip-viewport { position:relative; z-index:1; min-width:0; }
 
@@ -1138,6 +1130,5 @@
 @media (max-width:767px) {
     .orca-v2-section-subtitle { max-width:100%; margin-top:7px; font-size:13px; }
     .orca-v2-strip-label { margin:-10px 0; padding-right:15px; font-size:11px; }
-    .orca-v2-strip-label::after { right:-13px; width:26px; }
     .orca-v2-brief-card.is-featured .orca-v2-brief-author { margin-top:8px; }
 }
